@@ -32,6 +32,18 @@ class CatalogTests(unittest.TestCase):
             for slug in ids:
                 self.assertIn('workflows/' + slug + '.md', text)
 
+    def test_readme_media(self):
+        for name, lang in [('README.md', 'en'), ('README.zh-CN.md', 'zh')]:
+            text = (ROOT / name).read_text(encoding='utf8')
+            title = text.splitlines()[0]
+            self.assertIn('sindresorhus/awesome/main/media/badge.svg', title)
+            path = f'.github/media/workflows-{lang}.gif'
+            self.assertIn(f']({path})', text)
+            gif = (ROOT / path).read_bytes()
+            self.assertTrue(gif.startswith(b'GIF89a'))
+            self.assertIn(b'NETSCAPE2.0', gif)
+            self.assertLess(len(gif), 2 * 1024 * 1024)
+
     def test_favicon_assets(self):
         docs = ROOT / 'docs'
         html = (docs / 'index.html').read_text(encoding='utf8')

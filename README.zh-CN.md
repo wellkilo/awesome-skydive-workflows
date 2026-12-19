@@ -1,10 +1,12 @@
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh"><img align="right" width="148" alt="" src="docs/parachute.svg"></a>
-
-# Awesome Skydive Workflows
+# Awesome Skydive Workflows [![Awesome](https://raw.githubusercontent.com/sindresorhus/awesome/main/media/badge.svg)](https://github.com/sindresorhus/awesome)
 
 **[搜索 30 个工作流](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh)** · [English](README.md) · [下载离线包](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
 
 用 **OpenAI Skydive** 处理日常桌面任务。这里有 100 组中英双语提示词，每个工作流都附带小样本、临时变更指令和可核对的预期结果。
+
+[![在目录中搜索发布说明、复制提示词并展开预期结果](.github/media/workflows-zh.gif)](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes)
+
+*工作流网站录屏 · 演示如何查找指南、复制提示词和查看参考答案。Skydive 需另行启动。*
 
 [写 GitHub 发布说明](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes) · [用 Excel 对账](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#reconcile-orders) · [做 PowerPoint 复盘](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#slide-brief)
 

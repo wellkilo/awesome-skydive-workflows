@@ -80,15 +80,20 @@ for zh in (0, 1):
         return site + ('&' if zh else '?') + 'category=' + name.lower()
 
     example = next(r for r in items if r['id'] == 'release-notes')
+    demo = '.github/media/workflows-' + tr('en', 'zh') + '.gif'
+    alt = tr('Search the catalog for release notes, copy a prompt and reveal the expected result',
+             '在目录中搜索发布说明、复制提示词并展开预期结果')
     lines = [
-        f'<a href="{site}"><img align="right" width="148" alt="" src="docs/parachute.svg"></a>', '',
-        '# Awesome Skydive Workflows', '',
+        '# Awesome Skydive Workflows [![Awesome](https://raw.githubusercontent.com/sindresorhus/awesome/main/media/badge.svg)](https://github.com/sindresorhus/awesome)', '',
         tr(f'**[Browse {len(items)} workflows]({site})** · [简体中文](README.zh-CN.md)',
            f'**[搜索 {len(items)} 个工作流]({site})** · [English](README.md)') +
         tr(f' · [Download offline kit]({REPO}/archive/refs/heads/main.zip)',
            f' · [下载离线包]({REPO}/archive/refs/heads/main.zip)'), '',
         tr(f'Practice **OpenAI Skydive** with {len(prompts)} prompts in English and Simplified Chinese. Each task comes with a small sample file, a mid-task change and a result you can check.',
            f'用 **OpenAI Skydive** 处理日常桌面任务。这里有 {len(prompts)} 组中英双语提示词，每个工作流都附带小样本、临时变更指令和可核对的预期结果。'), '',
+        f'[![{alt}]({demo})]({site}#release-notes)', '',
+        tr('*Catalog demo · The screen recording shows the guide, sample prompt and reference answer. Skydive runs separately.*',
+           '*工作流网站录屏 · 演示如何查找指南、复制提示词和查看参考答案。Skydive 需另行启动。*'), '',
         tr(f'[Write GitHub release notes]({site}#release-notes) · [Reconcile Excel orders]({site}#reconcile-orders) · [Build a PowerPoint deck]({site}#slide-brief)',
            f'[写 GitHub 发布说明]({site}#release-notes) · [用 Excel 对账]({site}#reconcile-orders) · [做 PowerPoint 复盘]({site}#slide-brief)'), '',
         tr('## Which change could break your next upgrade?', '## 哪项变更会让旧命令失效？'), '',

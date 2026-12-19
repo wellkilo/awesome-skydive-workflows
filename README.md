@@ -1,10 +1,12 @@
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/"><img align="right" width="148" alt="" src="docs/parachute.svg"></a>
-
-# Awesome Skydive Workflows
+# Awesome Skydive Workflows [![Awesome](https://raw.githubusercontent.com/sindresorhus/awesome/main/media/badge.svg)](https://github.com/sindresorhus/awesome)
 
 **[Browse 30 workflows](https://wellkilo.github.io/awesome-skydive-workflows/)** · [简体中文](README.zh-CN.md) · [Download offline kit](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
 
 Practice **OpenAI Skydive** with 100 prompts in English and Simplified Chinese. Each task comes with a small sample file, a mid-task change and a result you can check.
+
+[![Search the catalog for release notes, copy a prompt and reveal the expected result](.github/media/workflows-en.gif)](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes)
+
+*Catalog demo · The screen recording shows the guide, sample prompt and reference answer. Skydive runs separately.*
 
 [Write GitHub release notes](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes) · [Reconcile Excel orders](https://wellkilo.github.io/awesome-skydive-workflows/#reconcile-orders) · [Build a PowerPoint deck](https://wellkilo.github.io/awesome-skydive-workflows/#slide-brief)
 
