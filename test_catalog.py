@@ -32,13 +32,23 @@ class CatalogTests(unittest.TestCase):
             for slug in ids:
                 self.assertIn('workflows/' + slug + '.md', text)
 
+    def test_readme_contents(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf8')
+        sections = re.findall(r'^## (.+)$', readme, re.MULTILINE)
+        self.assertEqual(sections[0], 'Contents')
+        toc = readme.split('## Contents', 1)[1].split('## ', 1)[0]
+        expected = [s for s in sections[1:] if s not in ('Contributing', 'Footnotes')]
+        self.assertEqual(re.findall(r'^- \[(.+?)\]\(#', toc, re.MULTILINE), expected)
+        for title in expected:
+            self.assertIn(f"[{title}](#{title.lower().replace(' ', '-')})", toc)
+
     def test_readme_media(self):
         for name, lang in [('README.md', 'en'), ('README.zh-CN.md', 'zh')]:
             text = (ROOT / name).read_text(encoding='utf8')
             title = text.splitlines()[0]
-            self.assertIn('sindresorhus/awesome/main/media/badge.svg', title)
+            self.assertIn('[![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)', title)
             path = f'.github/media/workflows-{lang}.gif'
-            self.assertIn(f']({path})', text)
+            self.assertIn(f'src="{path}"', text)
             gif = (ROOT / path).read_bytes()
             self.assertTrue(gif.startswith(b'GIF89a'))
             self.assertIn(b'NETSCAPE2.0', gif)
