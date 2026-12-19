@@ -1,0 +1,4 @@
+Confirm button: Click here to save your changes
+Cancel button: Go back without saving
+Error: Something went wrong.
+Context: offline, local changes retained, retry available

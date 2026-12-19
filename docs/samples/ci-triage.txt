@@ -1,0 +1,6 @@
+09:00 setup ok
+09:01 warning: cache miss
+09:02 test_export expected 12 rows, got 11
+09:02 exit 1
+09:03 package skipped
+09:04 publish skipped

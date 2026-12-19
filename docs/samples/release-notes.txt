@@ -1,0 +1,6 @@
+v1.4.0 draft
+#91 feat: CSV export
+#92 fix: blank report on empty filters
+#93 refactor: rename internal cache
+#94 breaking: remove legacy --out, use --output
+#95 docs: add export examples

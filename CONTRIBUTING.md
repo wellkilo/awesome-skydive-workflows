@@ -1,0 +1,17 @@
+# Contributing · 参与贡献
+
+[Suggest a task](https://github.com/wellkilo/awesome-skydive-workflows/discussions) or [report a run](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml). Failure reports are useful. Say what you saw, when you intervened, and which steps you changed. Include the app and OS. Remove account details, unrelated windows and confidential data.
+
+## Add a workflow
+
+1. Pick a task someone could repeat in a desktop app. Define an observable outcome and a tricky case such as a missing value or an ambiguous date.
+2. Add a small fictional UTF-8 sample to `docs/samples/<id>.csv` or `.txt`. Use plain data only. No formulas, macros, secrets, uploads or external actions.
+3. Add an entry to `catalog.json`. Follow the shape of `reconcile-orders`. Use a unique lowercase slug. Category numbers start at zero. Each translated pair is English first, then Simplified Chinese. Write three prompts for starting, changing the brief and checking. Include an independently derived expected answer.
+4. Run `python3 build.py`, then `python3 -m unittest -v`. Use Python 3.10 or later. Commit the regenerated READMEs, guide, sample and `docs/data.js` with the catalog. Open `docs/index.html` locally and check both languages.
+5. In the pull request, explain how you computed the answer. Link a redacted run report if available. A field report documents one environment. Passing the catalog tests alone does not establish agent performance.
+
+## 中文说明
+
+欢迎提交新场景、失败记录、提示词改写和翻译修正。请使用虚构的 CSV 或 TXT 样本，提供可以独立验算的预期结果。不要提供真实账号、个人数据、表格公式或需要向外发送信息的练习。
+
+按 `catalog.json` 中 `reconcile-orders` 的结构添加条目。分类编号从 0 开始，每组文字按英文、简体中文排列。三条指令分别用于启动、临时调整和验收。运行 `python3 build.py` 与 `python3 -m unittest -v`，再用浏览器打开 `docs/index.html` 核对双语显示和样本下载。提交时包含生成的文件，并说明预期结果的计算依据。请区分手动演练、脚本检查和真实 Skydive 操作。

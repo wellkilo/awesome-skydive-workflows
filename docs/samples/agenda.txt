@@ -1,0 +1,6 @@
+Start 09:30
+End 10:00
+Welcome 5 min
+Demo 15 min
+Questions 12 min
+Next steps 3 min

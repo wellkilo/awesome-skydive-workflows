@@ -1,0 +1,43 @@
+name: Workflow field report / 工作流实测
+description: Report a success, partial result or failure with the sample file. 欢迎提交成功和失败的记录。
+title: "[Run] "
+body:
+  - type: input
+    id: workflow
+    attributes:
+      label: Workflow ID or guide URL / 工作流编号或链接
+      placeholder: reconcile-orders
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent, OS, app and date / 智能体、系统、应用与日期
+      description: Include versions if known. Avoid account identifiers.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Outcome / 结果
+      options:
+        - Completed without intervention / 无需介入
+        - Completed with assistance / 人工协助后完成
+        - Partial result / 部分完成
+        - Failed / 失败
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Input and prompts / 样本与指令
+      description: Which sample, language and instructions did you use? What changed mid-run?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Expected vs actual / 预期与实际
+      description: Include mismatches, manual steps and recovery. Remove private data from any screenshots.
+    validations:
+      required: true

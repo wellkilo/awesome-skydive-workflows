@@ -1,0 +1,5 @@
+Shift A
+Ticket 18: customer replied. Lee to review after lunch.
+Ticket 19: resolved at 11:00.
+Ticket 20: retry failed twice. Escalate to Dana if third retry fails.
+Ticket 21: waiting for customer details.

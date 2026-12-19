@@ -1,0 +1,5 @@
+Project Maple
+Goal: help new users finish setup.
+Baseline: 45 of 100 finished.
+Pilot: 68 of 100 finished.
+Next: observe five new users. Owner: Mina.

@@ -1,0 +1,6 @@
+file,expected_bytes,actual_bytes
+guide.pdf,120,120
+data.csv,500,480
+cover.png,300,
+extra.txt,,40
+blank.txt,0,0

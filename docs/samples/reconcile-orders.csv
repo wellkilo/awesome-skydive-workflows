@@ -1,0 +1,6 @@
+order,expected,received
+A,120,120
+B,95,90
+C,60,
+D,40,45
+E,0,0

@@ -1,0 +1,4 @@
+I01: The setup took me a whole afternoon.
+I02: I could not find the export button.
+I03: Setup was quick, but I missed the export button too.
+I04: The price works for me.

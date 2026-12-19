@@ -1,0 +1,3 @@
+00:00–00:04  Open the sample sheet.
+00:03–00:07  Choose the region filter.
+00:08–00:11  Compare the totals.

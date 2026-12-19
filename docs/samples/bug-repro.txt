@@ -1,0 +1,4 @@
+Build 42 / macOS / Chrome
+Opened Reports > set Region to West > applied > cleared Region.
+Expected all regions again. Still seeing West until refresh.
+Happened 2/3 times. No console log captured.

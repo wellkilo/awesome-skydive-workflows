@@ -1,0 +1,5 @@
+sku,on_hand,reserved,reorder_at
+M1,30,21,10
+M2,12,2,10
+M3,5,7,2
+M4,20,0,5

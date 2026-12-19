@@ -1,0 +1,6 @@
+id,area,report
+17,export,CSV empty with date filter on Mac
+18,editor,Undo loses unsaved paragraph
+19,export,Date-filtered CSV has headers only on macOS
+20,editor,Request shortcut for heading
+21,export,CSV encoding differs on Windows

@@ -1,0 +1,3 @@
+Source S1: 42 of 60 testers finished the task.
+Source S2: Typical duration was 8 minutes. No earlier measurement.
+Draft: 80% finished. Completion time fell by half. The pilot involved 60 testers.

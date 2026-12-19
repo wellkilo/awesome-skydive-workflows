@@ -1,0 +1,4 @@
+Mon: Export was blocked by parser issue.
+Tue: Parser fixed. Export passed QA.
+Tue: Mobile still waiting on test phone from Sam.
+Wed: FAQ draft complete. Review pending with Jo.

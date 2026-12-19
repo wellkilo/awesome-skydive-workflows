@@ -1,0 +1,6 @@
+BEFORE
+GET /items -> id:int, title:string, price:number
+POST /items requires title
+AFTER
+GET /items -> id:string, name:string, price:number, currency:string
+POST /items requires name and currency
