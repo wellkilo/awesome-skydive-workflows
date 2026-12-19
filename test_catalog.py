@@ -3,6 +3,8 @@ import csv
 import json
 import re
 import unittest
+import struct
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -29,6 +31,28 @@ class CatalogTests(unittest.TestCase):
             text = (ROOT / lang).read_text(encoding='utf8')
             for slug in ids:
                 self.assertIn('workflows/' + slug + '.md', text)
+
+    def test_favicon_assets(self):
+        docs = ROOT / 'docs'
+        html = (docs / 'index.html').read_text(encoding='utf8')
+        svg = ET.parse(docs / 'favicon.svg').getroot()
+        self.assertEqual(svg.get('viewBox'), '0 0 36 36')
+        self.assertIn('href="./favicon.svg"', html)
+        self.assertIn('src="./favicon.svg"', html)
+        for name, size in [('favicon-32.png', 32), ('apple-touch-icon.png', 180)]:
+            self.assertIn(f'href="./{name}"', html)
+            png = (docs / name).read_bytes()
+            self.assertEqual(png[1:4], b'PNG')
+            self.assertEqual(struct.unpack('>II', png[16:24]), (size, size))
+
+    def test_bilingual_entry_points(self):
+        readme = (ROOT / 'README.zh-CN.md').read_text(encoding='utf8')
+        for item in catalog['items']:
+            path = f"workflows/{item['id']}.md"
+            self.assertIn(path + '#zh', readme)
+            self.assertIn('<a id="zh"></a>', (ROOT / path).read_text(encoding='utf8'))
+        for name, _ in catalog['categories']:
+            self.assertIn('?lang=zh&category=' + name.lower(), readme)
 
     def test_reconciliation(self):
         rows = sample('reconcile-orders')

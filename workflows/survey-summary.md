@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Summarize ratings without counting blanks
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -39,6 +41,8 @@ Show the numerator and denominator of the share. Recalculate the mean from visib
 4 valid, mean 3.5, 3/4 = 75% positive. C missing and F out of range.
 
 </details>
+
+<a id="zh"></a>
 
 # 排除无效问卷后汇总评分
 

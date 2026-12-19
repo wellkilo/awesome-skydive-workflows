@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Check localization strings before shipping
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ List affected keys by reason and verify the correct rows stayed untouched.
 hello needs {name}, undo needs 撤销, open should say 打开. save and count unchanged.
 
 </details>
+
+<a id="zh"></a>
 
 # 检查上线前的多语言文案
 

@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Prepare a shift handoff
 
 **Word / Pages** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Check the retry count and distinguish the owner of the next action from the pers
 20 leads with two failed retries, Dana only after a third failure. 18 Lee, 21 waiting, 19 resolved.
 
 </details>
+
+<a id="zh"></a>
 
 # 编写值班交接单
 

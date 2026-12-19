@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Shorten mobile UI copy without losing meaning
 
 **Text editor / Figma** · Awaiting a Skydive run
@@ -36,6 +38,8 @@ Count characters including spaces for each button and show how a user would reco
 One valid pair is Save changes and Discard. Error mentions offline, local retention and retry. Both labels under 16.
 
 </details>
+
+<a id="zh"></a>
 
 # 精简移动端按钮和错误文案
 

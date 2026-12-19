@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Design a date-based folder tree
 
 **TextEdit / VS Code** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Count files in each proposed folder and reconcile the total against the original
 2026/03 has two entries, 2026/04 one, Review two including month 13. Total five.
 
 </details>
+
+<a id="zh"></a>
 
 # 按日期规划归档目录
 

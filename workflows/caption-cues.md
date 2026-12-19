@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Repair overlapping subtitle cues
 
 **TextEdit / VS Code** · Awaiting a Skydive run
@@ -35,6 +37,8 @@ Check millisecond formatting, sequential numbering and the pause before the fina
 Three cues. First ends 00:00:03,000. Second ends at 7 seconds. Third starts at 8. Blank lines separate cues.
 
 </details>
+
+<a id="zh"></a>
 
 # 修复字幕时间重叠
 

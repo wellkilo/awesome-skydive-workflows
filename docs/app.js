@@ -5,7 +5,20 @@ const repo = 'https://github.com/wellkilo/awesome-skydive-workflows';
 const lang = Number(new URLSearchParams(location.search).get('lang') === 'zh');
 const t = (en,zh) => lang ? zh : en;
 const dialog = $('dialog');
-let group = -1;
+const params = new URLSearchParams(location.search);
+const categoryKeys = categories.map(([name]) => name.toLowerCase());
+let group = categoryKeys.indexOf(params.get('category'));
+$('#q').value = params.get('q') || '';
+
+function syncFilters() {
+  const url = new URL(location.href);
+  const q = $('#q').value.trim();
+  if(q) url.searchParams.set('q', q);
+  else url.searchParams.delete('q');
+  if(group !== -1) url.searchParams.set('category', categoryKeys[group]);
+  else url.searchParams.delete('category');
+  history.replaceState(null,'',url);
+}
 const number = items.length * 3 + steering.length;
 const colors = [
   ['#107550','#def6ed'],['#3457c1','#e8eeff'],['#7946b2','#f2e9ff'],
@@ -43,7 +56,10 @@ $('#start').textContent = t('Try a sample →','试试订单对账 →');
 $('#tips').textContent = t('Steering prompts','纠偏提示词');
 $('#heading').textContent = t('Workflow library','工作流目录');
 $('#lang').textContent = t('简体中文','English');
-$('#lang').onclick = () => {
+$('.github').textContent = t('☆ Star on GitHub','☆ 在 GitHub 收藏');
+$('.brand').href = lang ? '?lang=zh' : './';
+$('#guide-lang').textContent = $('#lang').textContent;
+$('#guide-lang').onclick = $('#lang').onclick = () => {
   const url = new URL(location.href);
   url.searchParams.set('lang',lang ? 'en' : 'zh');
   location.href = url;
@@ -56,7 +72,7 @@ $('#foot').textContent = t('Independent community project. Start Skydive separat
   '独立社区项目。请单独启动 Skydive。示例数据均为虚构。');
 $('#close').textContent = t('Close ×','关闭 ×');
 $('#close').onclick = () => dialog.close();
-dialog.onclose = () => { if(location.hash) history.replaceState(null,'',location.pathname+location.search); };
+dialog.onclose = () => { document.title = 'Awesome Skydive Workflows'; if(location.hash) history.replaceState(null,'',location.pathname+location.search); };
 document.addEventListener('keydown',e=>{
   if (e.key==='/' && !dialog.open && document.activeElement!==$('#q')) {
     e.preventDefault();
@@ -66,7 +82,7 @@ document.addEventListener('keydown',e=>{
 const groups = [['All','全部'],...categories];
 groups.forEach((label,n)=>{
   const b = add($('#filters'),'button',label[lang]);
-  b.onclick = () => {group=n-1; render()};
+  b.onclick = () => {group=n-1; syncFilters(); render()};
 });
 function render() {
   const grid = $('#grid');
@@ -88,10 +104,10 @@ function render() {
     add(bottom,'span',r.file.slice(-3).toUpperCase()+' ↗');
   }
   if (!rows.length) add(grid,'button',t('No matches. Clear filters','无匹配结果，清空筛选')).onclick=()=>{
-    group=-1; $('#q').value=''; render();
+    group=-1; $('#q').value=''; syncFilters(); render();
   };
 }
-$('#q').oninput = render;
+$('#q').oninput = () => {syncFilters(); render()};
 function copier(btn, value, label) {
   btn.textContent = label;
   btn.onclick = async () => {
@@ -110,14 +126,19 @@ function show() {
   if (!r && id!=='steer') { if(dialog.open) dialog.close(); return; }
   const body=$('article');
   body.replaceChildren();
-  copier($('#link'),location.href,t('Copy link','复制链接'));
+  const permalink = new URL(location.href);
+  permalink.search = lang ? '?lang=zh' : '';
+  copier($('#link'),permalink.href,t('Copy link','复制链接'));
+  document.title = (r ? r.title[lang] : $('#tips').textContent)+' · Awesome Skydive Workflows';
   if(r) topic(body,r.category);
   add(body,'h2',r ? r.title[lang] : $('#tips').textContent).id='name';
   if(r){
     add(body,'p',r.app+' · '+t('Awaiting a Skydive run','待 Skydive 实测'));
-    const download=add(body,'a',t('Download ','下载 ')+r.file,'primary');
+    const actions=add(body,'div','','actions');
+    const download=add(actions,'a',t('Download ','下载 ')+r.file,'primary');
     download.href='samples/'+r.file;
     download.download=r.file;
+    copier(add(actions,'button'),r.sample,t('Copy sample','复制样本'));
     const sample=add(body,'details');
     add(sample,'summary',t('Preview sample','预览样本'));
     add(sample,'pre',r.sample);
@@ -136,7 +157,12 @@ function show() {
     const result=add(body,'details');
     add(result,'summary',t('Show expected result','展开预期结果'));
     add(result,'p',r.expected[lang]);
-    add(body,'a',t('Report a run on GitHub ↗','在 GitHub 提交实测记录 ↗')).href=repo+'/issues/new?template=run.yml&title=%5BRun%5D%20'+r.id;
+    const resources=add(body,'div','','resources');
+    const guide=add(resources,'a',t('Read on GitHub ↗','在 GitHub 阅读 ↗'));
+    guide.href=repo+'/blob/main/workflows/'+r.id+'.md'+(lang?'#zh':'');
+    guide.target='_blank';
+    guide.rel='noopener';
+    add(resources,'a',t('Report a run ↗','提交实测记录 ↗')).href=repo+'/issues/new?template=run.yml&title=%5BRun%5D%20'+r.id;
   }
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0;

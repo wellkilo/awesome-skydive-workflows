@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Audit claims against the supplied sources
 
 **Word / Pages** · Awaiting a Skydive run
@@ -35,6 +37,8 @@ Recompute the percentage and say what missing measurement prevents a before-and-
 42/60 = 70%, not 80%. Eight minutes is reported but no baseline supports halving. 60 testers supported.
 
 </details>
+
+<a id="zh"></a>
 
 # 逐句核查草稿依据
 

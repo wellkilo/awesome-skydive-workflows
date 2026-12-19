@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Preview bulk renames and catch collisions
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Check that four distinct targets map back one-to-one and every extension is reta
 report_final.pdf, report_final_2.pdf, team_photo.jpg, notes_v2.txt. Plan only.
 
 </details>
+
+<a id="zh"></a>
 
 # 批量改名前检查重名冲突
 

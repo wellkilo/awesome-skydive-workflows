@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Write release notes from merged changes
 
 **VS Code / TextEdit** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Compare each bullet against the source. Check the direction of the flag rename a
 #94 moves --out to --output. #91 and #95 cover export. #92 fixes blank reports. #93 omitted.
 
 </details>
+
+<a id="zh"></a>
 
 # 根据合并记录写发布说明
 

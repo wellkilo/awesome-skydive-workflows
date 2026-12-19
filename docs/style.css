@@ -57,4 +57,18 @@ summary{color:var(--blue);cursor:pointer;font-weight:600;margin-bottom:7px}
 .step button{background:#edf3ff;padding:5px 12px;border-radius:8px;font-size:14px}
 textarea{width:100%;min-height:95px}
 @media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.copy{padding:28px}.art{right:0}.wrap{padding:0 20px}.tools{flex-wrap:wrap}}
-@media(max-width:650px){#grid{grid-template-columns:1fr}.wrap{padding:0 15px}header .wrap{height:62px}.brand{font-size:15px;gap:5px}.brand svg{width:25px}nav{gap:10px;font-size:12px}.github{border:0;padding:0}.copy{max-width:100%;padding:23px 18px}.art{width:24%;top:35px;right:4px;height:88px}h1{font-size:clamp(25px,7vw,39px)}#hero{margin:15px 0 26px;border-radius:16px}.eyebrow{font-size:10px}#intro{font-size:15px;margin-top:19px}.primary,#tips{font-size:13px}.primary{margin:17px 12px 0 0;padding:10px 12px}h2{font-size:24px}.search{width:100%}#filters{gap:5px;margin:14px 0}#filters button{padding:6px 10px;font-size:12px}.notice{font-size:11px}.card{padding:17px}article{padding:18px}.bar{padding:12px 18px}kbd{display:none}}
+@media(max-width:650px){#grid{grid-template-columns:1fr}.wrap{padding:0 15px}header .wrap{height:62px}.brand{font-size:15px;gap:5px}.brand img{width:25px;height:25px}nav{gap:10px;font-size:12px}.github{border:0;padding:0}.copy{max-width:100%;padding:23px 18px}.art{width:24%;top:35px;right:4px;height:88px}h1{font-size:clamp(25px,7vw,39px)}#hero{margin:15px 0 26px;border-radius:16px}.eyebrow{font-size:10px}#intro{font-size:15px;margin-top:19px}.primary,#tips{font-size:13px}.primary{margin:17px 12px 0 0;padding:10px 12px}h2{font-size:24px}.search{width:100%}#filters{gap:5px;margin:14px 0}#filters button{padding:6px 10px;font-size:12px}.notice{font-size:11px}.card{padding:17px}article{padding:18px}.bar{padding:12px 18px}kbd{display:none}}
+
+.actions,.resources{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:14px}
+.actions{margin:19px 0 15px}
+.actions .primary{margin:0}
+.resources{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.bar{gap:8px}
+@media(max-width:400px){
+  header .wrap{gap:5px}
+  .brand{font-size:14px}
+  nav{gap:8px}
+  .github{font-size:11px}
+  header .wrap{flex-wrap:wrap;height:auto;min-height:62px;padding-block:8px}
+  .bar{font-size:13px}
+}

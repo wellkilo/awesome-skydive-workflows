@@ -53,6 +53,10 @@ for row in items:
             return cn if zh else en
         url = WEB + ('?lang=zh' if zh else '') + '#' + row['id']
         dl = WEB+'samples/'+row['file']
+        if zh:
+            parts += ['<a id="zh"></a>']
+        else:
+            parts += ['[All workflows](../README.md) · [简体中文](#zh)']
         parts += ['# ' + row['title'][zh],
                   f"**{row['app']}** · " + tr('Awaiting a Skydive run','待 Skydive 实测'),
                   f"[{tr('Open guide','在线查看')}]({url}) · [{row['file']}]({dl}) · [GitHub](../docs/samples/{row['file']})",
@@ -72,38 +76,68 @@ for zh in (0, 1):
     def tr(en, cn):
         return cn if zh else en
     site = WEB+('?lang=zh' if zh else '')
-    lines = [f'[![Awesome Skydive Workflows](docs/banner.png)]({site})', '',
-             tr('**[Explore the workflows]('+site+')** · [简体中文](README.zh-CN.md)',
-                '**[搜索全部工作流]('+site+')** · [English](README.md)')+
-             ' · [GitHub Discussions]('+REPO+'/discussions) · ['+tr('Contribute','参与贡献')+'](CONTRIBUTING.md)', '',
-             tr('Give OpenAI Skydive a real task, change one requirement mid-run, then check the result against a small sample.',
-                '给 OpenAI Skydive 一份样本，操作途中改一次要求，最后对照预期结果验收。'), '',
-             tr(f'**{len(items)} workflows · {len(prompts)} bilingual prompts · {len(items)} sample files**',
-                f'**{len(items)} 个工作流 · {len(prompts)} 组双语提示词 · {len(items)} 份示例文件**'),'',
-             tr('These independent examples use fictional data. All are awaiting Skydive field tests. Expected results are targets for review.',
-                '独立社区项目，使用虚构样本。所有工作流均待 Skydive 实测，预期结果仅供验收。'), '',
-             '## '+tr('Try one now','第一次试用'), '',
-             tr('1. [Download five orders]('+WEB+'samples/reconcile-orders.csv) and open a copy in Excel or Numbers.',
-                '1. [下载五笔订单]('+WEB+'samples/reconcile-orders.csv)，在 Excel 或 Numbers 里打开副本。'),
-             tr('2. Give Skydive the first prompt. Add the next instruction when you see the table.',
-                '2. 先把第一句交给 Skydive，看到表格后再追加下一句。'),'']
-    example = next(r for r in items if r['id']=='reconcile-orders')
-    for pair in example['prompts'][:2]:
-        lines += ['> '+pair[zh], '']
-    lines += [tr('**Check your result.** ', '**验收要点**　')+example['expected'][zh], '',
-              tr('[Open the complete example]('+site+'#reconcile-orders) · [10 ways to steer a run]('+site+'#steer)',
-                 '[查看完整示例]('+site+'#reconcile-orders) · [10 条纠偏指令]('+site+'#steer)'), '',
-              '## '+tr('Browse by task','按任务查找'), '',
-              ' · '.join('['+c[zh]+'](#group-'+str(n)+')' for n,c in enumerate(categories)), '']
+    def filtered(name):
+        return site + ('&' if zh else '?') + 'category=' + name.lower()
+
+    example = next(r for r in items if r['id'] == 'release-notes')
+    lines = [
+        f'<a href="{site}"><img align="right" width="148" alt="" src="docs/parachute.svg"></a>', '',
+        '# Awesome Skydive Workflows', '',
+        tr(f'**[Browse {len(items)} workflows]({site})** · [简体中文](README.zh-CN.md)',
+           f'**[搜索 {len(items)} 个工作流]({site})** · [English](README.md)') +
+        tr(f' · [Download offline kit]({REPO}/archive/refs/heads/main.zip)',
+           f' · [下载离线包]({REPO}/archive/refs/heads/main.zip)'), '',
+        tr(f'Practice **OpenAI Skydive** with {len(prompts)} prompts in English and Simplified Chinese. Each task comes with a small sample file, a mid-task change and a result you can check.',
+           f'用 **OpenAI Skydive** 处理日常桌面任务。这里有 {len(prompts)} 组中英双语提示词，每个工作流都附带小样本、临时变更指令和可核对的预期结果。'), '',
+        tr(f'[Write GitHub release notes]({site}#release-notes) · [Reconcile Excel orders]({site}#reconcile-orders) · [Build a PowerPoint deck]({site}#slide-brief)',
+           f'[写 GitHub 发布说明]({site}#release-notes) · [用 Excel 对账]({site}#reconcile-orders) · [做 PowerPoint 复盘]({site}#slide-brief)'), '',
+        tr('## Which change could break your next upgrade?', '## 哪项变更会让旧命令失效？'), '',
+        tr('Keep these five changes on screen. Open a blank text editor beside them, start Skydive and read the prompt below.',
+           '把空白编辑器和下面五条变更并排放在屏幕上，启动 Skydive，念出第一条指令。'), '',
+        '```text', example['sample'], '```', '',
+        tr('**Start with this prompt**','**先给第一条指令**'), '',
+        '```text', example['prompts'][0][zh].replace('. Retain', '.\nRetain').replace('。保留', '。\n保留'), '```', '',
+        tr('**While it drafts, change the brief**','**起草时，临时追加一个要求**'), '',
+        '> ' + example['prompts'][1][zh], '',
+        tr('<details><summary>Check the draft against a reference answer</summary>',
+           '<details><summary>展开参考答案，核对草稿</summary>'), '',
+        tr('**Breaking change** — Update scripts to use `--output` instead of `--out` when moving to v1.4.0 (`#94`).',
+           '**升级提醒**　升级到 v1.4.0 前，把脚本里的 `--out` 改为 `--output`（`#94`）。'), '',
+        tr('- **New** — Export to CSV and follow the examples in the docs (`#91`, `#95`).',
+           '- **新增**　支持导出 CSV，文档附有示例（`#91`、`#95`）。'),
+        tr('- **Fixed** — Empty filters no longer leave the report blank (`#92`).',
+           '- **修复**　筛选条件为空时，报告不再显示空白（`#92`）。'), '',
+        tr('The internal cache rename (`#93`) has no user-facing action. Check the flag direction and ensure nothing was published.',
+           '缓存重命名（`#93`）属于内部重构，可省略。核对参数替换方向，确认没有发布任何内容。'), '',
+        '</details>', '',
+        tr(f'[Open all three prompts]({site}#release-notes) · [Report your result]({REPO}/issues/new?template=run.yml&title=%5BRun%5D%20release-notes)',
+           f'[查看完整三步指令]({site}#release-notes) · [提交这次实测]({REPO}/issues/new?template=run.yml&title=%5BRun%5D%20release-notes)'), '',
+        tr('Independent project. The samples are fictional. Guides are awaiting Skydive field tests. To browse offline, unzip the kit and open `docs/index.html`. Start Skydive separately.',
+           '这是独立社区项目。样本均为虚构，参考答案用于验收，全部工作流待 Skydive 真机实测。解压离线包后打开 `docs/index.html` 就能浏览，Skydive 需单独启动。'), '',
+        tr('## Find a workflow','## 按任务查找'), '',
+        tr('Choose a category to open its interactive collection, or expand the guides below to stay on GitHub.',
+           '点击分类打开对应的在线合集，或直接展开下方的 GitHub 指南。'), '',
+        ' · '.join(f'[{c[zh]}]({filtered(c[0])})' for c in categories), ''
+    ]
     for n,c in enumerate(categories):
-        lines += [f'<a id="group-{n}"></a>', '', '### '+c[zh], '',
-                  tr('| Workflow | Suggested apps | Sample |','| 工作流 | 建议应用 | 示例 |'), '|---|---|---|']
-        for r in items:
-            if r['category']==n:
-                lines.append(f"| [{r['title'][zh]}](workflows/{r['id']}.md) | {r['app']} | [{r['file'][-3:].upper()}](docs/samples/{r['file']}) |")
-        lines.append('')
-    lines += ['## '+tr('When the plan changes','临时调整与纠偏'), '']
+        group = [r for r in items if r['category'] == n]
+        lines += [f'<a id="group-{n}"></a>', '',
+                  f'<details><summary><strong>{c[zh]}</strong> · {len(group)} · {group[0]["title"][zh]}</summary>', '',
+                  tr('| Guide | Suggested apps | Sample |','| 操作指南 | 建议应用 | 示例 |'), '|---|---|---|']
+        for r in group:
+            page = f"workflows/{r['id']}.md" + ('#zh' if zh else '')
+            lines.append(f"| [{r['title'][zh]}]({page}) | {r['app']} | [{r['file'][-3:].upper()}](docs/samples/{r['file']}) |")
+        lines += ['', '</details>', '']
+    lines += [tr(f'**[Browse {len(steering)} steering prompts]({site}#steer)** · Try these when a task goes off track.',
+                 f'**[查看 {len(steering)} 条可复制的纠偏提示词]({site}#steer)** · 操作偏离预期时，可以试试下面几句。'), '',
+              '<details><summary>'+tr('Pause, redirect or verify a task','暂停、调整方向或核验任务')+'</summary>', '']
     lines += [f'{n}. {pair[zh]}' for n,pair in enumerate(steering,1)]
+    lines += ['', '</details>', '',
+              tr('## Help improve the collection','## 一起完善这个目录'), '',
+              tr('**Star this repository** to keep the sample files and prompts handy. If a workflow missed a step, tell us which one and how you recovered.',
+                 '**点 Star 收藏仓库**，方便下次查找提示词和样本。如果某一步没执行成功，欢迎告诉我们卡在哪里、如何恢复。'), '',
+              tr(f'[Report a run]({REPO}/issues/new?template=run.yml) · [Suggest a workflow]({REPO}/discussions) · [Contribute a guide](CONTRIBUTING.md)',
+                 f'[提交实测记录]({REPO}/issues/new?template=run.yml) · [建议新场景]({REPO}/discussions) · [贡献指南](CONTRIBUTING.md)')]
     lines += ['', '## '+tr('Related projects','相关项目'), '',
               tr('These independent GitHub projects are optional. Descriptions follow their maintainers’ READMEs. We have not tested compatibility.',
                  '以下是可选的独立项目，介绍来自各项目自述，本仓库未验证兼容性。'), '',
@@ -114,12 +148,8 @@ for zh in (0, 1):
         ('lymvista/DeskDive',['Agent','桌面助手'],['Native Rust desktop control across three platforms','三平台原生 Rust 桌面控制']),
         ('PallavAg/skydive-mac-cli',['CLI','命令行'],['Handing a Mac task to Skydive from a shell','从命令行把 Mac 任务交给 Skydive']),
         ('Samraaj/Pocketdive',['Companion','配套工具'],['Talking to Skydive from a phone browser','通过手机浏览器与 Skydive 对话']),
+        ('Wanli-Lee/awesome-skydive',['Collection','案例库'],['Firsthand Skydive demos grouped by app and outcome','按应用和结果查找 Skydive 实操案例']),
         ('LambdaHumanoid/Awesome-skydive-robotics',['Collection','案例库'],['Robot control experiments and demos','机器人控制实验和演示'])]:
         lines.append(f"| [{path.split('/')[-1]}](https://github.com/{path}) | {kind[zh]} | {use[zh]} |")
-    lines += ['', '## '+tr('Share what happened','分享实测结果'), '',
-              tr('Did the agent miss the blank cell, lose focus or recover after a correction? [File a run report]('+REPO+'/issues/new?template=run.yml) with the sample, outcome and manual steps. Remove private data. [Suggest a workflow]('+REPO+'/discussions).',
-                 '它是否漏了空值、切错窗口，或者在纠正后恢复？[提交实测记录]('+REPO+'/issues/new?template=run.yml)，写清样本、结果和人工介入，去掉隐私信息。也可以[建议新工作流]('+REPO+'/discussions)。'), '',
-              tr('The catalog runs on GitHub Pages. It does not connect to Skydive or operate your computer. Start your own Skydive session separately.',
-                 '目录托管在 GitHub Pages 上。网页不会连接 Skydive 或操作电脑，需要单独启动 Skydive。')]
     (ROOT / tr('README.md','README.zh-CN.md')).write_text('\n'.join(lines)+'\n',encoding='utf8')
 print(f'{len(items)} workflows, {len(prompts)} prompt pairs, {len(categories)} categories')

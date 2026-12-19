@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Find discrepancies hidden by a zero total
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Trace both totals back to the orders. Which row was excluded and why?
 B −5 and D +5 cancel to 0, absolute gap 10. C missing. A and E match.
 
 </details>
+
+<a id="zh"></a>
 
 # 找出被总额抵消的订单差异
 

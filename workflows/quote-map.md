@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Map interview quotes to themes
 
 **Word / Pages** · Awaiting a Skydive run
@@ -36,6 +38,8 @@ Check that no one is counted twice in a theme and explain why totals can exceed 
 Setup 2 with opposing views, export 2, price 1. I03 appears in two themes. Four people.
 
 </details>
+
+<a id="zh"></a>
 
 # 把访谈原话映射到主题
 

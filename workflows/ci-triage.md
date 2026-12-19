@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Locate the first failing CI step
 
 **VS Code / TextEdit** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Which explanation is proven and which is only a hypothesis? Do not run commands.
 09:02 test_export got 11 instead of 12. Cache miss is a warning. Package and publish skipped. Cause unknown.
 
 </details>
+
+<a id="zh"></a>
 
 # 定位 CI 首个失败步骤
 

@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Turn a rough bug note into a reproduction guide
 
 **VS Code / TextEdit** · Awaiting a Skydive run
@@ -36,6 +38,8 @@ Read the steps in order and check that the symptom appears after clearing the fi
 Build 42, Chrome on macOS. West persists after clearing, 2/3 trials, refresh helps. No fabricated log.
 
 </details>
+
+<a id="zh"></a>
 
 # 把零散反馈写成复现步骤
 

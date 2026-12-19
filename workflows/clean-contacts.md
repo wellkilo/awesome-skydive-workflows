@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Deduplicate a contact list
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -40,6 +42,8 @@ Show how every source ID maps to a kept, discarded or review row. Check for lost
 Keep 03 and 02, discard 01 and 05 respectively, review 04. All five IDs accounted for.
 
 </details>
+
+<a id="zh"></a>
 
 # 按最新记录清理重复联系人
 

@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Build an evidence matrix
 
 **Word / Pages** · Awaiting a Skydive run
@@ -35,6 +37,8 @@ Check every denominator and explain why an interview with no rate should not be 
 A 80% without control. B 72% vs 68%, gap 4 percentage points. C unmeasured.
 
 </details>
+
+<a id="zh"></a>
 
 # 建立研究证据矩阵
 

@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Chart weekly orders by channel
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -39,6 +41,8 @@ Read the three bar totals and verify the last growth rate from the source rows.
 Totals 100, 100, 150. Growth blank, 0%, 50%. W03 splits 90 Web and 60 Store.
 
 </details>
+
+<a id="zh"></a>
 
 # 按渠道制作每周订单图
 

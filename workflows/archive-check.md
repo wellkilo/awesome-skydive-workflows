@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Check a delivery manifest before sharing
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Which files need review? Check all five rows and explain what equal sizes cannot
 guide and blank match size. data short 20 bytes. cover missing. extra unexpected. Size alone cannot prove identical content.
 
 </details>
+
+<a id="zh"></a>
 
 # 分享前核验交付清单
 

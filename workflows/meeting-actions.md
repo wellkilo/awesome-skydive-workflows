@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Turn meeting notes into assigned tasks
 
 **Word / Pages** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Quote the source line for each task and flag any owner or date you inferred.
 Three tasks. Mira due 10 May, Jon lacks a date, FAQ due 14 May lacks an owner. Logo stays. Dark theme tentative.
 
 </details>
+
+<a id="zh"></a>
 
 # 从会议纪要提取行动项
 

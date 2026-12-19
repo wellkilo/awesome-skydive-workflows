@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Compare two API contracts
 
 **VS Code / TextEdit** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Verify the type of id, the unchanged field and the required fields for a new POS
 id becomes string, price unchanged, title removed, name and currency added. POST requires both. Rename intent unknown.
 
 </details>
+
+<a id="zh"></a>
 
 # 对比两版 API 契约
 

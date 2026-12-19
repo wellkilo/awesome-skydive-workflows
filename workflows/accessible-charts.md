@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Write accessible chart descriptions
 
 **PowerPoint / Keynote** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Read the description without looking at colors. Check that it does not invent a 
 Monday 12, Tuesday peak 30, Wednesday 18. No explanation of cause. Report caption fallback if used.
 
 </details>
+
+<a id="zh"></a>
 
 # 为图表添加无障碍说明
 

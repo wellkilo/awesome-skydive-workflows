@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Select the latest approved file per project
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Compare versions numerically and explain why the largest filename may be wrong.
 Select guide_v10.pdf and brief_v1.txt. Flag guide_v11.pdf as draft. Logo has no approved version.
 
 </details>
+
+<a id="zh"></a>
 
 # 按项目挑出最新批准版
 

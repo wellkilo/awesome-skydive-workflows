@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Draft a reply with an unresolved time zone
 
 **Text editor / Word** · Awaiting a Skydive run
@@ -35,6 +37,8 @@ Read the draft back. Which commitments did you deliberately leave open?
 Thursday works, 15:00 needs a time zone, roadmap pending. No attachment or sent message.
 
 </details>
+
+<a id="zh"></a>
 
 # 起草时区未定的会议回复
 

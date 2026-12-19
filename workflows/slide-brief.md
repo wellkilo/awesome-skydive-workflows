@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Make a three-slide pilot recap
 
 **PowerPoint / Keynote** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Inspect slide thumbnails and chart labels. Check for clipped text and read out t
 Three slides. 45% to 68%, +23 points. Mina to observe five users. No causal claim.
 
 </details>
+
+<a id="zh"></a>
 
 # 做三页试点复盘幻灯片
 

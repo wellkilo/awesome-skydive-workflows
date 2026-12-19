@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Review duplicate files without deleting anything
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Explain which pair warrants a content comparison and why no file should be delet
 A/report.pdf and C/copy.pdf match. B shares a name only. D shares size only. No deletion.
 
 </details>
+
+<a id="zh"></a>
 
 # 只做重复文件核对，不删除
 

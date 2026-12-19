@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Deduplicate a reading list by DOI
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Read back the surviving IDs, aliases and review set. Verify that all source refe
 R1 retains R2 as alias, R4 unique, R3 needs review. These are fictional records.
 
 </details>
+
+<a id="zh"></a>
 
 # 按 DOI 整理阅读清单
 

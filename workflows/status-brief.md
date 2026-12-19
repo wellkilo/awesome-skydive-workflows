@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Write a status brief from conflicting updates
 
 **Word / Pages** · Awaiting a Skydive run
@@ -36,6 +38,8 @@ Point to the note that superseded the original blocker and identify the remainin
 Export passed. Mobile needs Sam’s phone. FAQ awaits Jo’s review. No invented date.
 
 </details>
+
+<a id="zh"></a>
 
 # 合并相互冲突的项目进展
 

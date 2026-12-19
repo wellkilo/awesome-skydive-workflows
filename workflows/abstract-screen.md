@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Screen study abstracts against criteria
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Reconcile totals for include, exclude and review and show the reason for each ex
 Include P1 and P5. Exclude P2 for year and P3 for design. Review P4 population.
 
 </details>
+
+<a id="zh"></a>
 
 # 按标准筛选文献摘要
 

@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Triage a GitHub issue backlog
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Explain why reports about the same feature may be unrelated and check that all I
 18 first. 17 and 19 likely overlap. 21 is an encoding issue. 20 is a request. Five rows retained.
 
 </details>
+
+<a id="zh"></a>
 
 # 对 GitHub 工单分级去重
 

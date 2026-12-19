@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Fit an agenda into a fixed slot
 
 **Word / Pages** · Awaiting a Skydive run
@@ -38,6 +40,8 @@ Walk through the handoffs and check for gaps, overlaps or a late finish.
 Originally 35 minutes. Revised starts 09:30, 09:35, 09:45, 09:57. Demo 10 minutes. Ends 10:00.
 
 </details>
+
+<a id="zh"></a>
 
 # 把超时议程压回半小时
 

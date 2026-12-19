@@ -1,3 +1,5 @@
+[All workflows](../README.md) · [简体中文](#zh)
+
 # Build a restock watchlist
 
 **Excel / Numbers** · Awaiting a Skydive run
@@ -37,6 +39,8 @@ Read each available quantity and tell me which formatting rule applies to it.
 M1 = 9 low, M2 = 10 normal, M3 = −2 negative, M4 = 20 normal.
 
 </details>
+
+<a id="zh"></a>
 
 # 制作补货预警表
 
