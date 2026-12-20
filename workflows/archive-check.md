@@ -6,6 +6,8 @@
 
 [Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#archive-check) · [archive-check.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/archive-check.csv) · [GitHub](../docs/samples/archive-check.csv)
 
+[Try the browser exercise](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=archive-check) · Classify the rows and check your answers before opening a spreadsheet.
+
 Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
 
 ```text
@@ -48,6 +50,8 @@ guide and blank match size. data short 20 bytes. cover missing. extra unexpected
 **Excel / Numbers** · 待 Skydive 实测
 
 [在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#archive-check) · [archive-check.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/archive-check.csv) · [GitHub](../docs/samples/archive-check.csv)
+
+[在浏览器里试做](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=archive-check&lang=zh) · 先给每行分类并核对答案，再打开表格完成下方的完整练习。
 
 用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
 

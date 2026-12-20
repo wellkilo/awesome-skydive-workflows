@@ -84,6 +84,56 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(sum(gaps.values()), 0)
         self.assertEqual(sum(map(abs, gaps.values())), 10)
 
+    def test_browser_exercises(self):
+        published = (ROOT / 'docs/data.js').read_text(encoding='utf8')
+        data = json.loads(published.removeprefix('const catalog = ').removesuffix(';\n'))
+        tasks = {item['id']: item['practice'] for item in data['items'] if 'practice' in item}
+        self.assertEqual(set(tasks), {'reconcile-orders', 'issue-triage', 'archive-check'})
+        for slug, exercise in tasks.items():
+            self.assertEqual(exercise['rows'], [list(row.values()) for row in sample(slug)])
+            guide = (ROOT / 'workflows' / (slug + '.md')).read_text(encoding='utf8')
+            for index, query in [('README.md', ''), ('README.zh-CN.md', '&lang=zh')]:
+                link = 'try.html?task=' + slug + query + ')'
+                self.assertIn(link, (ROOT / index).read_text(encoding='utf8'))
+                self.assertIn(link, guide)
+        for page in ['index.html', 'try.html']:
+            html = (ROOT / 'docs' / page).read_text(encoding='utf8')
+            scripts = re.findall(r'<script defer src="([^"]+)"', html)
+            self.assertEqual(scripts, ['data.js', 'common.js', 'app.js' if page == 'index.html' else 'try.js'])
+            for file in scripts + re.findall(r'rel="stylesheet" href="([^"]+)"', html):
+                self.assertTrue((ROOT / 'docs' / file).is_file(), file)
+
+    def test_browser_answer_keys(self):
+        keys = {item['id']: item['practice']['answers'] for item in catalog['items'] if 'practice' in item}
+        for row in sample('reconcile-orders'):
+            result = 'missing'
+            if row['received']:
+                gap = int(row['received']) - int(row['expected'])
+                result = 'match' if gap == 0 else ('short' if gap < 0 else 'over')
+            self.assertEqual(keys['reconcile-orders'][row['order']], result)
+        for row in sample('archive-check'):
+            expected, actual = row['expected_bytes'], row['actual_bytes']
+            if not expected:
+                result = 'extra'
+            elif not actual:
+                result = 'missing'
+            else:
+                self.assertLessEqual(int(actual), int(expected))
+                result = 'match' if actual == expected else 'short'
+            self.assertEqual(keys['archive-check'][row['file']], result)
+        for row in sample('issue-triage'):
+            report = row['report'].lower()
+            if 'loses unsaved' in report:
+                result = 'first'
+            elif 'mac' in report and 'filter' in report:
+                result = 'pair'
+            elif 'request' in report:
+                result = 'request'
+            else:
+                self.assertIn('encoding', report)
+                result = 'bug'
+            self.assertEqual(keys['issue-triage'][row['id']], result)
+
     def test_contacts(self):
         rows = sorted(sample('clean-contacts'), key=lambda row: row['updated'])
         kept = {r['email'].lower(): r['id'] for r in rows if r['email']}

@@ -12,7 +12,9 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python -m unittest -v
-      - run: node --check docs/app.js && node --check docs/data.js
+      - name: Check site scripts
+        run: |
+          for file in docs/*.js; do node --check "$file"; done
       - name: Check generated files
         run: |
           git diff --exit-code

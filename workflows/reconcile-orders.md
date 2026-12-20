@@ -6,6 +6,8 @@
 
 [Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#reconcile-orders) · [reconcile-orders.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/reconcile-orders.csv) · [GitHub](../docs/samples/reconcile-orders.csv)
 
+[Try the browser exercise](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=reconcile-orders) · Classify the rows and check your answers before opening a spreadsheet.
+
 Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
 
 ```text
@@ -48,6 +50,8 @@ B −5 and D +5 cancel to 0, absolute gap 10. C missing. A and E match.
 **Excel / Numbers** · 待 Skydive 实测
 
 [在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#reconcile-orders) · [reconcile-orders.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/reconcile-orders.csv) · [GitHub](../docs/samples/reconcile-orders.csv)
+
+[在浏览器里试做](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=reconcile-orders&lang=zh) · 先给每行分类并核对答案，再打开表格完成下方的完整练习。
 
 用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
 

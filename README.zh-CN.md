@@ -4,9 +4,13 @@
 
 > OpenAI Skydive 支持通过语音或文字操作桌面应用，执行过程中可以随时调整指令。
 
-[搜索工作流](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh) · [English](README.md) · [下载离线包](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
+**[试着给 5 张 GitHub 工单分类](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage&lang=zh)** · [浏览 30 个工作流](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh) · [English](README.md) · [下载离线包](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
 
-每项练习包含一份虚构样本、三条指令和参考答案。先让 Skydive 开始操作，中途改变一项要求，最后核对结果。所有练习均待 Skydive 真机实测。
+三张工单都提到了 CSV 导出，哪两张可能说的是同一个问题？可以自己试试，也可以复制指令交给 Skydive。题目使用虚构数据，浏览器会逐行核对答案。
+
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage&lang=zh"><img src=".github/media/workflows-zh.gif" width="700" alt="浏览器逐行核对工单，指出 Windows 编码问题被误归为 Mac 导出问题"></a>
+
+*动图用脚本演示练习页的纠错过程。桌面工作流仍待 Skydive 真机实测。*
 
 ## 目录
 
@@ -21,11 +25,11 @@
 
 ## 快速上手
 
-把[发布说明练习](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes)和空白编辑器并排打开。请 Skydive 根据五条变更起草发布说明。写到一半时，临时要求把影响升级的改动放在最前面。检查迁移方向是否为从 `--out` 改为 `--output`，并确认草稿只保存在本地。
+还有两道练习可以直接在浏览器里做，无需下载文件。试试[核对五笔订单](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=reconcile-orders&lang=zh)，找出金额互相抵消的两笔差异。或是[核验交付清单](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=archive-check&lang=zh)，看看能不能区分空文件和缺失文件。
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh&category=development"><img src=".github/media/workflows-zh.gif" width="500" alt="在目录中搜索发布说明、复制提示词并展开预期结果"></a>
+想试桌面操作，可以启动 Skydive 和空白编辑器。在[发布说明指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes)中点击**复制首条指令和样本**，粘贴给 Skydive。写到一半时，请它把影响升级的改动放在最前面。检查迁移方向是否为从 `--out` 改为 `--output`，并确认草稿只保存在本地。
 
-动图演示的是网站操作。实际练习时请单独启动 Skydive。遇到窗口切换或输入焦点丢失时，可以使用[纠偏提示词](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#steer)。
+这里有 100 组中英双语提示词。每个工作流都有启动、临时调整、核对结果三条指令。另有 10 条[纠偏提示词](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#steer)，可在窗口切错或操作偏离任务时使用。
 
 ## 表格处理
 

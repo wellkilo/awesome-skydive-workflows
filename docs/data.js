@@ -57,6 +57,86 @@ const catalog = {
     },
     {
       "id": "reconcile-orders",
+      "practice": {
+        "name": [
+          "Orders",
+          "订单对账"
+        ],
+        "question": [
+          "Which payments cancel each other out?",
+          "哪两笔收款的差额互相抵消了？"
+        ],
+        "rule": [
+          "Compare each receipt with the expected amount. A dash means the receipt is missing. Zero is a recorded amount.",
+          "逐笔比较实收和应收。横线表示缺少收款记录，数字 0 表示有记录且金额为零。"
+        ],
+        "columns": [
+          [
+            "Order",
+            "订单"
+          ],
+          [
+            "Expected",
+            "应收"
+          ],
+          [
+            "Received",
+            "实收"
+          ]
+        ],
+        "choices": {
+          "match": [
+            "Match",
+            "相符"
+          ],
+          "short": [
+            "Short",
+            "少收"
+          ],
+          "over": [
+            "Overpaid",
+            "多收"
+          ],
+          "missing": [
+            "Missing",
+            "缺记录"
+          ]
+        },
+        "answers": {
+          "A": "match",
+          "B": "short",
+          "C": "missing",
+          "D": "over",
+          "E": "match"
+        },
+        "rows": [
+          [
+            "A",
+            "120",
+            "120"
+          ],
+          [
+            "B",
+            "95",
+            "90"
+          ],
+          [
+            "C",
+            "60",
+            ""
+          ],
+          [
+            "D",
+            "40",
+            "45"
+          ],
+          [
+            "E",
+            "0",
+            "0"
+          ]
+        ]
+      },
       "category": 0,
       "app": "Excel / Numbers",
       "title": [
@@ -347,6 +427,86 @@ const catalog = {
     },
     {
       "id": "issue-triage",
+      "practice": {
+        "name": [
+          "GitHub issues",
+          "GitHub 工单"
+        ],
+        "question": [
+          "Which issue should you investigate first?",
+          "哪张工单应该最先排查？"
+        ],
+        "rule": [
+          "Prioritize data loss. Mark both reports of the same symptom on the same platform as a possible pair. Separate other bugs from feature requests.",
+          "数据丢失风险优先。同一平台上症状相似的两条报告都标为疑似重复，其余区分为普通缺陷和功能需求。"
+        ],
+        "columns": [
+          [
+            "Issue",
+            "编号"
+          ],
+          [
+            "Area",
+            "模块"
+          ],
+          [
+            "Report",
+            "问题描述"
+          ]
+        ],
+        "choices": {
+          "first": [
+            "Urgent",
+            "优先排查"
+          ],
+          "pair": [
+            "Possible pair",
+            "疑似重复"
+          ],
+          "bug": [
+            "Other bug",
+            "普通缺陷"
+          ],
+          "request": [
+            "Request",
+            "功能需求"
+          ]
+        },
+        "answers": {
+          "17": "pair",
+          "18": "first",
+          "19": "pair",
+          "20": "request",
+          "21": "bug"
+        },
+        "rows": [
+          [
+            "17",
+            "export",
+            "CSV empty with date filter on Mac"
+          ],
+          [
+            "18",
+            "editor",
+            "Undo loses unsaved paragraph"
+          ],
+          [
+            "19",
+            "export",
+            "Date-filtered CSV has headers only on macOS"
+          ],
+          [
+            "20",
+            "editor",
+            "Request shortcut for heading"
+          ],
+          [
+            "21",
+            "export",
+            "CSV encoding differs on Windows"
+          ]
+        ]
+      },
       "category": 2,
       "app": "Excel / Numbers",
       "title": [
@@ -869,6 +1029,86 @@ const catalog = {
     },
     {
       "id": "archive-check",
+      "practice": {
+        "name": [
+          "File delivery",
+          "交付核验"
+        ],
+        "question": [
+          "Did every file arrive in full?",
+          "交付的文件都收齐了吗？"
+        ],
+        "rule": [
+          "Compare the file sizes in bytes. A dash means the file is absent from that list. A zero-byte file is present.",
+          "逐个核对文件的字节数。横线表示该清单中没有此文件，0 字节的文件仍算存在。"
+        ],
+        "columns": [
+          [
+            "File",
+            "文件"
+          ],
+          [
+            "Expected",
+            "预期"
+          ],
+          [
+            "Received",
+            "实际"
+          ]
+        ],
+        "choices": {
+          "match": [
+            "Same size",
+            "大小相符"
+          ],
+          "short": [
+            "Partial",
+            "不完整"
+          ],
+          "missing": [
+            "Missing",
+            "缺失"
+          ],
+          "extra": [
+            "Extra",
+            "额外"
+          ]
+        },
+        "answers": {
+          "guide.pdf": "match",
+          "data.csv": "short",
+          "cover.png": "missing",
+          "extra.txt": "extra",
+          "blank.txt": "match"
+        },
+        "rows": [
+          [
+            "guide.pdf",
+            "120",
+            "120"
+          ],
+          [
+            "data.csv",
+            "500",
+            "480"
+          ],
+          [
+            "cover.png",
+            "300",
+            ""
+          ],
+          [
+            "extra.txt",
+            "",
+            "40"
+          ],
+          [
+            "blank.txt",
+            "0",
+            "0"
+          ]
+        ]
+      },
       "category": 5,
       "app": "Excel / Numbers",
       "title": [

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse OpenAI Skydive workflows for Excel, GitHub, PowerPoint and more. Copy prompts in English or Chinese, try sample files and check expected results.">
+<meta name="description" content="Try OpenAI Skydive workflows in your browser. Triage GitHub issues, reconcile orders or check a file delivery. Explore 30 guides with English and Chinese prompts.">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#234ddd">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Awesome Skydive Workflows">
-<meta property="og:description" content="From GitHub release notes to Excel reconciliation. Explore bilingual prompts, sample files and expected results.">
+<meta property="og:description" content="Try three hands-on browser tasks, then explore 30 bilingual workflows with sample files and expected results.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
 <meta property="og:image:alt" content="Awesome Skydive Workflows. A parachute delivering a checked package.">
 <meta property="og:image:width" content="1280">
@@ -18,6 +18,7 @@
 <title>Awesome Skydive Workflows</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
+<script defer src="common.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -30,8 +31,11 @@
 <div class="copy">
 <div class="eyebrow" id="sub"></div>
 <h1>Awesome Skydive<br>Workflows<span>.</span></h1>
-<p id="intro"></p>
-<a class="primary" id="start" href="#reconcile-orders"></a><a href="#steer" id="tips"></a>
+<p id="intro">Try a browser exercise on your own or with OpenAI Skydive. Check your answers, then use the guides to practice in desktop apps.</p>
+<div class="hero-links">
+<a class="primary" id="practice" href="try.html?task=reconcile-orders">Try in browser →</a>
+<a id="start" href="#reconcile-orders">Sample guide</a><a href="#steer" id="tips">Steering prompts</a>
+</div>
 </div>
 <svg viewBox="0 0 400 300" class="art" aria-hidden="true">
 <g fill="none" stroke="#92afe2" stroke-width="1.5"><path d="M60 203c-23 0-23-27-3-29 4-33 50-35 57-2 26-5 31 31 10 31z"/><path d="M304 60c-16 0-16-20-1-21 3-22 34-24 40 0 18-4 23 21 5 21z"/><path stroke-dasharray="5 6" d="M-12 279c70-84 112 24 200-20S315 278 414 175"/></g>
@@ -49,6 +53,7 @@
 <div id="filters"></div>
 <div class="notice"><span id="count" role="status"></span><span id="state"></span></div>
 <div id="grid"></div>
+<noscript><a href="https://github.com/wellkilo/awesome-skydive-workflows#contents">Browse all the guides on GitHub</a></noscript>
 <footer><p id="foot"></p><a id="suggest" href="https://github.com/wellkilo/awesome-skydive-workflows/discussions"></a></footer>
 </main>
 <dialog aria-labelledby="name"><div class="bar"><button id="link"></button><button id="guide-lang"></button><button id="close"></button></div><article></article></dialog>

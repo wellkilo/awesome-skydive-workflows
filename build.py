@@ -33,6 +33,18 @@ for row in items:
         assert len(records) > 1 and len(records[0]) > 1
         assert all(len(r) == len(records[0]) for r in records), slug
         assert all(not c.lstrip().startswith(('=', '+', '-', '@')) for r in records for c in r), slug
+        if 'practice' in row:
+            practice = row['practice']
+            for pair in (practice['name'], practice['question'], practice['rule'],
+                         *practice['columns'], *practice['choices'].values()):
+                check_pair(pair)
+            assert len(practice['columns']) == len(records[0]), slug
+            keys = [record[0] for record in records[1:]]
+            assert len(set(keys)) == len(keys) and set(keys) == practice['answers'].keys(), slug
+            assert set(practice['answers'].values()) <= practice['choices'].keys(), slug
+            practice['rows'] = records[1:]
+    else:
+        assert 'practice' not in row, slug
     assert len(row['prompts']) == 3
     for pair in [row['title'], row['expected'], *row['prompts']]:
         check_pair(pair)
@@ -62,6 +74,11 @@ for row in items:
                   f"[{tr('Open guide','在线查看')}]({url}) · [{row['file']}]({dl}) · [GitHub](../docs/samples/{row['file']})",
                   tr('Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.',
                      '用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。')]
+        if 'practice' in row:
+            practice_url = WEB + 'try.html?task=' + row['id'] + ('&lang=zh' if zh else '')
+            parts.insert(-1, f"[{tr('Try the browser exercise', '在浏览器里试做')}]({practice_url}) · " +
+                         tr('Classify the rows and check your answers before opening a spreadsheet.',
+                            '先给每行分类并核对答案，再打开表格完成下方的完整练习。'))
         if row['id'] == 'clean-contacts':
             parts.append(tr('Import the ID column as text to retain leading zeros.', '导入时将编号列设为文本，保留前导零。'))
         parts.append('```text\n'+row['sample']+'\n```')

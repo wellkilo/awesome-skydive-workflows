@@ -4,9 +4,13 @@
 
 > OpenAI Skydive lets you guide a desktop task by voice or text and change instructions while the task is in progress.
 
-[Search the workflows](https://wellkilo.github.io/awesome-skydive-workflows/) · [简体中文](README.zh-CN.md) · [Download the offline kit](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
+**[Triage five GitHub issues](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage)** · [Browse 30 workflows](https://wellkilo.github.io/awesome-skydive-workflows/) · [简体中文](README.zh-CN.md) · [Offline kit](https://github.com/wellkilo/awesome-skydive-workflows/archive/refs/heads/main.zip)
 
-Each exercise pairs a fictional input with three prompts. Start the task, change one requirement, then check the result. The guides are awaiting Skydive field tests.
+Three issues mention CSV exports. Which two might be duplicates? Try it yourself or copy the prompt for Skydive. Your browser checks each choice using fictional reports.
+
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage"><img src=".github/media/workflows-en.gif" width="700" alt="A browser exercise flags a Windows encoding bug incorrectly grouped with two Mac export reports"></a>
+
+*Scripted walkthrough of the exercise. The desktop workflows await Skydive field tests.*
 
 ## Contents
 
@@ -21,11 +25,11 @@ Each exercise pairs a fictional input with three prompts. Start the task, change
 
 ## Getting started
 
-Open the [release notes example](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes) beside a blank editor. Ask Skydive to draft a release from the five changes. While it writes, ask it to put the breaking change first. Check that the migration goes from `--out` to `--output` and that the draft stays local.
+Try two more tasks in your browser. [Reconcile five orders](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=reconcile-orders) to find payment errors that cancel out, or [check a file delivery](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=archive-check) to distinguish an empty file from a missing one. Neither exercise requires a download.
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/?category=development"><img src=".github/media/workflows-en.gif" width="500" alt="Catalog walkthrough showing how to find a guide, copy a prompt and reveal the expected result"></a>
+For a desktop task, start Skydive and open a blank editor. In the [release notes guide](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes), choose **Copy first prompt + sample**. Paste it into Skydive. Midway through the draft, ask it to put the breaking change first. Check that the migration goes from `--out` to `--output` and that the draft stays local.
 
-The recording shows the catalog interface. Start Skydive separately to run the exercise. If the active window changes, try one of the [steering prompts](https://wellkilo.github.io/awesome-skydive-workflows/#steer).
+The 100 prompts come in English and Simplified Chinese. Each workflow has three steps to start, revise and verify the task. Ten additional [steering prompts](https://wellkilo.github.io/awesome-skydive-workflows/#steer) help when the wrong window opens or the task goes off course.
 
 ## Spreadsheets
 

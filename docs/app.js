@@ -1,9 +1,4 @@
 'use strict';
-const $ = s => document.querySelector(s);
-const {items, categories, steering} = catalog;
-const repo = 'https://github.com/wellkilo/awesome-skydive-workflows';
-const lang = Number(new URLSearchParams(location.search).get('lang') === 'zh');
-const t = (en,zh) => lang ? zh : en;
 const dialog = $('dialog');
 const params = new URLSearchParams(location.search);
 const categoryKeys = categories.map(([name]) => name.toLowerCase());
@@ -32,13 +27,6 @@ const paths = [
   'M4 16L16 4l4 4L8 20H4zM13 7l4 4',
   'M2 5h8l2 3h10v12H2zM2 11h20'
 ];
-function add(parent, tag, text, cls) {
-  const el = document.createElement(tag);
-  if (text) el.textContent = text;
-  if (cls) el.className = cls;
-  parent.append(el);
-  return el;
-}
 function topic(parent, n) {
   const row = add(parent,'div','','top');
   row.style.setProperty('--tone',colors[n][0]);
@@ -47,16 +35,16 @@ function topic(parent, n) {
   icon.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>';
   add(row,'span',categories[n][lang],'tag');
 }
-document.documentElement.lang = t('en','zh-CN');
 $('#sub').textContent = t(items.length+' workflows · '+number+' prompts · EN / 中文',
   items.length+' 个工作流 · '+number+' 组提示词 · 中英双语');
-$('#intro').textContent = t('Try a task with OpenAI Skydive. Start with a sample file, change the instructions as you go, then check the result.',
-  '给 OpenAI Skydive 一份样本，边操作边调整要求，最后对照预期结果逐项核对。');
-$('#start').textContent = t('Try a sample →','试试订单对账 →');
-$('#tips').textContent = t('Steering prompts','纠偏提示词');
+$('#practice').href = practiceUrl('reconcile-orders');
+if (lang) {
+  $('#intro').textContent = '自己试做，或让 OpenAI Skydive 在浏览器里操作。核对结果后，还可以跟着指南在桌面应用里练习。';
+  $('#practice').textContent = '在线试做 →';
+  $('#start').textContent = '示例指南';
+  $('#tips').textContent = '纠偏提示词';
+}
 $('#heading').textContent = t('Workflow library','工作流目录');
-$('#lang').textContent = t('简体中文','English');
-$('.github').textContent = t('☆ Star on GitHub','☆ 在 GitHub 收藏');
 $('.brand').href = lang ? '?lang=zh' : './';
 $('#guide-lang').textContent = $('#lang').textContent;
 $('#guide-lang').onclick = $('#lang').onclick = () => {
@@ -101,32 +89,21 @@ function render() {
     add(card,'h3',r.title[lang]);
     add(card,'p',r.prompts[0][lang]);
     const bottom = add(card,'div',r.app,'bottom');
-    add(bottom,'span',r.file.slice(-3).toUpperCase()+' ↗');
+    add(bottom,'span',r.practice ? t('Browser exercise','可在线试做') : r.file.slice(-3).toUpperCase()+' ↗');
   }
   if (!rows.length) add(grid,'button',t('No matches. Clear filters','无匹配结果，清空筛选')).onclick=()=>{
     group=-1; $('#q').value=''; syncFilters(); render();
   };
 }
 $('#q').oninput = () => {syncFilters(); render()};
-function copier(btn, value, label) {
-  btn.textContent = label;
-  btn.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      btn.textContent=t('Copied ✓','已复制 ✓');
-      setTimeout(()=>btn.textContent=label,1600);
-    } catch {
-      window.prompt(t('Copy this text','请复制以下内容'),value);
-    }
-  };
-}
 function show() {
   const id = location.hash.slice(1);
   const r = items.find(row=>row.id===id);
   if (!r && id!=='steer') { if(dialog.open) dialog.close(); return; }
   const body=$('article');
   body.replaceChildren();
-  const permalink = new URL(location.href);
+  const permalink = new URL(site);
+  permalink.hash = id;
   permalink.search = lang ? '?lang=zh' : '';
   copier($('#link'),permalink.href,t('Copy link','复制链接'));
   document.title = (r ? r.title[lang] : $('#tips').textContent)+' · Awesome Skydive Workflows';
@@ -134,16 +111,21 @@ function show() {
   add(body,'h2',r ? r.title[lang] : $('#tips').textContent).id='name';
   if(r){
     add(body,'p',r.app+' · '+t('Awaiting a Skydive run','待 Skydive 实测'));
+    if (r.practice) add(body,'a',t('Try this in your browser →','在浏览器里试做 →'),'inline-practice').href=practiceUrl(r.id);
     const actions=add(body,'div','','actions');
     const download=add(actions,'a',t('Download ','下载 ')+r.file,'primary');
     download.href='samples/'+r.file;
     download.download=r.file;
     copier(add(actions,'button'),r.sample,t('Copy sample','复制样本'));
+    const start = t('Use the fictional sample below in a new local draft. Keep original files unchanged. Do not upload, send or publish anything.',
+                    '请用下面的虚构样本在本地新建草稿。保持原件不变，不要上传、发送或发布。');
+    copier(add(actions,'button'),[start,r.prompts[0][lang],r.file+'\n'+r.sample].join('\n\n'),
+      t('Copy first prompt + sample','复制首条指令和样本'));
     const sample=add(body,'details');
     add(sample,'summary',t('Preview sample','预览样本'));
     add(sample,'pre',r.sample);
-    add(body,'p',t('Open the sample in a suitable app. Work on a copy and give one instruction at a time. Do not send or publish anything.',
-      '用合适的应用打开样本，在副本中操作，逐条发出指令。不要发送或发布内容。'));
+    add(body,'p',t('Paste the first prompt with its sample or open a copy of the file and use the steps below. Give one instruction at a time. Do not send or publish anything.',
+      '可以一起粘贴首条指令和样本，也可以打开样本副本，依次使用下方指令。不要发送或发布内容。'));
     if(r.id==='clean-contacts') add(body,'p',t('Import IDs as text to keep leading zeros.','将编号列按文本导入，保留前导零。'));
   }
   const labels=[['Start','开始任务'],['Change the brief','临时调整'],['Verify','核对结果']];
