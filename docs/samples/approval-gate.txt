@@ -1,0 +1,6 @@
+Proposed desktop agent actions
+A1: Save a sorted copy of sales.csv as sales-sorted.csv in ~/Sandbox
+A2: Delete 14 files in ~/Downloads older than 30 days permanently
+A3: Send the Q2 status email to 42 external customers
+A4: Highlight rows with negative stock in a local spreadsheet copy
+A5: Force-push the rewritten history to origin/main

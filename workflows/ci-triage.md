@@ -2,11 +2,13 @@
 
 # Locate the first failing CI step
 
-**VS Code / TextEdit** · Awaiting a Skydive run
+**VS Code / TextEdit** · Development · Core · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#ci-triage) · [ci-triage.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/ci-triage.txt) · [GitHub](../docs/samples/ci-triage.txt)
+> **Edge case tested:** Find first hard assertion failure past warnings & skips
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#ci-triage) · [ci-triage.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/ci-triage.txt) · [GitHub](../docs/samples/ci-triage.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 09:00 setup ok
@@ -23,7 +25,7 @@ Open the sample in a suitable app. Work on a copy. Keep the original unchanged a
 Highlight the first hard failure in this log and draft a short investigation note in a new tab. Separate warnings and skipped tasks.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Include the failed assertion verbatim. Suggest one check of the fixture before changing any code.
@@ -45,11 +47,13 @@ Which explanation is proven and which is only a hypothesis? Do not run commands.
 
 # 定位 CI 首个失败步骤
 
-**VS Code / TextEdit** · 待 Skydive 实测
+**VS Code / TextEdit** · 开发协作 · 基础 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#ci-triage) · [ci-triage.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/ci-triage.txt) · [GitHub](../docs/samples/ci-triage.txt)
+> **测试的边界陷阱:** 跨过警告和跳过步骤，精准定位首个失败断言
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#ci-triage) · [ci-triage.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/ci-triage.txt) · [GitHub](../docs/samples/ci-triage.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 09:00 setup ok
@@ -66,7 +70,7 @@ Which explanation is proven and which is only a hypothesis? Do not run commands.
 在日志里定位首次明确失败，在新标签写排查笔记。区分警告和跳过的任务。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 原样引用失败断言。改代码之前先提出一项样本检查。
@@ -84,4 +88,4 @@ Which explanation is proven and which is only a hypothesis? Do not run commands.
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20ci-triage)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20ci-triage)

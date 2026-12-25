@@ -2,11 +2,13 @@
 
 # Design a date-based folder tree
 
-**TextEdit / VS Code** · Awaiting a Skydive run
+**TextEdit / VS Code** · Files · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#folder-plan) · [folder-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/folder-plan.txt) · [GitHub](../docs/samples/folder-plan.txt)
+> **Edge case tested:** Catch invalid month 2026-13 and undated files without guessing
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#folder-plan) · [folder-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/folder-plan.txt) · [GitHub](../docs/samples/folder-plan.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 2026-03_invoice.pdf
@@ -22,7 +24,7 @@ undated_notes.md
 In a plain text draft, map each filename to a year/month folder using its prefix. Do not create or move anything on disk.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Validate month ranges. Put undated or invalid names in Review with a reason instead of guessing dates.
@@ -44,11 +46,13 @@ Count files in each proposed folder and reconcile the total against the original
 
 # 按日期规划归档目录
 
-**TextEdit / VS Code** · 待 Skydive 实测
+**TextEdit / VS Code** · 文件整理 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#folder-plan) · [folder-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/folder-plan.txt) · [GitHub](../docs/samples/folder-plan.txt)
+> **测试的边界陷阱:** 拦截无效月份 2026-13 与无日期文件，不猜测
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#folder-plan) · [folder-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/folder-plan.txt) · [GitHub](../docs/samples/folder-plan.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 2026-03_invoice.pdf
@@ -64,7 +68,7 @@ undated_notes.md
 在纯文本草稿里按文件名前缀规划年和月目录。不要在磁盘创建目录或移动文件。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 检查月份范围，日期缺失或无效的放入 Review 并注明原因，不猜日期。
@@ -82,4 +86,4 @@ undated_notes.md
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20folder-plan)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20folder-plan)

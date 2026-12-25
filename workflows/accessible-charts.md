@@ -2,11 +2,13 @@
 
 # Write accessible chart descriptions
 
-**PowerPoint / Keynote** · Awaiting a Skydive run
+**PowerPoint / Keynote** · Design · Core · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#accessible-charts) · [accessible-charts.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/accessible-charts.txt) · [GitHub](../docs/samples/accessible-charts.txt)
+> **Edge case tested:** Convey all counts + peak without color or guessed cause
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#accessible-charts) · [accessible-charts.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/accessible-charts.txt) · [GitHub](../docs/samples/accessible-charts.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 Support requests
@@ -22,7 +24,7 @@ Note: no root cause measured
 Create a new slide with an editable column chart for daily support requests. Label each bar directly.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Add alt text with the highest day and all three counts. Use a visible caption if the app has no alt text field.
@@ -44,11 +46,13 @@ Monday 12, Tuesday peak 30, Wednesday 18. No explanation of cause. Report captio
 
 # 为图表添加无障碍说明
 
-**PowerPoint / Keynote** · 待 Skydive 实测
+**PowerPoint / Keynote** · 设计与内容 · 基础 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#accessible-charts) · [accessible-charts.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/accessible-charts.txt) · [GitHub](../docs/samples/accessible-charts.txt)
+> **测试的边界陷阱:** 不依赖颜色传达峰值与全部数值，不臆测原因
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#accessible-charts) · [accessible-charts.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/accessible-charts.txt) · [GitHub](../docs/samples/accessible-charts.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 Support requests
@@ -64,7 +68,7 @@ Note: no root cause measured
 新建幻灯片，用可编辑柱状图展示每日支持请求量，直接标记每根柱子。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 在替代文本写明最高日和三天数值。若软件没有替代文本入口，改用可见图注。
@@ -82,4 +86,4 @@ Note: no root cause measured
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20accessible-charts)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20accessible-charts)

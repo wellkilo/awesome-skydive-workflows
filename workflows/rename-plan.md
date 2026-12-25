@@ -2,11 +2,13 @@
 
 # Preview bulk renames and catch collisions
 
-**Excel / Numbers** · Awaiting a Skydive run
+**Excel / Numbers** · Files · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#rename-plan) · [rename-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/rename-plan.txt) · [GitHub](../docs/samples/rename-plan.txt)
+> **Edge case tested:** Case-fold collision adds _2 suffix; plan only, no disk edit
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#rename-plan) · [rename-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/rename-plan.txt) · [GitHub](../docs/samples/rename-plan.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 original
@@ -22,7 +24,7 @@ notes v2.txt
 Using just the filename list, draft a rename map on a new sheet. Lowercase names and replace spaces with underscores. Do not touch real files.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 For collisions keep the first target and append _2 before the extension of the next one. Retain the original spelling for reversal.
@@ -44,11 +46,13 @@ report_final.pdf, report_final_2.pdf, team_photo.jpg, notes_v2.txt. Plan only.
 
 # 批量改名前检查重名冲突
 
-**Excel / Numbers** · 待 Skydive 实测
+**Excel / Numbers** · 文件整理 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#rename-plan) · [rename-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/rename-plan.txt) · [GitHub](../docs/samples/rename-plan.txt)
+> **测试的边界陷阱:** 小写转换引发重名冲突，仅输出可还原映射表
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#rename-plan) · [rename-plan.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/rename-plan.txt) · [GitHub](../docs/samples/rename-plan.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 original
@@ -64,7 +68,7 @@ notes v2.txt
 只使用文件名列表，在新表拟定改名映射，统一小写并把空格改为下划线。不要操作真实文件。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 重名时保留首个目标名，后一个在扩展名前补 _2。保留原始拼写便于还原。
@@ -82,4 +86,4 @@ notes v2.txt
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20rename-plan)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20rename-plan)

@@ -2,11 +2,15 @@
 
 # Screen study abstracts against criteria
 
-**Excel / Numbers** · Awaiting a Skydive run
+**Excel / Numbers** · Research · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#abstract-screen) · [abstract-screen.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/abstract-screen.csv) · [GitHub](../docs/samples/abstract-screen.csv)
+> **Edge case tested:** Inclusive 2023 cutoff + unknown population goes to review
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#abstract-screen) · [abstract-screen.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/abstract-screen.csv) · [GitHub](../docs/samples/abstract-screen.csv)
+
+[Try the browser benchmark](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=abstract-screen) · Classify each row with instant per-row explanations and an optional agent timer before opening a desktop app.
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 id,year,design,population
@@ -23,7 +27,7 @@ P5,2023,trial,adults
 Add decision and reason columns on a copy. Include adult trials from 2023 onward. Mark missing eligibility details for review.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Group by decision and keep each original ID. Treat the cutoff year as inclusive.
@@ -45,11 +49,15 @@ Include P1 and P5. Exclude P2 for year and P3 for design. Review P4 population.
 
 # 按标准筛选文献摘要
 
-**Excel / Numbers** · 待 Skydive 实测
+**Excel / Numbers** · 研究分析 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#abstract-screen) · [abstract-screen.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/abstract-screen.csv) · [GitHub](../docs/samples/abstract-screen.csv)
+> **测试的边界陷阱:** 包含 2023 边界年份，人群缺失项单列待复核
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#abstract-screen) · [abstract-screen.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/abstract-screen.csv) · [GitHub](../docs/samples/abstract-screen.csv)
+
+[在浏览器沙盒里试做](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=abstract-screen&lang=zh) · 先在浏览器逐行分类、查看每行解析并计时，再打开桌面应用完成下方完整工作流。
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 id,year,design,population
@@ -66,7 +74,7 @@ P5,2023,trial,adults
 复制后添加决定和理由列。纳入 2023 年及之后的成人试验，资格信息缺失的列为待复核。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 按决定分组并保留原编号，明确包含起始年份。
@@ -84,4 +92,4 @@ P5,2023,trial,adults
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20abstract-screen)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20abstract-screen)

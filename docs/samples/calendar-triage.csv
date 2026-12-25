@@ -1,0 +1,6 @@
+slot,title,timezone,status
+M1,Design sync (10:00–10:30),UTC,confirmed
+M2,Client kickoff (10:15–10:45),UTC,confirmed
+M3,Optional demo (10:00–10:30),UTC,optional
+M4,Roadmap review (14:00–14:30),,proposed
+M5,QA check-in (15:00–15:30),UTC,confirmed

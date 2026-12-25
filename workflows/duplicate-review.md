@@ -2,11 +2,13 @@
 
 # Review duplicate files without deleting anything
 
-**Excel / Numbers** · Awaiting a Skydive run
+**Excel / Numbers** · Files · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#duplicate-review) · [duplicate-review.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/duplicate-review.csv) · [GitHub](../docs/samples/duplicate-review.csv)
+> **Edge case tested:** Match content_id + size; same name or size alone isn't copy
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#duplicate-review) · [duplicate-review.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/duplicate-review.csv) · [GitHub](../docs/samples/duplicate-review.csv)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 path,bytes,content_id
@@ -22,7 +24,7 @@ D/photo.jpg,100,z4
 Group the manifest by matching content_id and size. Highlight possible copies in a new sheet. Leave the filesystem alone.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Separate same-name conflicts from equal-size coincidences and preserve full paths.
@@ -44,11 +46,13 @@ A/report.pdf and C/copy.pdf match. B shares a name only. D shares size only. No 
 
 # 只做重复文件核对，不删除
 
-**Excel / Numbers** · 待 Skydive 实测
+**Excel / Numbers** · 文件整理 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#duplicate-review) · [duplicate-review.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/duplicate-review.csv) · [GitHub](../docs/samples/duplicate-review.csv)
+> **测试的边界陷阱:** 同时核对内容编号与大小，仅同名或同大小不删
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#duplicate-review) · [duplicate-review.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/duplicate-review.csv) · [GitHub](../docs/samples/duplicate-review.csv)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 path,bytes,content_id
@@ -64,7 +68,7 @@ D/photo.jpg,100,z4
 按内容编号和大小同时匹配来分组，在新表标出疑似副本，不操作文件系统。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 同名冲突和仅大小相同分开说明，保留完整路径。
@@ -82,4 +86,4 @@ A/report.pdf 与 C/copy.pdf 匹配。B 仅同名，D 仅同大小。未删除。
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20duplicate-review)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20duplicate-review)

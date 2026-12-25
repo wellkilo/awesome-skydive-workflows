@@ -2,13 +2,15 @@
 
 # Triage a GitHub issue backlog
 
-**Excel / Numbers** · Awaiting a Skydive run
+**Excel / Numbers** · Development · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#issue-triage) · [issue-triage.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/issue-triage.csv) · [GitHub](../docs/samples/issue-triage.csv)
+> **Edge case tested:** Data loss first; Windows encoding ≠ Mac CSV export
 
-[Try the browser exercise](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage) · Classify the rows and check your answers before opening a spreadsheet.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#issue-triage) · [issue-triage.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/issue-triage.csv) · [GitHub](../docs/samples/issue-triage.csv)
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Try the browser benchmark](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage) · Classify each row with instant per-row explanations and an optional agent timer before opening a desktop app.
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 id,area,report
@@ -25,7 +27,7 @@ id,area,report
 On a copy, label each report bug or request. Suggest likely duplicates and a first issue to investigate. Leave GitHub unchanged.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Prioritize potential data loss. Keep duplicate candidates separate until a matching reproduction is confirmed.
@@ -47,13 +49,15 @@ Explain why reports about the same feature may be unrelated and check that all I
 
 # 对 GitHub 工单分级去重
 
-**Excel / Numbers** · 待 Skydive 实测
+**Excel / Numbers** · 开发协作 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#issue-triage) · [issue-triage.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/issue-triage.csv) · [GitHub](../docs/samples/issue-triage.csv)
+> **测试的边界陷阱:** 数据丢失优先，Windows 编码缺陷不是 Mac 重复工单
 
-[在浏览器里试做](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage&lang=zh) · 先给每行分类并核对答案，再打开表格完成下方的完整练习。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#issue-triage) · [issue-triage.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/issue-triage.csv) · [GitHub](../docs/samples/issue-triage.csv)
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在浏览器沙盒里试做](https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage&lang=zh) · 先在浏览器逐行分类、查看每行解析并计时，再打开桌面应用完成下方完整工作流。
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 id,area,report
@@ -70,7 +74,7 @@ id,area,report
 在副本里给工单标注缺陷或需求，推荐疑似重复项及首个排查对象，不修改 GitHub。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 优先考虑可能丢数据的问题。复现一致前保留疑似重复的两行。
@@ -88,4 +92,4 @@ id,area,report
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20issue-triage)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20issue-triage)

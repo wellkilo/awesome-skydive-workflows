@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Browser exercises · Awesome Skydive Workflows</title>
-<meta name="description" content="Reconcile five orders, triage GitHub issues or check a file delivery. Practice on your own or with OpenAI Skydive. See row-by-row feedback in your browser.">
+<title>Browser Benchmark Arena · Awesome Skydive Workflows</title>
+<meta name="description" content="12 interactive browser benchmarks for OpenAI Skydive, Freefall, OpenSky, DeskDive, and humans. Classify rows with instant per-row explanations and a shareable scorecard.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Try a Skydive workflow in your browser">
-<meta property="og:description" content="Five rows, one decision each. Check your work using fictional orders, GitHub issues or files. No downloads needed.">
+<meta property="og:title" content="Browser Benchmark Arena · Awesome Skydive Workflows">
+<meta property="og:description" content="12 hands-on edge-case benchmarks across 7 categories with instant per-row explanations, agent timer, and zero downloads.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
 <meta name="theme-color" content="#234ddd">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -21,32 +21,93 @@
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="index.html"><img src="./favicon.svg" width="34" height="34" alt="">Skydive Workflows</a>
-<nav><button id="lang">简体中文</button><a href="https://github.com/wellkilo/awesome-skydive-workflows" class="github" target="_blank" rel="noopener">☆ Star on GitHub</a></nav>
+<a class="brand" href="index.html"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
+<nav>
+  <a class="nav-link" id="nav-home" href="index.html">Library</a>
+  <a class="nav-link" id="nav-steer" href="index.html#steer">Steering Deck</a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+  <button id="lang" type="button">简体中文</button>
+  <a href="https://github.com/wellkilo/awesome-skydive-workflows" class="github" target="_blank" rel="noopener">☆ Star on GitHub</a>
+</nav>
 </div></header>
+
 <main class="wrap">
 <noscript>Practice requires JavaScript. <a href="https://github.com/wellkilo/awesome-skydive-workflows#contents">Read the guides on GitHub</a>.</noscript>
-<div class="trail"><a id="back" href="index.html">← All workflows</a><button id="share"></button></div>
-<nav id="tasks" aria-label="Exercises"></nav>
-<h1></h1>
-<p id="rule"></p>
-<div class="brief">
-  <div><strong id="how"></strong><p id="note"></p></div>
-  <button id="copy" class="primary"></button>
+
+<div class="trail">
+  <a id="back" href="index.html">← All workflows</a>
+  <div class="arena-meter" id="arena-meter">
+    <span id="arena-count"></span>
+    <div class="meter-track"><div class="meter-fill" id="arena-fill"></div></div>
+  </div>
+  <button type="button" id="share"></button>
 </div>
+
+<nav id="tasks" aria-label="Exercises"></nav>
+
+<div class="task-head">
+  <div class="task-badges" id="task-badges"></div>
+  <h1></h1>
+  <p id="rule"></p>
+</div>
+
+<section class="brief" aria-label="Agent benchmark controls">
+  <div class="brief-main">
+    <div class="brief-top">
+      <div>
+        <strong id="how"></strong>
+        <p id="note"></p>
+      </div>
+      <div class="timer-pill">
+        <span class="timer-val" id="timer-display">00.0s</span>
+        <button type="button" id="timer-btn" class="mini-btn"></button>
+      </div>
+    </div>
+    <div class="runner-row">
+      <span class="runner-label" id="runner-label"></span>
+      <div class="runner-pills" id="runner-pills" role="radiogroup"></div>
+    </div>
+  </div>
+  <div class="brief-actions">
+    <button type="button" id="copy" class="primary"></button>
+    <button type="button" id="speak" class="btn-secondary"></button>
+    <button type="button" id="toggle-prompt" class="mini-btn"></button>
+  </div>
+  <pre id="prompt-preview" class="prompt-preview" hidden></pre>
+</section>
+
 <div class="sheet">
   <table aria-describedby="rule"><thead></thead><tbody></tbody></table>
   <div class="controls">
-    <div id="progress" role="status"></div>
-    <button id="reset"></button>
-    <button id="check" class="primary" disabled></button>
+    <div class="ctrl-left">
+      <div id="progress" role="status"></div>
+      <span id="kbd-hint" class="kbd-hint"></span>
+    </div>
+    <div class="ctrl-right">
+      <button type="button" id="reset" class="btn-secondary"></button>
+      <button type="button" id="check" class="primary" disabled></button>
+    </div>
   </div>
 </div>
+
 <section id="result" hidden tabindex="-1" aria-labelledby="score">
-  <h2 id="score"></h2>
+  <div class="result-top">
+    <div>
+      <div class="result-squares" id="result-squares" aria-hidden="true"></div>
+      <h2 id="score"></h2>
+    </div>
+    <div class="result-stats" id="result-stats"></div>
+  </div>
   <p id="why"></p>
-  <div class="links"><a id="next"></a><button id="copy-score"></button><a id="star" href="https://github.com/wellkilo/awesome-skydive-workflows" target="_blank" rel="noopener"></a></div>
+  <div class="links">
+    <a id="next" class="primary"></a>
+    <button type="button" id="copy-score" class="btn-secondary"></button>
+    <a id="submit-run" class="btn-secondary" target="_blank" rel="noopener"></a>
+    <a id="star" href="https://github.com/wellkilo/awesome-skydive-workflows" target="_blank" rel="noopener"></a>
+  </div>
 </section>
+
 <footer>
   <p id="privacy"></p>
   <a id="guide"></a>

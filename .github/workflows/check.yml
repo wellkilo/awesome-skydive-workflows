@@ -12,6 +12,10 @@ jobs:
           python-version: "3.12"
       - run: python build.py
       - run: python -m unittest -v
+      - name: Check CLI tool
+        run: |
+          python kit.py list --labs
+          python kit.py steer --group brakes
       - name: Check site scripts
         run: |
           for file in docs/*.js; do node --check "$file"; done

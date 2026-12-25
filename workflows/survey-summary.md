@@ -2,11 +2,13 @@
 
 # Summarize ratings without counting blanks
 
-**Excel / Numbers** · Awaiting a Skydive run
+**Excel / Numbers** · Spreadsheets · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#survey-summary) · [survey-summary.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/survey-summary.csv) · [GitHub](../docs/samples/survey-summary.csv)
+> **Edge case tested:** Valid denominator excludes both blank and out-of-range 0
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#survey-summary) · [survey-summary.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/survey-summary.csv) · [GitHub](../docs/samples/survey-summary.csv)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 response,score
@@ -24,7 +26,7 @@ F,0
 Summarize integer survey scores from 1 to 5 in a new sheet. Count valid responses, calculate their average and flag invalid inputs.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Show the share scoring at least 4 and split missing responses from out-of-range values.
@@ -46,11 +48,13 @@ Show the numerator and denominator of the share. Recalculate the mean from visib
 
 # 排除无效问卷后汇总评分
 
-**Excel / Numbers** · 待 Skydive 实测
+**Excel / Numbers** · 表格处理 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#survey-summary) · [survey-summary.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/survey-summary.csv) · [GitHub](../docs/samples/survey-summary.csv)
+> **测试的边界陷阱:** 满意率分母同时剔除漏答和超范围的 0 分
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#survey-summary) · [survey-summary.csv](https://wellkilo.github.io/awesome-skydive-workflows/samples/survey-summary.csv) · [GitHub](../docs/samples/survey-summary.csv)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 response,score
@@ -68,7 +72,7 @@ F,0
 在新表汇总 1 至 5 的整数评分。统计有效数、平均值，标记无效输入。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 增加至少 4 分的占比，将漏答与超范围分开。
@@ -86,4 +90,4 @@ F,0
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20survey-summary)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20survey-summary)

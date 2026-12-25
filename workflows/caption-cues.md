@@ -2,11 +2,13 @@
 
 # Repair overlapping subtitle cues
 
-**TextEdit / VS Code** · Awaiting a Skydive run
+**TextEdit / VS Code** · Design · Edge case · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#caption-cues) · [caption-cues.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/caption-cues.txt) · [GitHub](../docs/samples/caption-cues.txt)
+> **Edge case tested:** Fix SRT overlap by trimming earlier end; keep pause
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#caption-cues) · [caption-cues.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/caption-cues.txt) · [GitHub](../docs/samples/caption-cues.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 00:00–00:04  Open the sample sheet.
@@ -20,7 +22,7 @@ Open the sample in a suitable app. Work on a copy. Keep the original unchanged a
 Convert these cues into numbered SRT in a new plain text file. Flag overlaps before making edits.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Resolve overlaps by shortening the earlier cue only. Keep all starts, the intentional gap and the original words.
@@ -42,11 +44,13 @@ Three cues. First ends 00:00:03,000. Second ends at 7 seconds. Third starts at 8
 
 # 修复字幕时间重叠
 
-**TextEdit / VS Code** · 待 Skydive 实测
+**TextEdit / VS Code** · 设计与内容 · 边界陷阱 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#caption-cues) · [caption-cues.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/caption-cues.txt) · [GitHub](../docs/samples/caption-cues.txt)
+> **测试的边界陷阱:** 仅缩短前条结束时间消除重叠，保留有意停顿
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#caption-cues) · [caption-cues.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/caption-cues.txt) · [GitHub](../docs/samples/caption-cues.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 00:00–00:04  Open the sample sheet.
@@ -60,7 +64,7 @@ Three cues. First ends 00:00:03,000. Second ends at 7 seconds. Third starts at 8
 把字幕转为新纯文本文件中的带编号 SRT，先指出时间重叠。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 只缩短较早字幕以消除重叠，保留所有起点、有意留白和原文。
@@ -78,4 +82,4 @@ Three cues. First ends 00:00:03,000. Second ends at 7 seconds. Third starts at 8
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20caption-cues)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20caption-cues)

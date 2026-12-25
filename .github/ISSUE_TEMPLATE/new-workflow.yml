@@ -1,0 +1,46 @@
+name: Suggest a workflow / 建议新工作流
+description: Propose a desktop agent task with a clear edge case and verifiable outcome. 提议带边界陷阱和可验算结果的桌面工作流。
+title: "[Workflow] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Workflow title / 工作流名称
+      placeholder: e.g. Reconcile recurring SaaS invoices
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 分类
+      options:
+        - Spreadsheets / 表格处理
+        - Office / 办公协作
+        - Development / 开发协作
+        - Research / 研究分析
+        - Design / 设计与内容
+        - Files / 文件整理
+        - Safety / 安全与风控
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Target app / 目标应用
+      placeholder: Excel / Numbers, VS Code, Calendar, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: trap
+    attributes:
+      label: Edge case or failure trap / 边界陷阱或易错点
+      description: What subtle mistake do desktop agents commonly make on this task?
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Fictional sample & expected result / 虚构样本与预期结果
+      description: Keep it small (4–8 rows or lines), UTF-8 plain text, and completely fictional.
+    validations:
+      required: true

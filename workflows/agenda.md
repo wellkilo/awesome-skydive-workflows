@@ -2,11 +2,13 @@
 
 # Fit an agenda into a fixed slot
 
-**Word / Pages** · Awaiting a Skydive run
+**Word / Pages** · Office · Core · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#agenda) · [agenda.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/agenda.txt) · [GitHub](../docs/samples/agenda.txt)
+> **Edge case tested:** Compress 35 min to 30 min by trimming only the demo
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#agenda) · [agenda.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/agenda.txt) · [GitHub](../docs/samples/agenda.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 Start 09:30
@@ -23,7 +25,7 @@ Next steps 3 min
 Draft a timed agenda from these estimates and tell me how many minutes over the slot it runs.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Keep questions and next steps intact. Shorten only the demo to fit. Show revised time ranges.
@@ -45,11 +47,13 @@ Originally 35 minutes. Revised starts 09:30, 09:35, 09:45, 09:57. Demo 10 minute
 
 # 把超时议程压回半小时
 
-**Word / Pages** · 待 Skydive 实测
+**Word / Pages** · 办公协作 · 基础 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#agenda) · [agenda.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/agenda.txt) · [GitHub](../docs/samples/agenda.txt)
+> **测试的边界陷阱:** 35 分钟压到 30 分钟，仅压缩演示保留问答
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#agenda) · [agenda.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/agenda.txt) · [GitHub](../docs/samples/agenda.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 Start 09:30
@@ -66,7 +70,7 @@ Next steps 3 min
 按估时排出有起止时间的议程草案，告诉我超出时段几分钟。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 问答和后续安排时长不变，只压缩演示，标出调整后的每段起止时间。
@@ -84,4 +88,4 @@ Next steps 3 min
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20agenda)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20agenda)

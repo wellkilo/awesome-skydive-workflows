@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try OpenAI Skydive workflows in your browser. Triage GitHub issues, reconcile orders or check a file delivery. Explore 30 guides with English and Chinese prompts.">
+<meta name="description" content="36 bilingual workflows, 12 interactive browser benchmarks, and 124 live-steering prompts for OpenAI Skydive, Freefall, OpenSky, DeskDive, and desktop agents.">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#234ddd">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Awesome Skydive Workflows">
-<meta property="og:description" content="Try three hands-on browser tasks, then explore 30 bilingual workflows with sample files and expected results.">
+<meta property="og:description" content="Try 12 interactive browser benchmarks with instant per-row explanations, then run 36 bilingual workflows and 124 prompts in Skydive, Freefall, OpenSky or DeskDive.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
 <meta property="og:image:alt" content="Awesome Skydive Workflows. A parachute delivering a checked package.">
 <meta property="og:image:width" content="1280">
@@ -23,39 +23,128 @@
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="./"><img src="./favicon.svg" width="34" height="34" alt="">Skydive Workflows</a>
-<nav><button id="lang">简体中文</button><a href="https://github.com/wellkilo/awesome-skydive-workflows" class="github" target="_blank" rel="noopener">☆ Star on GitHub</a></nav>
+<a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
+<nav>
+  <a class="nav-link" id="nav-lab" href="try.html?task=issue-triage">Browser Lab <span class="nav-pill" id="nav-lab-pill">12</span></a>
+  <a class="nav-link" id="nav-steer" href="#steer">Steering Deck</a>
+  <a class="nav-link" id="nav-pack" href="#pack">Flight Pack <span class="nav-pill" id="nav-pack-pill">0</span></a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+  <button id="lang" type="button">简体中文</button>
+  <a href="https://github.com/wellkilo/awesome-skydive-workflows" class="github" target="_blank" rel="noopener">☆ Star on GitHub</a>
+</nav>
 </div></header>
+
 <main class="wrap">
 <section id="hero">
-<div class="copy">
-<div class="eyebrow" id="sub"></div>
-<h1>Awesome Skydive<br>Workflows<span>.</span></h1>
-<p id="intro">Try a browser exercise on your own or with OpenAI Skydive. Check your answers, then use the guides to practice in desktop apps.</p>
-<div class="hero-links">
-<a class="primary" id="practice" href="try.html?task=reconcile-orders">Try in browser →</a>
-<a id="start" href="#reconcile-orders">Sample guide</a><a href="#steer" id="tips">Steering prompts</a>
-</div>
-</div>
-<svg viewBox="0 0 400 300" class="art" aria-hidden="true">
-<g fill="none" stroke="#92afe2" stroke-width="1.5"><path d="M60 203c-23 0-23-27-3-29 4-33 50-35 57-2 26-5 31 31 10 31z"/><path d="M304 60c-16 0-16-20-1-21 3-22 34-24 40 0 18-4 23 21 5 21z"/><path stroke-dasharray="5 6" d="M-12 279c70-84 112 24 200-20S315 278 414 175"/></g>
-<g transform="rotate(12 210 140)" stroke="#162e77" stroke-width="2.7" stroke-linejoin="round">
-<path d="M85 137L193 219M335 137L227 219M145 131L201 215M275 131L219 215" fill="none"/>
-<path d="M85 137a125 125 0 0 1 250 0q-30-19-60 0-65-23-130 0-30-19-60 0z" fill="#294fea"/>
-<path d="M145 137q0-100 65-125 65 25 65 125-65-23-130 0z" fill="#fffdf6"/>
-<path d="M210 12q-24 39-20 116 20-4 40 0 4-77-20-116" fill="#ffbd37"/>
-<rect x="177" y="206" width="66" height="54" rx="9" fill="#ffbd37"/>
-<path d="M193 229l12 11 20-21" stroke-width="5" fill="none"/>
-</g>
-<path d="M74 53l4 14 14 5-14 4-4 14-5-14-14-4 14-5zM318 190l3 9 10 4-10 3-3 10-4-10-9-3 9-4z" fill="#ffbc32" stroke="#173276" stroke-width="2"/>
-</svg></section>
-<div class="tools"><h2 id="heading"></h2><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="q"><kbd>/</kbd></label></div>
-<div id="filters"></div>
-<div class="notice"><span id="count" role="status"></span><span id="state"></span></div>
-<div id="grid"></div>
+  <div class="copy">
+    <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="sub"></span></div>
+    <h1>Awesome Skydive<br>Workflows<span>.</span></h1>
+    <p id="intro">Interactive browser benchmarks and 3-step live-steering playbooks for OpenAI Skydive, Freefall, OpenSky, DeskDive &amp; voice/screen desktop agents.</p>
+    <div class="hero-links">
+      <a class="primary" id="practice" href="try.html?task=issue-triage">Launch Browser Lab →</a>
+      <a class="btn-secondary" id="tips" href="#steer">Steering Deck (16)</a>
+      <a class="btn-secondary" id="start" href="#pack">Build Flight Pack</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 400 300" class="art" aria-hidden="true">
+      <g fill="none" stroke="#92afe2" stroke-width="1.5"><path d="M60 203c-23 0-23-27-3-29 4-33 50-35 57-2 26-5 31 31 10 31z"/><path d="M304 60c-16 0-16-20-1-21 3-22 34-24 40 0 18-4 23 21 5 21z"/><path stroke-dasharray="5 6" d="M-12 279c70-84 112 24 200-20S315 278 414 175"/></g>
+      <g transform="rotate(12 210 140)" stroke="#162e77" stroke-width="2.7" stroke-linejoin="round">
+        <path d="M85 137L193 219M335 137L227 219M145 131L201 215M275 131L219 215" fill="none"/>
+        <path d="M85 137a125 125 0 0 1 250 0q-30-19-60 0-65-23-130 0-30-19-60 0z" fill="#294fea"/>
+        <path d="M145 137q0-100 65-125 65 25 65 125-65-23-130 0z" fill="#fffdf6"/>
+        <path d="M210 12q-24 39-20 116 20-4 40 0 4-77-20-116" fill="#ffbd37"/>
+        <rect x="177" y="206" width="66" height="54" rx="9" fill="#ffbd37"/>
+        <path d="M193 229l12 11 20-21" stroke-width="5" fill="none"/>
+      </g>
+      <path d="M74 53l4 14 14 5-14 4-4 14-5-14-14-4 14-5zM318 190l3 9 10 4-10 3-3 10-4-10-9-3 9-4z" fill="#ffbc32" stroke="#173276" stroke-width="2"/>
+    </svg>
+    <div class="flight-pill" id="hero-progress"></div>
+  </div>
+</section>
+
+<section class="meta-strip" aria-label="Protocol and compatibility">
+  <div class="strip-card">
+    <div class="strip-label"><span id="proto-label"></span></div>
+    <div class="protocol-steps" id="proto-steps"></div>
+  </div>
+  <div class="strip-card">
+    <div class="strip-label"><span id="compat-label"></span><span id="cli-hint"></span></div>
+    <div class="agent-chips">
+      <span class="agent-chip">OpenAI Skydive</span>
+      <span class="agent-chip">Freefall</span>
+      <span class="agent-chip">OpenSky</span>
+      <span class="agent-chip">DeskDive</span>
+      <span class="agent-chip">LocalDive</span>
+      <span class="agent-chip">StarDive</span>
+    </div>
+    <div class="cli-row">
+      <code>python3 kit.py sandbox ./skydive-sandbox</code>
+      <button type="button" class="mini-btn" id="copy-cli"></button>
+    </div>
+  </div>
+</section>
+
+<section class="spotlight" aria-labelledby="spot-heading">
+  <div class="section-head">
+    <div>
+      <h2 id="spot-heading"></h2>
+      <p class="section-sub" id="spot-sub"></p>
+    </div>
+    <a id="spot-all" href="try.html?task=issue-triage"></a>
+  </div>
+  <div class="spotlight-grid" id="spotlight-grid"></div>
+</section>
+
+<section aria-labelledby="heading">
+  <div class="tools">
+    <h2 id="heading"></h2>
+    <div class="tool-controls">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input type="search" id="q">
+        <kbd>/</kbd>
+      </label>
+      <select id="app-filter" class="app-select" aria-label="Filter by app"></select>
+    </div>
+  </div>
+  <div id="filters"></div>
+  <div class="notice">
+    <span id="count" role="status"></span>
+    <div class="notice-right">
+      <span id="state"></span>
+      <button type="button" id="open-pack-inline"></button>
+    </div>
+  </div>
+  <div id="grid"></div>
+</section>
+
 <noscript><a href="https://github.com/wellkilo/awesome-skydive-workflows#contents">Browse all the guides on GitHub</a></noscript>
-<footer><p id="foot"></p><a id="suggest" href="https://github.com/wellkilo/awesome-skydive-workflows/discussions"></a></footer>
+<footer>
+  <p id="foot"></p>
+  <div class="foot-links">
+    <a id="foot-lab" href="try.html?task=issue-triage"></a>
+    <a id="foot-steer" href="#steer"></a>
+    <a id="suggest" href="https://github.com/wellkilo/awesome-skydive-workflows/discussions" target="_blank" rel="noopener"></a>
+  </div>
+</footer>
 </main>
-<dialog aria-labelledby="name"><div class="bar"><button id="link"></button><button id="guide-lang"></button><button id="close"></button></div><article></article></dialog>
+
+<dialog aria-labelledby="name">
+  <div class="bar">
+    <div class="bar-group">
+      <button type="button" id="prev-item" aria-label="Previous workflow">←</button>
+      <button type="button" id="next-item" aria-label="Next workflow">→</button>
+      <button type="button" id="link"></button>
+      <button type="button" id="save-item"></button>
+    </div>
+    <div class="bar-group">
+      <button type="button" id="guide-lang"></button>
+      <button type="button" id="close"></button>
+    </div>
+  </div>
+  <article></article>
+</dialog>
 </body>
 </html>

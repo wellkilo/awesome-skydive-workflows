@@ -1,0 +1,6 @@
+claim,receipt,amount,currency,note
+E1,R-101,45,USD,Team lunch
+E2,R-101,45,USD,Lunch with design team
+E3,,30,USD,Airport taxi
+E4,R-104,160,USD,Hotel dinner
+E5,R-105,100,USD,Client train ticket

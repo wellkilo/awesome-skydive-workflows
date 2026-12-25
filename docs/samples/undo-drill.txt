@@ -1,0 +1,7 @@
+Overlay / Tutor Mode Practice — Export Preferences Checklist
+App: Local settings preview (do not save or click Reset)
+1. Format: CSV (UTF-8 with BOM)
+2. Date format: ISO-8601 (YYYY-MM-DD)
+3. Include hidden columns: Off
+4. Auto-upload to cloud folder: Off
+5. Action: Point out each control and read current values; stop before clicking Apply.

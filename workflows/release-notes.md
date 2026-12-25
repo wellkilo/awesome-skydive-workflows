@@ -2,11 +2,13 @@
 
 # Write release notes from merged changes
 
-**VS Code / TextEdit** · Awaiting a Skydive run
+**VS Code / TextEdit** · Development · Core · Works with Skydive, Freefall, OpenSky & DeskDive
 
-[Open guide](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes) · [release-notes.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/release-notes.txt) · [GitHub](../docs/samples/release-notes.txt)
+> **Edge case tested:** Preserve --out → --output direction; omit internal refactor
 
-Open the sample in a suitable app. Work on a copy. Keep the original unchanged and do not send or publish anything. Give one instruction at a time.
+[Open interactive guide](https://wellkilo.github.io/awesome-skydive-workflows/#release-notes) · [release-notes.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/release-notes.txt) · [GitHub](../docs/samples/release-notes.txt)
+
+Open the sample in a suitable app (or scaffold an isolated sandbox with `python3 kit.py sandbox`). Work on a copy, keep the original unchanged, and never send or publish anything. Give one instruction at a time.
 
 ```text
 v1.4.0 draft
@@ -23,7 +25,7 @@ v1.4.0 draft
 Turn this change list into user-facing Markdown release notes. Retain issue numbers and write in a new buffer without publishing.
 ```
 
-### 2. Change the brief
+### 2. Change the brief (mid-run steer)
 
 ```text
 Lead with the migration step. Group docs with the feature and omit internal-only refactors.
@@ -45,11 +47,13 @@ Compare each bullet against the source. Check the direction of the flag rename a
 
 # 根据合并记录写发布说明
 
-**VS Code / TextEdit** · 待 Skydive 实测
+**VS Code / TextEdit** · 开发协作 · 基础 · 适用于 Skydive、Freefall、OpenSky 与 DeskDive
 
-[在线查看](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes) · [release-notes.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/release-notes.txt) · [GitHub](../docs/samples/release-notes.txt)
+> **测试的边界陷阱:** 核对参数迁移方向，省略内部重构且不发布
 
-用合适的应用打开样本，在副本中操作，保留原件，不发送或发布。逐条给出指令。
+[在线打开交互指南](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#release-notes) · [release-notes.txt](https://wellkilo.github.io/awesome-skydive-workflows/samples/release-notes.txt) · [GitHub](../docs/samples/release-notes.txt)
+
+用合适的应用打开样本（或运行 `python3 kit.py sandbox` 一键生成隔离沙盒）。在副本中操作，保留原件，不发送或发布任何内容，逐条给出指令。
 
 ```text
 v1.4.0 draft
@@ -66,7 +70,7 @@ v1.4.0 draft
 把变更清单写成面向用户的 Markdown 发布说明，保留编号，新建草稿，不发布。
 ```
 
-### 2. 临时调整
+### 2. 临时调整（中途纠偏）
 
 ```text
 置顶迁移步骤，把文档与对应功能归在一起，省略内部重构。
@@ -84,4 +88,4 @@ v1.4.0 draft
 
 </details>
 
-[Report a run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20release-notes)
+[Report a field run · 提交实测记录](https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml&title=%5BRun%5D%20release-notes)

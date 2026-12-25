@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Launch Browser Benchmark Arena (12 interactive labs)
+    url: https://wellkilo.github.io/awesome-skydive-workflows/try.html?task=issue-triage
+    about: Try 12 edge-case exercises in your browser or benchmark Skydive, Freefall, OpenSky and DeskDive.
+  - name: Suggest a workflow or discuss agent behavior
+    url: https://github.com/wellkilo/awesome-skydive-workflows/discussions
+    about: Share ideas, steering tricks, and observations in GitHub Discussions.
