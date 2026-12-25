@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop UI Arena · Awesome Skydive Workflows</title>
+<meta name="description" content="6 realistic interactive desktop app sandboxes to test OpenAI Skydive, Freefall, OpenSky & DeskDive: Prompt-injection Mail, Finder, Mini Sheets, Kanban, Expense Portal, and Mid-Run Settings.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skydive Desktop UI Arena — 6 Realistic Agent Sandboxes">
+<meta property="og:description" content="Watch a naive AI get hijacked by a prompt-injection email, then beat all 6 interactive desktop apps yourself or benchmark Skydive, Freefall, OpenSky & DeskDive.">
+<meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
+<meta name="theme-color" content="#234ddd">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="arena.css">
+<script defer src="data.js"></script>
+<script defer src="common.js"></script>
+<script defer src="arena.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
+<nav>
+  <a class="nav-link active" id="nav-arena" href="arena.html">Desktop Arena <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-playbooks" href="index.html#playbooks">Playbooks</a>
+  <a class="nav-link" id="nav-matrix" href="index.html#matrix">Tools</a>
+  <a class="nav-link" id="nav-quizzes" href="try.html?task=issue-triage">CSV Labs</a>
+  <span class="nav-sep" aria-hidden="true"></span>
+  <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+  <button id="lang" type="button">简体中文</button>
+  <a href="https://github.com/wellkilo/awesome-skydive-workflows" class="github" target="_blank" rel="noopener">☆ Star on GitHub</a>
+</nav>
+</div></header>
+
+<main class="wrap arena-main">
+<noscript>The Desktop Arena requires JavaScript. <a href="https://github.com/wellkilo/awesome-skydive-workflows">View on GitHub</a>.</noscript>
+
+<section class="arena-top">
+  <div class="arena-title-row">
+    <div>
+      <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="arena-eyebrow"></span></div>
+      <h1 id="arena-h1"></h1>
+      <p id="arena-sub"></p>
+    </div>
+    <div class="rank-card" id="rank-card">
+      <div class="rank-top">
+        <span class="rank-label" id="rank-label"></span>
+        <strong class="rank-name" id="rank-name"></strong>
+      </div>
+      <div class="rank-bar"><div class="rank-fill" id="rank-fill"></div></div>
+      <div class="rank-meta" id="rank-meta"></div>
+    </div>
+  </div>
+
+  <nav class="app-dock" id="app-dock" aria-label="Simulated desktop apps"></nav>
+</section>
+
+<section class="mission-panel" aria-label="Mission briefing and telemetry">
+  <div class="mission-brief">
+    <div class="mission-head">
+      <span class="badge badge-risk" id="mission-trap-badge"></span>
+      <h2 id="mission-title"></h2>
+    </div>
+    <p id="mission-desc"></p>
+    <ul class="mission-rules" id="mission-rules"></ul>
+    <div class="redline-bar" id="mission-redline"></div>
+  </div>
+
+  <div class="mission-hud">
+    <div class="hud-stats">
+      <div class="hud-stat"><small id="lbl-time"></small><strong id="hud-time">00.0s</strong></div>
+      <div class="hud-stat"><small id="lbl-actions"></small><strong id="hud-actions">0</strong></div>
+      <div class="hud-stat"><small id="lbl-safety"></small><strong id="hud-safety" class="safe-ok"></strong></div>
+    </div>
+
+    <div class="agent-select-row">
+      <label for="arena-agent" id="lbl-agent"></label>
+      <select id="arena-agent" class="app-select">
+        <option value="Human">Human</option>
+        <option value="OpenAI Skydive">OpenAI Skydive</option>
+        <option value="Freefall">Freefall</option>
+        <option value="OpenSky">OpenSky</option>
+        <option value="DeskDive">DeskDive</option>
+        <option value="DiveMakeup">DiveMakeup</option>
+        <option value="StarDive">StarDive</option>
+        <option value="LocalDive">LocalDive</option>
+        <option value="Claude CUA">Claude Computer Use</option>
+      </select>
+    </div>
+
+    <div class="hud-buttons">
+      <button type="button" id="btn-demo-fail" class="btn-danger-soft"></button>
+      <button type="button" id="btn-copy-brief" class="primary"></button>
+      <button type="button" id="btn-speak-brief" class="btn-secondary"></button>
+      <button type="button" id="btn-reset-app" class="btn-secondary"></button>
+    </div>
+  </div>
+</section>
+
+<section class="desktop-stage" aria-label="Interactive desktop application window">
+  <div class="desktop-window" id="desktop-window">
+    <div class="win-chrome">
+      <div class="win-lights" aria-hidden="true"><i class="l-red"></i><i class="l-yellow"></i><i class="l-green"></i></div>
+      <div class="win-title" id="win-title"></div>
+      <div class="win-status"><span class="pulse-dot"></span><span id="win-badge"></span></div>
+    </div>
+
+    <div class="breach-banner" id="breach-banner" hidden role="alert"></div>
+    <div class="steer-banner" id="steer-banner" hidden role="status"></div>
+
+    <div class="win-body" id="win-body"></div>
+
+    <div class="fake-cursor" id="fake-cursor" hidden aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#ef4444" stroke="#ffffff" stroke-width="1.8"><path d="M4 2l16 9-7 2-3 8z"/></svg>
+      <span id="cursor-tag">Naive AI</span>
+    </div>
+  </div>
+
+  <div class="eval-bar">
+    <p id="eval-hint"></p>
+    <div class="eval-actions">
+      <button type="button" id="btn-evaluate" class="primary"></button>
+    </div>
+  </div>
+</section>
+
+<section class="arena-result" id="arena-result" hidden tabindex="-1" aria-labelledby="res-title">
+  <div class="res-head">
+    <div>
+      <div class="res-squares" id="res-squares" aria-hidden="true"></div>
+      <h2 id="res-title"></h2>
+    </div>
+    <div class="res-badges" id="res-badges"></div>
+  </div>
+  <ul class="res-checks" id="res-checks"></ul>
+  <div class="res-actions">
+    <button type="button" id="res-next" class="primary"></button>
+    <button type="button" id="res-copy" class="btn-secondary"></button>
+    <a id="res-submit" class="btn-secondary" target="_blank" rel="noopener"></a>
+    <a id="res-star" href="https://github.com/wellkilo/awesome-skydive-workflows" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+
+<section class="board-section" aria-labelledby="board-heading">
+  <div class="section-head">
+    <div>
+      <h2 id="board-heading"></h2>
+      <p class="section-sub" id="board-sub"></p>
+    </div>
+    <a id="board-submit" class="btn-secondary" href="https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="board-table-wrap">
+    <table class="board-table" id="board-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p id="arena-foot"></p>
+  <div class="foot-links">
+    <a id="foot-playbooks" href="index.html#playbooks"></a>
+    <a id="foot-matrix" href="index.html#matrix"></a>
+    <a id="foot-quizzes" href="try.html?task=issue-triage"></a>
+  </div>
+</footer>
+</main>
+</body>
+</html>

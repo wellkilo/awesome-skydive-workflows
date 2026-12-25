@@ -270,6 +270,10 @@ function renderExercise() {
   const home = 'index.html' + t('', '?lang=zh');
   document.title = name[lang] + ' · Awesome Skydive Workflows';
   $('.brand').href = $('#back').href = $('#nav-home').href = home;
+  if ($('#nav-arena')) {
+    $('#nav-arena').href = 'arena.html' + t('', '?lang=zh');
+    $('#nav-arena').textContent = t('Desktop Arena', '桌面靶场');
+  }
   $('#nav-home').textContent = t('Library', '工作流目录');
   $('#nav-steer').href = home + '#steer';
   $('#nav-steer').textContent = t('Steering Deck', '纠偏指令库');

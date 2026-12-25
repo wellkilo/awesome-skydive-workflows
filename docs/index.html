@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="36 bilingual workflows, 12 interactive browser benchmarks, and 124 live-steering prompts for OpenAI Skydive, Freefall, OpenSky, DeskDive, and desktop agents.">
+<meta name="description" content="Play 6 realistic desktop app sandboxes (prompt-injection Mail, Finder, Mini Sheets, Kanban, Expense Portal, Settings), customize 12 real-world daily playbooks, and compare 8 Skydive/Freefall/OpenSky/DeskDive agents.">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#234ddd">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Awesome Skydive Workflows">
-<meta property="og:description" content="Try 12 interactive browser benchmarks with instant per-row explanations, then run 36 bilingual workflows and 124 prompts in Skydive, Freefall, OpenSky or DeskDive.">
+<meta property="og:title" content="Awesome Skydive Workflows — Desktop AI Arena & Daily Playbooks">
+<meta property="og:description" content="6 realistic simulated desktop apps with Watch-AI-Fail demos, 12 parameterized daily playbooks, 8 Skydive alternatives compared, and 36 verified edge-case labs.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
-<meta property="og:image:alt" content="Awesome Skydive Workflows. A parachute delivering a checked package.">
+<meta property="og:image:alt" content="Awesome Skydive Workflows. Desktop UI Arena and daily playbooks.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <title>Awesome Skydive Workflows</title>
@@ -25,9 +25,11 @@
 <header><div class="wrap">
 <a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
 <nav>
-  <a class="nav-link" id="nav-lab" href="try.html?task=issue-triage">Browser Lab <span class="nav-pill" id="nav-lab-pill">12</span></a>
-  <a class="nav-link" id="nav-steer" href="#steer">Steering Deck</a>
-  <a class="nav-link" id="nav-pack" href="#pack">Flight Pack <span class="nav-pill" id="nav-pack-pill">0</span></a>
+  <a class="nav-link" id="nav-arena" href="arena.html">Desktop Arena <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-playbooks" href="#playbooks">Playbooks</a>
+  <a class="nav-link" id="nav-matrix" href="#matrix">Tools</a>
+  <a class="nav-link" id="nav-steer" href="#steer">Steering</a>
+  <a class="nav-link" id="nav-pack" href="#pack">Pack <span class="nav-pill" id="nav-pack-pill">0</span></a>
   <span class="nav-sep" aria-hidden="true"></span>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
   <button id="lang" type="button">简体中文</button>
@@ -40,11 +42,11 @@
   <div class="copy">
     <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="sub"></span></div>
     <h1>Awesome Skydive<br>Workflows<span>.</span></h1>
-    <p id="intro">Interactive browser benchmarks and 3-step live-steering playbooks for OpenAI Skydive, Freefall, OpenSky, DeskDive &amp; voice/screen desktop agents.</p>
+    <p id="intro"></p>
     <div class="hero-links">
-      <a class="primary" id="practice" href="try.html?task=issue-triage">Launch Browser Lab →</a>
-      <a class="btn-secondary" id="tips" href="#steer">Steering Deck (16)</a>
-      <a class="btn-secondary" id="start" href="#pack">Build Flight Pack</a>
+      <a class="primary" id="cta-arena" href="arena.html">Launch Desktop Arena →</a>
+      <a class="btn-secondary" id="cta-playbooks" href="#playbooks">Daily Playbooks (12)</a>
+      <a class="btn-secondary" id="cta-matrix" href="#matrix">Compare 8 Agents</a>
     </div>
   </div>
   <div class="hero-visual">
@@ -64,42 +66,83 @@
   </div>
 </section>
 
-<section class="meta-strip" aria-label="Protocol and compatibility">
-  <div class="strip-card">
-    <div class="strip-label"><span id="proto-label"></span></div>
-    <div class="protocol-steps" id="proto-steps"></div>
-  </div>
-  <div class="strip-card">
-    <div class="strip-label"><span id="compat-label"></span><span id="cli-hint"></span></div>
-    <div class="agent-chips">
-      <span class="agent-chip">OpenAI Skydive</span>
-      <span class="agent-chip">Freefall</span>
-      <span class="agent-chip">OpenSky</span>
-      <span class="agent-chip">DeskDive</span>
-      <span class="agent-chip">LocalDive</span>
-      <span class="agent-chip">StarDive</span>
-    </div>
-    <div class="cli-row">
-      <code>python3 kit.py sandbox ./skydive-sandbox</code>
-      <button type="button" class="mini-btn" id="copy-cli"></button>
-    </div>
-  </div>
-</section>
-
-<section class="spotlight" aria-labelledby="spot-heading">
+<!-- PILLAR 1: 6 PLAYABLE DESKTOP APP SANDBOXES -->
+<section class="hub-section" id="arena-showcase" aria-labelledby="arena-sec-h2">
   <div class="section-head">
     <div>
-      <h2 id="spot-heading"></h2>
-      <p class="section-sub" id="spot-sub"></p>
+      <h2 id="arena-sec-h2"></h2>
+      <p class="section-sub" id="arena-sec-sub"></p>
     </div>
-    <a id="spot-all" href="try.html?task=issue-triage"></a>
+    <a class="primary" id="arena-sec-cta" href="arena.html"></a>
   </div>
-  <div class="spotlight-grid" id="spotlight-grid"></div>
+  <div class="arena-grid" id="arena-grid"></div>
 </section>
 
-<section aria-labelledby="heading">
+<!-- PILLAR 2: 12 REAL-WORLD PARAMETERIZED DAILY PLAYBOOKS -->
+<section class="hub-section" id="playbooks" aria-labelledby="pb-sec-h2">
+  <div class="section-head">
+    <div>
+      <h2 id="pb-sec-h2"></h2>
+      <p class="section-sub" id="pb-sec-sub"></p>
+    </div>
+    <div class="pb-filters" id="pb-filters"></div>
+  </div>
+  <div class="pb-grid" id="pb-grid"></div>
+</section>
+
+<!-- PILLAR 3: SKYDIVE & OPEN-SOURCE ALTERNATIVES MATRIX + DROP-IN SAFETY RULES -->
+<section class="hub-section" id="matrix" aria-labelledby="mx-sec-h2">
+  <div class="section-head">
+    <div>
+      <h2 id="mx-sec-h2"></h2>
+      <p class="section-sub" id="mx-sec-sub"></p>
+    </div>
+    <div class="mx-filters" id="mx-filters"></div>
+  </div>
+  <div class="matrix-wrap">
+    <table class="matrix-table" id="matrix-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="guardrail-box">
+    <div class="guardrail-head">
+      <div>
+        <strong id="gr-title"></strong>
+        <p id="gr-sub"></p>
+      </div>
+      <div class="guardrail-btns">
+        <button type="button" id="gr-copy" class="primary"></button>
+        <a id="gr-steer" href="#steer" class="btn-secondary"></a>
+      </div>
+    </div>
+    <pre id="gr-pre"></pre>
+  </div>
+</section>
+
+<!-- PILLAR 4: FULL 36 EDGE-CASE LABS + 12 CSV QUIZZES + CLI SANDBOX -->
+<section class="hub-section" id="library" aria-labelledby="heading">
+  <div class="meta-strip" aria-label="Protocol and CLI">
+    <div class="strip-card">
+      <div class="strip-label"><span id="proto-label"></span></div>
+      <div class="protocol-steps" id="proto-steps"></div>
+    </div>
+    <div class="strip-card">
+      <div class="strip-label"><span id="compat-label"></span><span id="cli-hint"></span></div>
+      <p class="cli-desc" id="cli-desc"></p>
+      <div class="cli-row">
+        <code>python3 kit.py sandbox ./skydive-sandbox</code>
+        <button type="button" class="mini-btn" id="copy-cli"></button>
+      </div>
+    </div>
+  </div>
+
   <div class="tools">
-    <h2 id="heading"></h2>
+    <div>
+      <h2 id="heading"></h2>
+      <p class="section-sub" id="lib-sub"></p>
+    </div>
     <div class="tool-controls">
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
@@ -113,7 +156,7 @@
   <div class="notice">
     <span id="count" role="status"></span>
     <div class="notice-right">
-      <span id="state"></span>
+      <a id="open-csv-labs" href="try.html?task=issue-triage"></a>
       <button type="button" id="open-pack-inline"></button>
     </div>
   </div>
@@ -124,6 +167,7 @@
 <footer>
   <p id="foot"></p>
   <div class="foot-links">
+    <a id="foot-arena" href="arena.html"></a>
     <a id="foot-lab" href="try.html?task=issue-triage"></a>
     <a id="foot-steer" href="#steer"></a>
     <a id="suggest" href="https://github.com/wellkilo/awesome-skydive-workflows/discussions" target="_blank" rel="noopener"></a>

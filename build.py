@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 WEB = 'https://wellkilo.github.io/awesome-skydive-workflows/'
 REPO = 'https://github.com/wellkilo/awesome-skydive-workflows'
 data = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
+studio = json.loads((ROOT / 'playbooks.json').read_text(encoding='utf8'))
 items, categories, steering = data['items'], data['categories'], data['steering']
 steering_groups = data.get('steering_groups', [])
 samples = ROOT / 'docs/samples'
@@ -80,6 +81,32 @@ prompts = [p for r in items for p in r['prompts']] + steering
 for lang in (0, 1):
     assert len({p[lang] for p in prompts}) == len(prompts)
 
+# Validate playbooks, agents, and guardrail rules
+pb_seen = set()
+for pb in studio['playbooks']:
+    assert re.fullmatch('[a-z0-9-]+', pb['id']) and pb['id'] not in pb_seen, pb['id']
+    pb_seen.add(pb['id'])
+    for pair in (pb['title'], pb['summary'], pb['timeSaved'], pb['template'], pb['steer'], pb['verify']):
+        check_pair(pair)
+    assert pb['fields'], pb['id']
+    for f in pb['fields']:
+        assert f['key'] and f['default']
+        check_pair(f['label'])
+        assert '{' + f['key'] + '}' in pb['template'][0] and '{' + f['key'] + '}' in pb['template'][1], (pb['id'], f['key'])
+
+for ag in studio['agents']:
+    assert ag['name'] and ag['url'].startswith('https://') and ag['os']
+    check_pair(ag['models'])
+    check_pair(ag['bestFor'])
+    check_pair(ag['safety'])
+
+check_pair(studio['guardrail_rules']['title'])
+assert studio['guardrail_rules']['en'].strip() and studio['guardrail_rules']['zh'].strip()
+
+data['playbooks'] = studio['playbooks']
+data['agents'] = studio['agents']
+data['guardrail_rules'] = studio['guardrail_rules']
+
 (ROOT / 'docs/data.js').write_text(
     'const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n',
     encoding='utf8',
@@ -134,4 +161,4 @@ for row in items:
     (guides / (row['id'] + '.md')).write_text('\n\n'.join(parts) + '\n', encoding='utf8')
 
 labs = sum('practice' in r for r in items)
-print(f'{len(items)} workflows, {labs} browser benchmarks, {len(prompts)} prompt pairs, {len(categories)} categories')
+print(f"{len(items)} workflows, {labs} browser quizzes, {len(studio['playbooks'])} daily playbooks, {len(studio['agents'])} agents, {len(prompts)} prompt pairs")

@@ -119,12 +119,17 @@ class CatalogTests(unittest.TestCase):
             for index, query in [('README.md', ''), ('README.zh-CN.md', '&lang=zh')]:
                 self.assertIn('try.html?task=' + slug + query + ')', (ROOT / index).read_text(encoding='utf8'))
 
-        for page in ['index.html', 'try.html']:
+        for page in ['index.html', 'try.html', 'arena.html']:
             html = (ROOT / 'docs' / page).read_text(encoding='utf8')
             scripts = re.findall(r'<script defer src="([^"]+)"', html)
-            self.assertEqual(scripts, ['data.js', 'common.js', 'app.js' if page == 'index.html' else 'try.js'])
+            expected_js = {'index.html': 'app.js', 'try.html': 'try.js', 'arena.html': 'arena.js'}[page]
+            self.assertEqual(scripts, ['data.js', 'common.js', expected_js])
             for file in scripts + re.findall(r'rel="stylesheet" href="([^"]+)"', html):
                 self.assertTrue((ROOT / 'docs' / file).is_file(), file)
+
+        self.assertEqual(len(data['playbooks']), 12)
+        self.assertEqual(len(data['agents']), 8)
+        self.assertIn('DESKTOP AGENT SAFETY RULES', data['guardrail_rules']['en'])
 
     def test_browser_answer_keys(self):
         keys = {item['id']: item['practice']['answers'] for item in catalog['items'] if 'practice' in item}
@@ -329,6 +334,10 @@ class CatalogTests(unittest.TestCase):
     def test_kit_cli(self):
         out = subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'list', '--labs'], text=True)
         self.assertIn('Total: 12 workflows (12 browser labs)', out)
+        pb_out = subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'playbooks'], text=True)
+        self.assertIn('Total: 12 real-world daily playbooks', pb_out)
+        rules_out = subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'rules'], text=True)
+        self.assertIn('DESKTOP AGENT SAFETY RULES', rules_out)
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / 'box'
             subprocess.check_call([

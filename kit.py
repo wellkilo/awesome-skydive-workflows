@@ -11,11 +11,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT / 'catalog.json'
+PLAYBOOKS_PATH = ROOT / 'playbooks.json'
 SAMPLES_DIR = ROOT / 'docs' / 'samples'
 
 
 def load_catalog() -> dict:
     return json.loads(CATALOG_PATH.read_text(encoding='utf8'))
+
+
+def load_studio() -> dict:
+    return json.loads(PLAYBOOKS_PATH.read_text(encoding='utf8'))
 
 
 def filter_items(data: dict, category: str | None = None, labs_only: bool = False, only: str | None = None) -> list[dict]:
@@ -185,6 +190,43 @@ def cmd_sandbox(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_playbooks(args: argparse.Namespace) -> int:
+    studio = load_studio()
+    zh = 1 if args.zh else 0
+    pbs = studio['playbooks']
+    if args.id:
+        pb = next((p for p in pbs if p['id'] == args.id), None)
+        if not pb:
+            raise SystemExit(f"Unknown playbook '{args.id}'. Run `python3 kit.py playbooks` to list all.")
+        text = pb['template'][zh]
+        for f in pb['fields']:
+            text = text.replace('{' + f['key'] + '}', f['default'])
+        print(f"# {pb['title'][zh]} ({pb['id']})")
+        print(f"Saves: {pb['timeSaved'][zh]}\n")
+        print('1. [Start]\n' + text + '\n')
+        print('2. [Mid-run steer]\n' + pb['steer'][zh] + '\n')
+        print('3. [Verify]\n' + pb['verify'][zh])
+        if args.copy:
+            if copy_to_clipboard(text):
+                print('\nCopied ready-to-run playbook prompt to clipboard.')
+        return 0
+    id_w = max(len(p['id']) for p in pbs)
+    for p in pbs:
+        cat = p['categoryZh'] if zh else p['category']
+        print(f"{p['id']:<{id_w}}  [{cat}]  {p['title'][zh]}")
+    print(f"\nTotal: {len(pbs)} real-world daily playbooks (run `python3 kit.py playbooks <id> --copy`)")
+    return 0
+
+
+def cmd_rules(args: argparse.Namespace) -> int:
+    studio = load_studio()
+    text = studio['guardrail_rules']['zh' if args.zh else 'en']
+    print(text)
+    if args.copy and copy_to_clipboard(text):
+        print('\nCopied Safety System Prompt to clipboard.')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog='kit.py',
@@ -221,6 +263,17 @@ def main(argv: list[str] | None = None) -> int:
     p_box.add_argument('--zh', action='store_true', help='Write FLIGHT_GUIDE.md in Simplified Chinese')
     p_box.add_argument('--force', action='store_true', help='Refresh an existing non-empty directory')
     p_box.set_defaults(func=cmd_sandbox)
+
+    p_pb = sub.add_parser('playbooks', help='List or copy the 12 real-world daily playbooks')
+    p_pb.add_argument('id', nargs='?', help='Optional playbook ID to display or copy')
+    p_pb.add_argument('--zh', action='store_true', help='Show Simplified Chinese version')
+    p_pb.add_argument('--copy', action='store_true', help='Copy the ready-to-run prompt to clipboard')
+    p_pb.set_defaults(func=cmd_playbooks)
+
+    p_rules = sub.add_parser('rules', help='Print or copy the drop-in Desktop Agent Safety System Prompt')
+    p_rules.add_argument('--zh', action='store_true', help='Show Simplified Chinese version')
+    p_rules.add_argument('--copy', action='store_true', help='Copy to clipboard')
+    p_rules.set_defaults(func=cmd_rules)
 
     args = parser.parse_args(argv)
     return args.func(args)
