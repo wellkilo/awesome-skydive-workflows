@@ -95,10 +95,17 @@ for pb in studio['playbooks']:
         assert '{' + f['key'] + '}' in pb['template'][0] and '{' + f['key'] + '}' in pb['template'][1], (pb['id'], f['key'])
 
 for ag in studio['agents']:
-    assert ag['name'] and ag['url'].startswith('https://') and ag['os']
+    assert ag['name'] and ag['url'].startswith('https://') and ag['os'] and ag.get('install')
     check_pair(ag['models'])
     check_pair(ag['bestFor'])
     check_pair(ag['safety'])
+
+skills_root = ROOT / 'skills'
+skill_dirs = sorted(p for p in skills_root.iterdir() if p.is_dir())
+assert len(skill_dirs) == 6
+for sdir in skill_dirs:
+    text = (sdir / 'SKILL.md').read_text(encoding='utf8')
+    assert text.startswith('---\nname: ' + sdir.name + '\n') and 'description:' in text, sdir.name
 
 check_pair(studio['guardrail_rules']['title'])
 assert studio['guardrail_rules']['en'].strip() and studio['guardrail_rules']['zh'].strip()

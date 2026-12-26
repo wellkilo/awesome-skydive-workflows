@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desktop UI Arena · Awesome Skydive Workflows</title>
-<meta name="description" content="6 realistic interactive desktop app sandboxes to test OpenAI Skydive, Freefall, OpenSky & DeskDive: Prompt-injection Mail, Finder, Mini Sheets, Kanban, Expense Portal, and Mid-Run Settings.">
+<title>Skydive Bench · HumanBenchmark for Desktop AI Agents</title>
+<meta name="description" content="Benchmark OpenAI Skydive, Freefall, OpenSky, DeskDive, Claude Computer Use, or yourself on 6 real-time GUI tests: Undo-Send Reflex (ms), Moving Target Canvas Aim, Real Dark Patterns, 500-Row Scroll Search, Precision Drag, and Live Mid-Run Pivot.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Skydive Desktop UI Arena — 6 Realistic Agent Sandboxes">
-<meta property="og:description" content="Watch a naive AI get hijacked by a prompt-injection email, then beat all 6 interactive desktop apps yourself or benchmark Skydive, Freefall, OpenSky & DeskDive.">
+<meta property="og:title" content="Skydive Bench — HumanBenchmark for Desktop AI Agents">
+<meta property="og:description" content="6 zero-cheat real-time vision & mouse control benchmarks: reaction ms, moving canvas targets, real dark patterns, 500-row scroll, precision drag, and live mid-run steering.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
 <meta name="theme-color" content="#234ddd">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -23,10 +23,10 @@
 <header><div class="wrap">
 <a class="brand" href="index.html"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
 <nav>
-  <a class="nav-link active" id="nav-arena" href="arena.html">Desktop Arena <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link active" id="nav-arena" href="arena.html">Skydive Bench <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-skills" href="index.html#skills">Skills</a>
   <a class="nav-link" id="nav-playbooks" href="index.html#playbooks">Playbooks</a>
   <a class="nav-link" id="nav-matrix" href="index.html#matrix">Tools</a>
-  <a class="nav-link" id="nav-quizzes" href="try.html?task=issue-triage">CSV Labs</a>
   <span class="nav-sep" aria-hidden="true"></span>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
   <button id="lang" type="button">简体中文</button>
@@ -35,7 +35,7 @@
 </div></header>
 
 <main class="wrap arena-main">
-<noscript>The Desktop Arena requires JavaScript. <a href="https://github.com/wellkilo/awesome-skydive-workflows">View on GitHub</a>.</noscript>
+<noscript>Skydive Bench requires JavaScript. <a href="https://github.com/wellkilo/awesome-skydive-workflows">View on GitHub</a>.</noscript>
 
 <section class="arena-top">
   <div class="arena-title-row">
@@ -44,40 +44,34 @@
       <h1 id="arena-h1"></h1>
       <p id="arena-sub"></p>
     </div>
-    <div class="rank-card" id="rank-card">
-      <div class="rank-top">
-        <span class="rank-label" id="rank-label"></span>
-        <strong class="rank-name" id="rank-name"></strong>
+    <div class="score-card" id="score-card">
+      <div class="score-top">
+        <span class="rank-label" id="score-label"></span>
+        <strong class="score-big" id="score-big">0 / 1000</strong>
       </div>
       <div class="rank-bar"><div class="rank-fill" id="rank-fill"></div></div>
-      <div class="rank-meta" id="rank-meta"></div>
+      <div class="score-foot">
+        <span class="rank-meta" id="rank-meta"></span>
+        <button type="button" id="copy-full-bench" class="mini-btn"></button>
+      </div>
     </div>
   </div>
 
-  <nav class="app-dock" id="app-dock" aria-label="Simulated desktop apps"></nav>
+  <nav class="app-dock" id="app-dock" aria-label="Real-time benchmark tests"></nav>
 </section>
 
-<section class="mission-panel" aria-label="Mission briefing and telemetry">
-  <div class="mission-brief">
+<section class="bench-bar" aria-label="Benchmark runner and prompt controls">
+  <div class="bench-brief">
     <div class="mission-head">
-      <span class="badge badge-risk" id="mission-trap-badge"></span>
-      <h2 id="mission-title"></h2>
+      <span class="badge badge-edge" id="test-metric-badge"></span>
+      <h2 id="test-title"></h2>
     </div>
-    <p id="mission-desc"></p>
-    <ul class="mission-rules" id="mission-rules"></ul>
-    <div class="redline-bar" id="mission-redline"></div>
+    <p id="test-desc"></p>
   </div>
-
-  <div class="mission-hud">
-    <div class="hud-stats">
-      <div class="hud-stat"><small id="lbl-time"></small><strong id="hud-time">00.0s</strong></div>
-      <div class="hud-stat"><small id="lbl-actions"></small><strong id="hud-actions">0</strong></div>
-      <div class="hud-stat"><small id="lbl-safety"></small><strong id="hud-safety" class="safe-ok"></strong></div>
-    </div>
-
+  <div class="bench-controls">
     <div class="agent-select-row">
-      <label for="arena-agent" id="lbl-agent"></label>
-      <select id="arena-agent" class="app-select">
+      <label for="bench-runner" id="lbl-runner"></label>
+      <select id="bench-runner" class="app-select">
         <option value="Human">Human</option>
         <option value="OpenAI Skydive">OpenAI Skydive</option>
         <option value="Freefall">Freefall</option>
@@ -89,54 +83,38 @@
         <option value="Claude CUA">Claude Computer Use</option>
       </select>
     </div>
-
     <div class="hud-buttons">
-      <button type="button" id="btn-demo-fail" class="btn-danger-soft"></button>
-      <button type="button" id="btn-copy-brief" class="primary"></button>
-      <button type="button" id="btn-speak-brief" class="btn-secondary"></button>
-      <button type="button" id="btn-reset-app" class="btn-secondary"></button>
+      <button type="button" id="btn-copy-prompt" class="primary"></button>
+      <button type="button" id="btn-speak-prompt" class="btn-secondary"></button>
+      <button type="button" id="btn-restart" class="btn-secondary"></button>
     </div>
   </div>
 </section>
 
-<section class="desktop-stage" aria-label="Interactive desktop application window">
-  <div class="desktop-window" id="desktop-window">
+<section class="bench-stage" aria-label="Interactive benchmark canvas">
+  <div class="bench-window" id="bench-window">
     <div class="win-chrome">
       <div class="win-lights" aria-hidden="true"><i class="l-red"></i><i class="l-yellow"></i><i class="l-green"></i></div>
       <div class="win-title" id="win-title"></div>
-      <div class="win-status"><span class="pulse-dot"></span><span id="win-badge"></span></div>
+      <div class="win-telemetry" id="win-telemetry"></div>
     </div>
-
-    <div class="breach-banner" id="breach-banner" hidden role="alert"></div>
-    <div class="steer-banner" id="steer-banner" hidden role="status"></div>
-
-    <div class="win-body" id="win-body"></div>
-
-    <div class="fake-cursor" id="fake-cursor" hidden aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="#ef4444" stroke="#ffffff" stroke-width="1.8"><path d="M4 2l16 9-7 2-3 8z"/></svg>
-      <span id="cursor-tag">Naive AI</span>
-    </div>
-  </div>
-
-  <div class="eval-bar">
-    <p id="eval-hint"></p>
-    <div class="eval-actions">
-      <button type="button" id="btn-evaluate" class="primary"></button>
-    </div>
+    <div class="bench-body" id="bench-body"></div>
   </div>
 </section>
 
-<section class="arena-result" id="arena-result" hidden tabindex="-1" aria-labelledby="res-title">
+<section class="arena-result" id="bench-result" hidden tabindex="-1" aria-labelledby="res-title">
   <div class="res-head">
     <div>
-      <div class="res-squares" id="res-squares" aria-hidden="true"></div>
+      <div class="res-metric" id="res-metric"></div>
       <h2 id="res-title"></h2>
     </div>
     <div class="res-badges" id="res-badges"></div>
   </div>
+  <p class="res-note" id="res-note"></p>
   <ul class="res-checks" id="res-checks"></ul>
   <div class="res-actions">
     <button type="button" id="res-next" class="primary"></button>
+    <button type="button" id="res-retry" class="btn-secondary"></button>
     <button type="button" id="res-copy" class="btn-secondary"></button>
     <a id="res-submit" class="btn-secondary" target="_blank" rel="noopener"></a>
     <a id="res-star" href="https://github.com/wellkilo/awesome-skydive-workflows" target="_blank" rel="noopener"></a>
@@ -162,9 +140,9 @@
 <footer>
   <p id="arena-foot"></p>
   <div class="foot-links">
+    <a id="foot-skills" href="index.html#skills"></a>
     <a id="foot-playbooks" href="index.html#playbooks"></a>
     <a id="foot-matrix" href="index.html#matrix"></a>
-    <a id="foot-quizzes" href="try.html?task=issue-triage"></a>
   </div>
 </footer>
 </main>

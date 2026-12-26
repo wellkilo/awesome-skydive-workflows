@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Play 6 realistic desktop app sandboxes (prompt-injection Mail, Finder, Mini Sheets, Kanban, Expense Portal, Settings), customize 12 real-world daily playbooks, and compare 8 Skydive/Freefall/OpenSky/DeskDive agents.">
+<meta name="description" content="HumanBenchmark for desktop AI agents (reaction ms, 60fps canvas aim, real dark patterns, 500-row scroll, precision drag, live pivot) + 6 installable SKILL.md packages + 12 daily playbooks + 8 Skydive/Freefall/OpenSky/DeskDive tools.">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#234ddd">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Awesome Skydive Workflows — Desktop AI Arena & Daily Playbooks">
-<meta property="og:description" content="6 realistic simulated desktop apps with Watch-AI-Fail demos, 12 parameterized daily playbooks, 8 Skydive alternatives compared, and 36 verified edge-case labs.">
+<meta property="og:title" content="Awesome Skydive Workflows — Desktop AI Bench & Installable Skills">
+<meta property="og:description" content="6 real-time GUI benchmarks (ms latency, 60fps canvas aim, real dark patterns, 500-row scroll, motor drag) + 6 installable SKILL.md packs + 8 Skydive alternatives with install commands.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
-<meta property="og:image:alt" content="Awesome Skydive Workflows. Desktop UI Arena and daily playbooks.">
+<meta property="og:image:alt" content="Awesome Skydive Workflows — Skydive Bench and Installable Agent Skills.">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <title>Awesome Skydive Workflows</title>
@@ -25,10 +25,10 @@
 <header><div class="wrap">
 <a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
 <nav>
-  <a class="nav-link" id="nav-arena" href="arena.html">Desktop Arena <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-arena" href="arena.html">Skydive Bench <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-skills" href="#skills">Skills</a>
   <a class="nav-link" id="nav-playbooks" href="#playbooks">Playbooks</a>
   <a class="nav-link" id="nav-matrix" href="#matrix">Tools</a>
-  <a class="nav-link" id="nav-steer" href="#steer">Steering</a>
   <a class="nav-link" id="nav-pack" href="#pack">Pack <span class="nav-pill" id="nav-pack-pill">0</span></a>
   <span class="nav-sep" aria-hidden="true"></span>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
@@ -44,8 +44,8 @@
     <h1>Awesome Skydive<br>Workflows<span>.</span></h1>
     <p id="intro"></p>
     <div class="hero-links">
-      <a class="primary" id="cta-arena" href="arena.html">Launch Desktop Arena →</a>
-      <a class="btn-secondary" id="cta-playbooks" href="#playbooks">Daily Playbooks (12)</a>
+      <a class="primary" id="cta-arena" href="arena.html">Run Skydive Bench →</a>
+      <a class="btn-secondary" id="cta-skills" href="#skills">Install 6 Skills</a>
       <a class="btn-secondary" id="cta-matrix" href="#matrix">Compare 8 Agents</a>
     </div>
   </div>
@@ -66,7 +66,7 @@
   </div>
 </section>
 
-<!-- PILLAR 1: 6 PLAYABLE DESKTOP APP SANDBOXES -->
+<!-- PILLAR 1: HUMANBENCHMARK FOR DESKTOP AI -->
 <section class="hub-section" id="arena-showcase" aria-labelledby="arena-sec-h2">
   <div class="section-head">
     <div>
@@ -78,7 +78,35 @@
   <div class="arena-grid" id="arena-grid"></div>
 </section>
 
-<!-- PILLAR 2: 12 REAL-WORLD PARAMETERIZED DAILY PLAYBOOKS -->
+<!-- PILLAR 2: REAL INSTALLABLE SKILL.MD PACKAGES + CLI DISPATCHER -->
+<section class="hub-section" id="skills" aria-labelledby="sk-sec-h2">
+  <div class="section-head">
+    <div>
+      <h2 id="sk-sec-h2"></h2>
+      <p class="section-sub" id="sk-sec-sub"></p>
+    </div>
+    <div class="pb-filters" id="sk-target-bar"></div>
+  </div>
+  <div class="skill-install-strip">
+    <div class="install-block">
+      <small id="sk-cmd-label"></small>
+      <div class="cli-row">
+        <code id="sk-install-cmd">npx skills add wellkilo/awesome-skydive-workflows</code>
+        <button type="button" class="mini-btn" id="sk-copy-cmd"></button>
+      </div>
+    </div>
+    <div class="install-block">
+      <small id="sk-doc-label"></small>
+      <div class="cli-row">
+        <code>python3 kit.py doctor &amp;&amp; python3 kit.py run downloads-cleanup</code>
+        <button type="button" class="mini-btn" id="sk-copy-doc"></button>
+      </div>
+    </div>
+  </div>
+  <div class="skill-grid" id="skill-grid"></div>
+</section>
+
+<!-- PILLAR 3: 12 REAL-WORLD PARAMETERIZED DAILY PLAYBOOKS -->
 <section class="hub-section" id="playbooks" aria-labelledby="pb-sec-h2">
   <div class="section-head">
     <div>
@@ -90,7 +118,7 @@
   <div class="pb-grid" id="pb-grid"></div>
 </section>
 
-<!-- PILLAR 3: SKYDIVE & OPEN-SOURCE ALTERNATIVES MATRIX + DROP-IN SAFETY RULES -->
+<!-- PILLAR 4: 8 SKYDIVE & OPEN-SOURCE AGENTS WITH ONE-CLICK INSTALL -->
 <section class="hub-section" id="matrix" aria-labelledby="mx-sec-h2">
   <div class="section-head">
     <div>
@@ -121,23 +149,8 @@
   </div>
 </section>
 
-<!-- PILLAR 4: FULL 36 EDGE-CASE LABS + 12 CSV QUIZZES + CLI SANDBOX -->
+<!-- PILLAR 5: FULL 36 EDGE-CASE LABS + 12 CSV QUIZZES -->
 <section class="hub-section" id="library" aria-labelledby="heading">
-  <div class="meta-strip" aria-label="Protocol and CLI">
-    <div class="strip-card">
-      <div class="strip-label"><span id="proto-label"></span></div>
-      <div class="protocol-steps" id="proto-steps"></div>
-    </div>
-    <div class="strip-card">
-      <div class="strip-label"><span id="compat-label"></span><span id="cli-hint"></span></div>
-      <p class="cli-desc" id="cli-desc"></p>
-      <div class="cli-row">
-        <code>python3 kit.py sandbox ./skydive-sandbox</code>
-        <button type="button" class="mini-btn" id="copy-cli"></button>
-      </div>
-    </div>
-  </div>
-
   <div class="tools">
     <div>
       <h2 id="heading"></h2>

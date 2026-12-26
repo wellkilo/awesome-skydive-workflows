@@ -3276,6 +3276,7 @@ const catalog = {
     {
       "name": "OpenAI Skydive",
       "url": "https://openai.com",
+      "install": "npx -y skydive-mac-cli setup",
       "stars": "Official",
       "os": [
         "macOS",
@@ -3300,6 +3301,7 @@ const catalog = {
     {
       "name": "Freefall",
       "url": "https://github.com/walidboulanouar/freefall",
+      "install": "git clone https://github.com/walidboulanouar/freefall",
       "stars": "43.3k★",
       "os": [
         "macOS"
@@ -3323,6 +3325,7 @@ const catalog = {
     {
       "name": "OpenSky",
       "url": "https://github.com/saadkamal/opensky",
+      "install": "git clone https://github.com/saadkamal/opensky",
       "stars": "8.3k★",
       "os": [
         "macOS",
@@ -3348,6 +3351,7 @@ const catalog = {
     {
       "name": "DeskDive",
       "url": "https://github.com/lymvista/DeskDive",
+      "install": "curl -fsSL https://deskdive.dev/install.sh | sh",
       "stars": "6.3k★",
       "os": [
         "macOS",
@@ -3373,6 +3377,7 @@ const catalog = {
     {
       "name": "Open-Skydive",
       "url": "https://github.com/Anil-matcha/open-skydive",
+      "install": "git clone https://github.com/Anil-matcha/open-skydive",
       "stars": "4.9k★",
       "os": [
         "macOS"
@@ -3396,6 +3401,7 @@ const catalog = {
     {
       "name": "DiveMakeup",
       "url": "https://github.com/web-casa/divemakeup",
+      "install": "git clone https://github.com/web-casa/divemakeup",
       "stars": "1.5k★",
       "os": [
         "macOS",
@@ -3421,6 +3427,7 @@ const catalog = {
     {
       "name": "StarDive",
       "url": "https://github.com/starixs/StarDive",
+      "install": "git clone https://github.com/starixs/StarDive",
       "stars": "788★",
       "os": [
         "macOS",
@@ -3445,6 +3452,7 @@ const catalog = {
     {
       "name": "LocalDive",
       "url": "https://github.com/EschatiaLabs/localdive",
+      "install": "npx localdive",
       "stars": "665★",
       "os": [
         "macOS",

@@ -14,6 +14,9 @@ jobs:
       - run: python -m unittest -v
       - name: Check CLI tool
         run: |
+          python kit.py doctor --json
+          python kit.py install --all --dry-run
+          python kit.py run downloads-cleanup --via print
           python kit.py list --labs
           python kit.py playbooks
           python kit.py rules

@@ -338,7 +338,18 @@ class CatalogTests(unittest.TestCase):
         self.assertIn('Total: 12 real-world daily playbooks', pb_out)
         rules_out = subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'rules'], text=True)
         self.assertIn('DESKTOP AGENT SAFETY RULES', rules_out)
+        doc = json.loads(subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'doctor', '--json'], text=True))
+        self.assertEqual(len(doc['skills_available']), 6)
+        run_out = subprocess.check_output([
+            sys.executable, str(ROOT / 'kit.py'), 'run', 'downloads-cleanup', '--via', 'print', '--param', 'folder=~/Work',
+        ], text=True)
+        self.assertIn('~/Work', run_out)
         with tempfile.TemporaryDirectory() as tmp:
+            skill_dest = Path(tmp) / 'installed-skills'
+            subprocess.check_call([
+                sys.executable, str(ROOT / 'kit.py'), 'install', '--all', '--dir', str(skill_dest),
+            ], stdout=subprocess.DEVNULL)
+            self.assertEqual(len(list(skill_dest.glob('*/SKILL.md'))), 6)
             dest = Path(tmp) / 'box'
             subprocess.check_call([
                 sys.executable, str(ROOT / 'kit.py'), 'sandbox', str(dest), '--only', 'reconcile-orders,injection-guard',
