@@ -2,15 +2,15 @@
 
 <a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh"><img src="docs/parachute.svg" align="right" width="130" alt="降落伞和包裹"></a>
 
-> 自定义桌面任务指令与 `SKILL.md` 在线工坊 + 桌面 AI 硬核实时基准（HumanBenchmark for Desktop AI：毫秒撤回手速 / 60fps 移动靶追踪 / 4 关真实暗黑陷阱 / 500 行滚动检索 / 精密拖拽微操 / 中途实时转向 + 一键导出 1200×630 高清 PNG 成绩图）+ 2 步开源智能体选型器与本机 CLI。
+> 让桌面 AI 省 80% Token、快 10 倍、绝不乱点：16 套常用软件快捷键 + CLI 混合 `SKILL.md` 技能商店（Figma / Excel / VS Code / Chrome / 飞书 Slack / Notion / 邮件 / Finder / 终端 / GitHub / FFmpeg / 日历）+ 零依赖本地 MCP 安全防火墙服务（`mcp_server.py`）+ 12 款开源工具实时 Star 雷达 + 6 项硬核 GUI 基准与 1200×630 PNG 成绩图。
 
-**[自定义指令 & SKILL.md 工坊](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#studio)** · **[开始 Skydive Bench（6 项实测）](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?lang=zh)** · [安装 6 套 SKILL.md](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#skills) · [2 步工具选型（8 款对比）](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#agents) · [English](README.md)
+**[16 套应用技能商店](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#skills)** · **[MCP 安全防火墙](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#mcp)** · [开源生态实时雷达](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#radar) · **[Skydive Bench（6 项实测）](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?lang=zh)** · [English](README.md)
 
-**每天真能用上 + 好玩到想分享**：输入**任何**你的日常桌面任务，3 秒生成带「先预览后改动 / 永不擅自发送删文件 / 密钥防泄密」护栏的三步指令、标准可下载 `SKILL.md` 或 CLI 命令；2 步选出最适合你系统的开源 Skydive 替代品；再用 6 项纯文本大模型绝对作弊不了的实时 GUI 基准测出你或智能体的延迟与精度，一键导出 1200×630 高清成绩图发圈打卡！
+**为什么值得 Star 并天天用？** 传统像素点屏 Agent 动辄截 30 张图、疯狂烧 Token 还容易点错。本项目把 **16 款日常高频桌面软件** 的 macOS/Windows 快捷键表 + CLI 捷径打包成标准 `SKILL.md`，并附带一个 **零依赖本地 `mcp_server.py`**（10 秒接入 Claude / Cursor / Codex / DeskDive，在点击发送、强推或打开 `.co` 高仿链接前做确定性安全拦截），外加 `⌘K` 全局速搜与 6 项零作弊实时基准！
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#studio"><img src=".github/media/workflows-zh.gif" width="760" alt="自定义指令与 SKILL.md 实时工坊、Skydive Bench 60fps 动态追踪与真实暗黑陷阱实测"></a>
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#skills"><img src=".github/media/workflows-zh.gif" width="760" alt="16 套桌面应用技能商店、Token 与耗时实时对比模拟器、MCP 安全防火墙与 Skydive Bench 演示"></a>
 
-*100% 纯前端指令/技能工坊 + 实时基准与 PNG 成绩图生成 + 零依赖 Python CLI（`kit.py`）。*
+*100% 纯前端应用技能商店（支持 `⌘K` 速搜）+ 零依赖 Python MCP 服务（`mcp_server.py`）与 CLI（`kit.py`）。*
 
 ## 目录
 
@@ -26,18 +26,18 @@
 
 ## 快速上手
 
-**1. 命令行 3 秒生成自定义 `SKILL.md` 或一键安装 6 套标准桌面智能体技能包：**
+**1. 一键安装 16 套快捷键优先的桌面应用技能包，或 10 秒接入零依赖本地 MCP 安全防火墙（`mcp_server.py`）：**
 
 ```bash
-npx skills add wellkilo/awesome-skydive-workflows                 # 通用 Agent Skills 一键安装
-python3 kit.py doctor                                            # 检测本机已装的 ChatGPT/Freefall/DeskDive/CLI
+npx skills add wellkilo/awesome-skydive-workflows                 # 一键装齐 16 套桌面应用 SKILL.md
+python3 kit.py mcp-config --copy                                  # 复制可直接粘贴的 MCP Server JSON 配置
+python3 mcp_server.py --self-test                                 # 本地自检 5 个 MCP 工具与 16 个 skill:// 资源（0 依赖）
+python3 kit.py check-safety --sender "alex@acme-billing.co" --domain "acme.com" --cmd "git push --force"
+python3 kit.py install --all --target claude                      # 或 --target cursor|codex|antigravity|agents
 python3 kit.py init-skill feishu-receipts --goal "汇总飞书发票到表格" --app "飞书, Excel"
-python3 kit.py install --all --target claude                     # 或 --target cursor|codex|antigravity|agents
-python3 kit.py run downloads-cleanup --zh --param folder=~/Desktop
-python3 kit.py rules --zh --copy                                 # 一键复制 6 条安全护栏总纲
 ```
 
-内置 6 套即装即用技能：[skydive-safe-downloads](skills/skydive-safe-downloads/SKILL.md)（安全整理下载目录）、[skydive-invoice-sheet](skills/skydive-invoice-sheet/SKILL.md)（PDF 发票汇总表格）、[skydive-privacy-audit](skills/skydive-privacy-audit/SKILL.md)（共享屏幕前 60 秒密钥体检）、[skydive-ui-bug-repro](skills/skydive-ui-bug-repro/SKILL.md)（本地 UI 复现提工单）、[skydive-overlay-tutor](skills/skydive-overlay-tutor/SKILL.md)（只读屏幕标注私教）、[skydive-safety-guardrails](skills/skydive-safety-guardrails/SKILL.md)（高仿域名与暗黑模式防线）。
+内置 16 套即装即用技能：[Figma](skills/skydive-figma/SKILL.md)、[Excel/发票汇总](skills/skydive-invoice-sheet/SKILL.md)、[VS Code/Cursor](skills/skydive-vscode/SKILL.md)、[Chrome/Arc](skills/skydive-chrome-arc/SKILL.md)、[Slack/飞书](skills/skydive-slack-feishu/SKILL.md)、[Notion/Obsidian](skills/skydive-notion-obsidian/SKILL.md)、[Gmail/邮件](skills/skydive-mail-inbox/SKILL.md)、[Finder/下载整理](skills/skydive-safe-downloads/SKILL.md)、[终端/Git](skills/skydive-terminal-git/SKILL.md)、[GitHub/Linear](skills/skydive-github-linear/SKILL.md)、[DaVinci/FFmpeg](skills/skydive-davinci-ffmpeg/SKILL.md)、[日历/会议](skills/skydive-calendar-meet/SKILL.md)、[UI 缺陷复现](skills/skydive-ui-bug-repro/SKILL.md)、[共享屏幕隐私体检](skills/skydive-privacy-audit/SKILL.md)、[只读屏幕私教](skills/skydive-overlay-tutor/SKILL.md)、[全局安全防线](skills/skydive-safety-guardrails/SKILL.md)。
 
 **2. 人类 vs 桌面 AI 同台硬碰硬 —— Skydive Bench 6 项零作弊基准（含 1200×630 PNG 成绩图）：**
 
@@ -123,9 +123,13 @@ python3 kit.py rules --zh --copy                                 # 一键复制 
 
 ## 相关项目
 
-- [Freefall](https://github.com/walidboulanouar/freefall) - 面向 macOS 的热门开源语音屏幕桌面智能体，支持多模型。
+- [Freefall](https://github.com/walidboulanouar/freefall) - 跨平台热门开源语音屏幕桌面智能体，支持多模型自带 Key 与双阶段安全检查。
+- [Agent S](https://github.com/simular-ai/Agent-S) - OSWorld 刷榜级开源桌面智能体框架，擅长分层任务规划与容错恢复。
+- [Bytebot](https://github.com/bytebot-ai/bytebot) - 全 Docker 容器隔离的自托管 AI 桌面环境，不触碰宿主机真实文件。
 - [Opensky](https://github.com/saadkamal/opensky) - 跨平台桌面控制助手，支持 ChatGPT、Gemini Live 及本地 Ollama/Whisper。
 - [DeskDive](https://github.com/lymvista/DeskDive) - 面向 Linux、macOS 和 Windows 的轻量 Rust 桌面智能体，支持 MCP。
+- [MCP Desktop Automation](https://github.com/tanob/mcp-desktop-automation) - 即插即用的桌面自动化 MCP 服务，为模型接入键鼠与截屏能力。
+- [Windows MCP Server](https://github.com/deploymenttheory/windows-mcp-server) - 基于 Windows UIA 无障碍树的语义级桌面操控 MCP 服务。
 - [Open-Skydive](https://github.com/Anil-matcha/open-skydive) - 开源 macOS 语音与屏幕操作智能体。
 - [DiveMakeup](https://github.com/web-casa/divemakeup) - 轻量 Go 实现的跨平台桌面智能体，默认只读且支持屏幕穿透标注。
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) - 面向实时电脑操控的全双工开源智能体研究项目。

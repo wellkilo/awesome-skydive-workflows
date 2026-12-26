@@ -1345,12 +1345,12 @@ function setupChrome() {
   $('.brand').href = home;
   $('#nav-arena').href = 'arena.html' + t('', '?lang=zh');
   $('#nav-arena').firstChild.textContent = t('Skydive Bench ', '硬核基准测试 ');
-  $('#nav-studio').href = home + '#studio';
-  $('#nav-studio').textContent = t('Prompt Studio', '指令与技能工坊');
-  $('#nav-skills').href = home + '#skills';
-  $('#nav-skills').textContent = t('Skills', '可装技能');
-  $('#nav-agents').href = home + '#agents';
-  $('#nav-agents').textContent = t('Tools', '选型安装');
+  $('#nav-studio').href = home + '#skills';
+  $('#nav-studio').textContent = t('App Skills', '应用技能');
+  $('#nav-skills').href = home + '#mcp';
+  $('#nav-skills').textContent = t('MCP Server', 'MCP 防火墙');
+  $('#nav-agents').href = home + '#radar';
+  $('#nav-agents').textContent = t('Ecosystem', '生态雷达');
 
   $('#arena-eyebrow').textContent = t('HUMANBENCHMARK FOR DESKTOP AI · REAL LATENCY, CANVAS AIM & DARK PATTERNS', '桌面 AI 硬核基准测试 · 真实延迟、动态追踪与暗黑防骗');
   $('#arena-h1').textContent = t('Skydive Bench', '桌面 AI 实时操控基准');
@@ -1367,12 +1367,12 @@ function setupChrome() {
   $('#board-submit').textContent = t('Submit Agent Run ↗', '提交智能体跑分 ↗');
 
   $('#arena-foot').textContent = t('100% client-side real-time browser benchmarks & local PNG generator. Zero backend, zero tracking.', '100% 纯本地浏览器实时基准测试与 PNG 成绩图生成，零后端、零数据上传。');
-  $('#foot-studio').href = home + '#studio';
-  $('#foot-studio').textContent = t('Live Prompt & SKILL.md Studio', '自定义指令与 SKILL.md 工坊');
-  $('#foot-skills').href = home + '#skills';
-  $('#foot-skills').textContent = t('6 Installable SKILL.md Packs', '6 套可安装技能包');
-  $('#foot-matrix').href = home + '#agents';
-  $('#foot-matrix').textContent = t('2-Click Agent Picker & 8 Tools', '2 步选型器与 8 款工具');
+  $('#foot-studio').href = home + '#skills';
+  $('#foot-studio').textContent = t('16 Desktop App SKILL.md Packs', '16 套桌面应用技能包');
+  $('#foot-skills').href = home + '#mcp';
+  $('#foot-skills').textContent = t('Zero-Dep MCP Safety Server', '零依赖 MCP 安全防火墙');
+  $('#foot-matrix').href = home + '#radar';
+  $('#foot-matrix').textContent = t('Live 12-Tool Ecosystem Radar', '12 款开源生态实时雷达');
 
   updateCompositeUI();
   renderBoard();

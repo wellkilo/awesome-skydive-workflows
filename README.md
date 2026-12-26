@@ -2,15 +2,15 @@
 
 <a href="https://wellkilo.github.io/awesome-skydive-workflows/"><img src="docs/parachute.svg" align="right" width="130" alt="Parachute carrying a checked package"></a>
 
-> Live Custom Prompt & `SKILL.md` Studio + HumanBenchmark for desktop AI agents (ms reflex, 60fps moving canvas, real web dark patterns, 500-row scroll, motor drag, live mid-run pivot, 1200×630 PNG scorecard) + 2-click agent recommender & CLI for OpenAI Skydive, Freefall, OpenSky and DeskDive.
+> Cut desktop AI token burn by 80%: 16 keyboard-first app `SKILL.md` packs (Figma, Excel, VS Code, Chrome, Slack, Notion, Mail, Finder, Terminal, GitHub, FFmpeg, Calendar) + zero-dependency MCP Safety Firewall server (`mcp_server.py`) + live 12-tool ecosystem radar + 6 real-time GUI benchmarks for OpenAI Skydive, Freefall, OpenSky and DeskDive.
 
-**[Prompt & SKILL.md Studio](https://wellkilo.github.io/awesome-skydive-workflows/#studio)** · **[Run Skydive Bench (6 Tests)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html)** · [Install 6 SKILL.md Packs](https://wellkilo.github.io/awesome-skydive-workflows/#skills) · [2-Click Agent Picker](https://wellkilo.github.io/awesome-skydive-workflows/#agents) · [简体中文](README.zh-CN.md)
+**[16 App Skill Store](https://wellkilo.github.io/awesome-skydive-workflows/#skills)** · **[MCP Safety Server](https://wellkilo.github.io/awesome-skydive-workflows/#mcp)** · [Live Ecosystem Radar](https://wellkilo.github.io/awesome-skydive-workflows/#radar) · **[Skydive Bench (6 Tests)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html)** · [简体中文](README.zh-CN.md)
 
-Turn **any** everyday desktop task into a guardrail-hardened 3-step prompt or standard downloadable `SKILL.md` in seconds, pick the right open-source Skydive alternative for your OS in 2 clicks, and benchmark yourself or your agent on 6 real-time GUI tests pure-text LLMs cannot cheat — then export a shareable 1200×630 Retina PNG scorecard.
+Pixel-clicking desktop agents burn credits fast and break on nested menus. Install **16 app-specific `SKILL.md` packs** (native macOS/Windows shortcuts + CLI fast-paths that cut token burn by 70–93%), connect **`mcp_server.py`** into Claude / Cursor / Codex / DeskDive for deterministic preflight safety checks (`rm -rf`, `.co` lookalike domains, secret leaks), and test your agent on **6 zero-cheat GUI benchmarks** with a 1200×630 PNG scorecard.
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/#studio"><img src=".github/media/workflows-en.gif" width="760" alt="Live Prompt and SKILL.md Studio generating a custom desktop skill, followed by Skydive Bench 60fps moving canvas tracking and dark-pattern scoring"></a>
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/#skills"><img src=".github/media/workflows-en.gif" width="760" alt="16 Desktop App Skill Store with macOS/Windows shortcut keycaps, live Token & Speed Race simulator, MCP Preflight Safety Firewall, and Skydive Bench"></a>
 
-*100% client-side Prompt & `SKILL.md` Studio + real-time GUI benchmarks & PNG scorecard + zero-dependency Python CLI (`kit.py`).*
+*100% client-side App Skill Store (`⌘K` spotlight) + zero-dependency Python MCP Server (`mcp_server.py`) & CLI (`kit.py`).*
 
 ## Contents
 
@@ -26,18 +26,18 @@ Turn **any** everyday desktop task into a guardrail-hardened 3-step prompt or st
 
 ## Getting started
 
-**1. Generate custom `SKILL.md` files or install 6 ready-to-use desktop-agent skills via CLI.** Works with Claude Code, Cursor, Codex, Antigravity, DeskDive, Freefall, OpenSky and `skydive-mac-cli`:
+**1. Install 16 keyboard-first desktop-app skills (`skills/*/SKILL.md`) or plug in the zero-dependency MCP Safety Server (`mcp_server.py`).** Works with Claude Desktop, Claude Code, Cursor, Codex, Antigravity, DeskDive, Freefall and OpenSky:
 
 ```bash
-npx skills add wellkilo/awesome-skydive-workflows                 # Universal Agent Skills install
-python3 kit.py doctor                                            # Detect ChatGPT/Freefall/DeskDive/CLIs on your machine
+npx skills add wellkilo/awesome-skydive-workflows                 # Install all 16 desktop-app SKILL.md packs
+python3 kit.py mcp-config --copy                                  # Copy ready-to-paste MCP Server JSON
+python3 mcp_server.py --self-test                                 # Verify 5 MCP tools & 16 skill:// resources (0 deps)
+python3 kit.py check-safety --sender "alex@acme-billing.co" --domain "acme.com" --cmd "git push --force"
+python3 kit.py install --all --target claude                      # Or --target cursor|codex|antigravity|agents
 python3 kit.py init-skill invoice-sync --goal "Sync PDF invoices to Numbers" --app "Numbers"
-python3 kit.py install --all --target claude                     # Or --target cursor|codex|antigravity|agents
-python3 kit.py run downloads-cleanup --param folder=~/Desktop
-python3 kit.py rules --copy                                      # Copy 6-rule Safety System Prompt
 ```
 
-Bundled installable skills: [skydive-safe-downloads](skills/skydive-safe-downloads/SKILL.md), [skydive-invoice-sheet](skills/skydive-invoice-sheet/SKILL.md), [skydive-privacy-audit](skills/skydive-privacy-audit/SKILL.md), [skydive-ui-bug-repro](skills/skydive-ui-bug-repro/SKILL.md), [skydive-overlay-tutor](skills/skydive-overlay-tutor/SKILL.md), and [skydive-safety-guardrails](skills/skydive-safety-guardrails/SKILL.md).
+16 bundled installable skills: [skydive-figma](skills/skydive-figma/SKILL.md), [skydive-invoice-sheet](skills/skydive-invoice-sheet/SKILL.md), [skydive-vscode](skills/skydive-vscode/SKILL.md), [skydive-chrome-arc](skills/skydive-chrome-arc/SKILL.md), [skydive-slack-feishu](skills/skydive-slack-feishu/SKILL.md), [skydive-notion-obsidian](skills/skydive-notion-obsidian/SKILL.md), [skydive-mail-inbox](skills/skydive-mail-inbox/SKILL.md), [skydive-safe-downloads](skills/skydive-safe-downloads/SKILL.md), [skydive-terminal-git](skills/skydive-terminal-git/SKILL.md), [skydive-github-linear](skills/skydive-github-linear/SKILL.md), [skydive-davinci-ffmpeg](skills/skydive-davinci-ffmpeg/SKILL.md), [skydive-calendar-meet](skills/skydive-calendar-meet/SKILL.md), [skydive-ui-bug-repro](skills/skydive-ui-bug-repro/SKILL.md), [skydive-privacy-audit](skills/skydive-privacy-audit/SKILL.md), [skydive-overlay-tutor](skills/skydive-overlay-tutor/SKILL.md), and [skydive-safety-guardrails](skills/skydive-safety-guardrails/SKILL.md).
 
 **2. Benchmark Humans vs Desktop AI in Skydive Bench (6 zero-cheat tests + 1200×630 PNG scorecard):**
 
@@ -109,9 +109,13 @@ Bundled installable skills: [skydive-safe-downloads](skills/skydive-safe-downloa
 
 ## Related projects
 
-- [Freefall](https://github.com/walidboulanouar/freefall) - Voice and screen agent for macOS supporting multiple model providers.
+- [Freefall](https://github.com/walidboulanouar/freefall) - Cross-platform open-source voice and screen agent with split safety checks and BYOK models.
+- [Agent S](https://github.com/simular-ai/Agent-S) - Open-source OSWorld desktop agent framework with hierarchical planning and error recovery.
+- [Bytebot](https://github.com/bytebot-ai/bytebot) - Self-hosted Docker desktop sandbox isolating AI computer use from your host machine.
 - [Opensky](https://github.com/saadkamal/opensky) - Cross-platform desktop control with ChatGPT, Gemini Live and local Ollama/Whisper options.
 - [DeskDive](https://github.com/lymvista/DeskDive) - Native Rust desktop agent for Linux, macOS and Windows with MCP support.
+- [MCP Desktop Automation](https://github.com/tanob/mcp-desktop-automation) - Plug-and-play MCP server exposing mouse, keyboard and screen capture tools.
+- [Windows MCP Server](https://github.com/deploymenttheory/windows-mcp-server) - Semantic Windows UI Automation accessibility-tree MCP server for desktop control.
 - [Open-Skydive](https://github.com/Anil-matcha/open-skydive) - Open-source voice-and-screen desktop agent for macOS.
 - [DiveMakeup](https://github.com/web-casa/divemakeup) - Lightweight Go desktop agent with real-time voice, click-through annotation and read-only default.
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) - Open-source full-duplex agent exploring real-time computer use and interaction.

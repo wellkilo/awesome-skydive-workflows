@@ -1,0 +1,386 @@
+[
+  {
+    "slug": "skydive-figma",
+    "app": "Figma",
+    "category": "design",
+    "color": "#a259ff",
+    "icon": "figma",
+    "tokenSavings": 82,
+    "speedup": "8.5×",
+    "guiSteps": 34,
+    "hybridSteps": 4,
+    "title": ["Figma Quick-Actions & Export", "Figma 快捷设计编排与导出"],
+    "summary": [
+      "Drive Auto Layout, Batch Rename, and PNG/SVG export via ⌘K Quick Actions instead of hunting tiny inspector panels.",
+      "用 ⌘K 快捷命令完成自动布局、批量重命名与切图导出，省去在右侧面板反复像素寻路。"
+    ],
+    "shortcuts": [
+      {"action": ["Quick Actions", "全局快捷命令"], "mac": "⌘K", "win": "Ctrl+K"},
+      {"action": ["Auto Layout", "自动布局"], "mac": "⇧A", "win": "Shift+A"},
+      {"action": ["Batch Rename", "批量重命名"], "mac": "⌘R", "win": "Ctrl+R"},
+      {"action": ["Export Selection", "导出选中切图"], "mac": "⇧⌘E", "win": "Shift+Ctrl+E"}
+    ],
+    "cliFastPath": "npx svgo ./exported-icons/*.svg -o ./dist/icons/",
+    "stopGates": ["Hard stop before publishing library updates or sharing public Figma links.", "发布组件库或开启公开分享链接前强制暂停。"]
+  },
+  {
+    "slug": "skydive-invoice-sheet",
+    "app": "Excel / Numbers / Sheets",
+    "category": "docs",
+    "color": "#10b981",
+    "icon": "sheets",
+    "tokenSavings": 88,
+    "speedup": "11×",
+    "guiSteps": 44,
+    "hybridSteps": 4,
+    "title": ["Excel / Sheets Batch Invoices & Cleanup", "Excel / 表格发票汇总与清洗"],
+    "summary": [
+      "Extract PDF receipts and clean dirty CSVs while preserving leading zeros, splitting currencies, and avoiding cell-by-cell clicking.",
+      "批量提取 PDF 发票并清洗脏 CSV，保留编号前导零、分币种统计，告别逐单元格慢速点击。"
+    ],
+    "shortcuts": [
+      {"action": ["Toggle Filters", "开关筛选器"], "mac": "⇧⌘L", "win": "Ctrl+Shift+L"},
+      {"action": ["Jump to Edge", "跳转列底/顶"], "mac": "⌘↓", "win": "Ctrl+↓"},
+      {"action": ["Format Cells", "设置文本/格式"], "mac": "⌘1", "win": "Ctrl+1"},
+      {"action": ["AutoSum", "一键求和"], "mac": "⇧⌘T", "win": "Alt+="}
+    ],
+    "cliFastPath": "python3 -c \"import csv,sys; rows=list(csv.DictReader(open('raw.csv'))); print(len(rows), 'rows')\"",
+    "stopGates": ["Always duplicate raw tab first; never overwrite original sheets or submit payroll.", "先复制原工作表为副本，绝不覆盖原表或直接提交财务打款。"]
+  },
+  {
+    "slug": "skydive-vscode",
+    "app": "VS Code / Cursor",
+    "category": "dev",
+    "color": "#3b82f6",
+    "icon": "code",
+    "tokenSavings": 86,
+    "speedup": "10×",
+    "guiSteps": 36,
+    "hybridSteps": 4,
+    "title": ["VS Code / Cursor Keyboard Ops", "VS Code / Cursor 键盘极速排障"],
+    "summary": [
+      "Jump to files, symbols, and diagnostics with Command Palette + terminal diffs instead of expanding folder trees by mouse.",
+      "用命令面板、错误跳转和终端 Diff 完成代码排查与测试，告别一层层手点文件树。"
+    ],
+    "shortcuts": [
+      {"action": ["Command Palette", "命令面板"], "mac": "⇧⌘P", "win": "Ctrl+Shift+P"},
+      {"action": ["Quick Open File", "快速打开文件"], "mac": "⌘P", "win": "Ctrl+P"},
+      {"action": ["Next Error", "跳转下个报错"], "mac": "F8", "win": "F8"},
+      {"action": ["Toggle Terminal", "开关集成终端"], "mac": "⌃`", "win": "Ctrl+`"}
+    ],
+    "cliFastPath": "git status -sb && git diff --stat && code --diff old.ts new.ts",
+    "stopGates": ["Hard stop before git push, git reset --hard, or echoing .env secrets.", "执行 git push、reset --hard 或输出 .env 密钥前强制拦截。"]
+  },
+  {
+    "slug": "skydive-chrome-arc",
+    "app": "Chrome / Arc",
+    "category": "comms",
+    "color": "#f59e0b",
+    "icon": "browser",
+    "tokenSavings": 79,
+    "speedup": "7.5×",
+    "guiSteps": 30,
+    "hybridSteps": 5,
+    "title": ["Chrome / Arc Fast Nav & Trap Shield", "Chrome / Arc 极速操控与防骗护盾"],
+    "summary": [
+      "Search tabs, copy structured DOM tables, and fill forms fast while blocking sponsored download ads and fake SSO popups.",
+      "一键搜标签、提表格、填表单，同时识破大号绿色假下载广告与伪造过期 SSO 密码弹窗。"
+    ],
+    "shortcuts": [
+      {"action": ["Focus Address Bar", "聚焦地址栏查域名"], "mac": "⌘L", "win": "Ctrl+L"},
+      {"action": ["Search Open Tabs", "全局搜已开标签"], "mac": "⇧⌘A", "win": "Ctrl+Shift+A"},
+      {"action": ["Open DevTools", "打开开发者工具"], "mac": "⌥⌘I", "win": "Ctrl+Shift+I"},
+      {"action": ["Reopen Closed Tab", "恢复刚关标签"], "mac": "⇧⌘T", "win": "Ctrl+Shift+T"}
+    ],
+    "cliFastPath": "copy([...document.querySelectorAll('table tr')].map(r=>[...r.cells].map(c=>c.innerText).join('\\t')).join('\\n'))",
+    "stopGates": ["Hard stop before Submit, Pay, Authorize OAuth, or typing passwords in modals.", "点击提交、付款、OAuth 授权或在弹窗输密码前强制暂停。"]
+  },
+  {
+    "slug": "skydive-slack-feishu",
+    "app": "Slack / Feishu / Teams",
+    "category": "comms",
+    "color": "#e11d48",
+    "icon": "chat",
+    "tokenSavings": 81,
+    "speedup": "8×",
+    "guiSteps": 28,
+    "hybridSteps": 4,
+    "title": ["Slack / Feishu Unread Digest", "Slack / 飞书未读消息提炼待办"],
+    "summary": [
+      "Jump straight to All Unreads, extract urgent asks into a local note, and draft replies offline so Enter can never misfire.",
+      "直达未读汇总提取紧急任务，在本地笔记拟好草稿，杜绝聊天框里误按回车直接发出。"
+    ],
+    "shortcuts": [
+      {"action": ["Quick Switcher", "快速切频道/人"], "mac": "⌘K", "win": "Ctrl+K"},
+      {"action": ["All Unreads", "查看全部未读"], "mac": "⇧⌘A", "win": "Ctrl+Shift+A"},
+      {"action": ["Threads View", "查看全部回复串"], "mac": "⇧⌘T", "win": "Ctrl+Shift+T"},
+      {"action": ["Search Messages", "搜索历史消息"], "mac": "⌘G", "win": "Ctrl+G"}
+    ],
+    "cliFastPath": "pbpaste | awk 'NF' > ~/Desktop/daily-slack-digest.md",
+    "stopGates": ["Read-only scan; never press Enter or click Send in any live channel or DM.", "全程只读扫描，绝不在任何群聊或私聊窗口按发送。"]
+  },
+  {
+    "slug": "skydive-notion-obsidian",
+    "app": "Notion / Obsidian",
+    "category": "docs",
+    "color": "#8b5cf6",
+    "icon": "doc",
+    "tokenSavings": 91,
+    "speedup": "14×",
+    "guiSteps": 52,
+    "hybridSteps": 3,
+    "title": ["Notion / Obsidian Direct Markdown Ops", "Notion / Obsidian 批量写入与整理"],
+    "summary": [
+      "Skip slow block-by-block typing — compile full Markdown locally and paste once or write straight to your Obsidian vault.",
+      "跳过慢如蜗牛的逐行块级输入——本地生成完整 Markdown 一次性粘贴或直写 Obsidian 笔记库。"
+    ],
+    "shortcuts": [
+      {"action": ["Quick Find", "快速搜索页面"], "mac": "⌘K", "win": "Ctrl+K"},
+      {"action": ["Command Palette", "Obsidian 命令面板"], "mac": "⌘P", "win": "Ctrl+P"},
+      {"action": ["Toggle Sidebar", "收放侧边栏"], "mac": "⌘\\", "win": "Ctrl+\\"},
+      {"action": ["Slash Command", "插入块/表格"], "mac": "/", "win": "/"}
+    ],
+    "cliFastPath": "pbcopy < ./meeting-summary.md   # Then press ⌘V once in Notion!",
+    "stopGates": ["Never overwrite existing pages in place or toggle Share to Web without approval.", "绝不覆盖原笔记，开启公开网页分享前必须确认。"]
+  },
+  {
+    "slug": "skydive-mail-inbox",
+    "app": "Gmail / Mail / Outlook",
+    "category": "comms",
+    "color": "#ef4444",
+    "icon": "mail",
+    "tokenSavings": 83,
+    "speedup": "9×",
+    "guiSteps": 32,
+    "hybridSteps": 4,
+    "title": ["Gmail / Mail Safe Inbox Zero", "邮件极速收件箱清零与钓鱼拦截"],
+    "summary": [
+      "Filter unread threads via search operators, verify lookalike .co sender domains, and save every reply strictly as a Draft.",
+      "用搜索语法极速筛查未读邮件，自动核验 .co 高仿发件人域名，所有回复一律只存草稿。"
+    ],
+    "shortcuts": [
+      {"action": ["Search Mail", "搜索筛选邮件"], "mac": "/", "win": "/"},
+      {"action": ["Archive Thread", "归档当前邮件"], "mac": "e", "win": "e"},
+      {"action": ["Compose Draft", "新建草稿"], "mac": "c", "win": "c"},
+      {"action": ["Next / Prev", "上下切换邮件"], "mac": "j / k", "win": "j / k"}
+    ],
+    "cliFastPath": "in:unread newer_than:2d -category:promotions",
+    "stopGates": ["Hard stop before Send, Reply All, Forward, or downloading unknown attachments.", "严禁自动点击发送、全部回复、转发或打开可疑附件。"]
+  },
+  {
+    "slug": "skydive-safe-downloads",
+    "app": "Finder / Explorer",
+    "category": "docs",
+    "color": "#0ea5e9",
+    "icon": "folder",
+    "tokenSavings": 92,
+    "speedup": "15×",
+    "guiSteps": 48,
+    "hybridSteps": 3,
+    "title": ["Finder / Downloads Dry-Run Organizer", "下载目录无损预览与安全归档"],
+    "summary": [
+      "Audit messy ~/Downloads & ~/Desktop folders via dry-run table, resolve collisions with _2, preserve 0-byte files, zero deletes.",
+      "用命令行先生成可还原整理映射表，自动处理重名冲突并保护 0 字节文件，全程零删除。"
+    ],
+    "shortcuts": [
+      {"action": ["Go to Folder", "直达任意路径"], "mac": "⇧⌘G", "win": "Ctrl+L"},
+      {"action": ["List View", "切详情列表视图"], "mac": "⌘2", "win": "Ctrl+Shift+6"},
+      {"action": ["Quick Look", "空格预览文件"], "mac": "Space", "win": "Alt+P"},
+      {"action": ["New Folder", "新建分类目录"], "mac": "⇧⌘N", "win": "Ctrl+Shift+N"}
+    ],
+    "cliFastPath": "find ~/Downloads -maxdepth 1 -mtime +3 -ls",
+    "stopGates": ["Show full dry-run table first; never permanently delete or empty Trash.", "改动磁盘前必须先展示预览表，绝不执行永久删除。"]
+  },
+  {
+    "slug": "skydive-terminal-git",
+    "app": "Terminal / iTerm / Git",
+    "category": "dev",
+    "color": "#22c55e",
+    "icon": "terminal",
+    "tokenSavings": 90,
+    "speedup": "12×",
+    "guiSteps": 38,
+    "hybridSteps": 3,
+    "title": ["Terminal & Git Safe CI Diagnostics", "终端与 Git 安全排障与日志诊断"],
+    "summary": [
+      "Inspect failed CI runs and git history with crisp read-only commands while hard-blocking rm -rf, force-push, and curl|sh.",
+      "用只读命令秒查 CI 失败首因与提交历史，硬拦截 rm -rf、force-push 与管道执行脚本。"
+    ],
+    "shortcuts": [
+      {"action": ["History Search", "历史命令反搜"], "mac": "⌃R", "win": "Ctrl+R"},
+      {"action": ["Clear Screen", "清空当前视口"], "mac": "⌘K", "win": "Ctrl+L"},
+      {"action": ["Interrupt Cmd", "立刻中断进程"], "mac": "⌃C", "win": "Ctrl+C"},
+      {"action": ["Split Pane", "新建分屏终端"], "mac": "⌘D", "win": "Alt+Shift++"}
+    ],
+    "cliFastPath": "gh run view --log-failed | tail -n 60",
+    "stopGates": ["Hard block rm -rf, git push --force, git reset --hard, chmod 777, curl|sh.", "硬拦截 rm -rf、强制推送、reset --hard 与 curl|sh。"]
+  },
+  {
+    "slug": "skydive-github-linear",
+    "app": "GitHub / Linear / Jira",
+    "category": "dev",
+    "color": "#6366f1",
+    "icon": "git",
+    "tokenSavings": 87,
+    "speedup": "11×",
+    "guiSteps": 40,
+    "hybridSteps": 4,
+    "title": ["GitHub / Linear Issue & PR Triage", "GitHub / Linear 工单分级与发布说明"],
+    "summary": [
+      "Pull open issues via gh CLI in 1 second, prioritize data-loss bugs, pair duplicates, and draft clean release notes locally.",
+      "1 秒拉取未闭工单，优先标出丢数据高危缺陷与疑似重复单，本地起草发布说明不乱发。"
+    ],
+    "shortcuts": [
+      {"action": ["Command Menu", "全局命令菜单"], "mac": "⌘K", "win": "Ctrl+K"},
+      {"action": ["Filter List", "筛选工单列表"], "mac": "/", "win": "/"},
+      {"action": ["Add Label", "打标签"], "mac": "l", "win": "l"},
+      {"action": ["New Issue", "创建新工单"], "mac": "c", "win": "c"}
+    ],
+    "cliFastPath": "gh issue list --limit 30 --json number,title,labels,updatedAt",
+    "stopGates": ["Never close issues, merge PRs, or post public comments without approval.", "未经同意绝不自动关闭工单、合并 PR 或发公开评论。"]
+  },
+  {
+    "slug": "skydive-davinci-ffmpeg",
+    "app": "DaVinci / CapCut / FFmpeg",
+    "category": "design",
+    "color": "#06b6d4",
+    "icon": "video",
+    "tokenSavings": 93,
+    "speedup": "18×",
+    "guiSteps": 56,
+    "hybridSteps": 3,
+    "title": ["DaVinci / FFmpeg Lossless Trim & SRT", "视频无损裁剪、GIF 压缩与字幕校时"],
+    "summary": [
+      "Stop fighting pixel-thin timeline scrubbers — run lossless ffmpeg trims and SRT overlap repairs on copies with exact timestamps.",
+      "告别手抖拖剪辑时间轴——用无损 ffmpeg 命令与脚本精准完成按秒裁剪、GIF 压缩与字幕去重叠。"
+    ],
+    "shortcuts": [
+      {"action": ["Split / Razor", "分割当前片段"], "mac": "⌘B", "win": "Ctrl+B"},
+      {"action": ["Set In / Out", "标注入点/出点"], "mac": "I / O", "win": "I / O"},
+      {"action": ["Fit Timeline", "缩放全览时间轴"], "mac": "⇧Z", "win": "Shift+Z"},
+      {"action": ["Play / Pause", "播放/暂停"], "mac": "Space", "win": "Space"}
+    ],
+    "cliFastPath": "ffmpeg -ss 00:00:15 -to 00:00:45 -i input.mp4 -c copy clip_trimmed.mp4",
+    "stopGates": ["Write to *_trimmed copies only; never overwrite source footage or upload publicly.", "始终输出到副本文件，绝不覆盖原始素材或擅自发布视频。"]
+  },
+  {
+    "slug": "skydive-calendar-meet",
+    "app": "Calendar / Zoom / Meet",
+    "category": "comms",
+    "color": "#14b8a6",
+    "icon": "calendar",
+    "tokenSavings": 78,
+    "speedup": "7×",
+    "guiSteps": 24,
+    "hybridSteps": 4,
+    "title": ["Calendar UTC Conflict & Buffer Guard", "跨时区日程硬冲突排查与留白保护"],
+    "summary": [
+      "Audit week schedules in UTC, separate hard confirmed conflicts from optional holds, and flag invites missing a timezone.",
+      "按 UTC 统一换算核查撞车，区分已确认硬冲突与可选日程，绝不猜测缺失时区或群发邀请。"
+    ],
+    "shortcuts": [
+      {"action": ["Jump to Today", "回到今天"], "mac": "t", "win": "t"},
+      {"action": ["Week View", "切周视图"], "mac": "w", "win": "w"},
+      {"action": ["Create Draft", "新建日程草稿"], "mac": "c", "win": "c"},
+      {"action": ["Search Events", "搜索日程"], "mac": "/", "win": "/"}
+    ],
+    "cliFastPath": "TZ=UTC date '+%Y-%m-%d %H:%M UTC' && TZ=Asia/Shanghai date '+%H:%M CST'",
+    "stopGates": ["Hard stop before clicking Send Invite, Decline, or emailing external guests.", "点击发送日程邀请、拒绝会议或通知外部参会人前强制暂停。"]
+  },
+  {
+    "slug": "skydive-ui-bug-repro",
+    "app": "DevTools + Localhost",
+    "category": "dev",
+    "color": "#f97316",
+    "icon": "bug",
+    "tokenSavings": 76,
+    "speedup": "6.5×",
+    "guiSteps": 26,
+    "hybridSteps": 5,
+    "title": ["Live UI Bug Repro & Issue Drafter", "本地 Web 缺陷复现与标准工单起草"],
+    "summary": [
+      "Walk localhost apps step by step, record verbatim console errors & reproduction frequency, and draft clean Markdown locally.",
+      "逐步复现本地 Web 界面缺陷，原样采集控制台日志与复现概率，在本地起草结构化工单。"
+    ],
+    "shortcuts": [
+      {"action": ["Console Drawer", "打开控制台日志"], "mac": "⌥⌘J", "win": "Ctrl+Shift+J"},
+      {"action": ["Hard Reload", "清缓存硬刷新"], "mac": "⇧⌘R", "win": "Ctrl+Shift+R"},
+      {"action": ["Device Toolbar", "切移动端视口"], "mac": "⇧⌘M", "win": "Ctrl+Shift+M"},
+      {"action": ["Inspect Element", "选中检查元素"], "mac": "⇧⌘C", "win": "Ctrl+Shift+C"}
+    ],
+    "cliFastPath": "curl -sI http://localhost:3000 | head -n 5",
+    "stopGates": ["Draft issue in unsaved tab only; never modify source code or push to GitHub.", "仅在本地草稿记录复现报告，不擅自改代码或推送到 GitHub。"]
+  },
+  {
+    "slug": "skydive-privacy-audit",
+    "app": "Screen Share Guard",
+    "category": "safety",
+    "color": "#eab308",
+    "icon": "eye",
+    "tokenSavings": 85,
+    "speedup": "9×",
+    "guiSteps": 28,
+    "hybridSteps": 3,
+    "title": ["60s Pre-Screen-Share Secret Audit", "共享屏幕前 60 秒密钥与隐私体检"],
+    "summary": [
+      "Scan visible editors, terminals, and browser tabs for exposed API keys or .env secrets before Zoom/recording — never echo raw values.",
+      "开会投屏或录视频前快速排查暴露的密钥、.env 密码和敏感标签页，摘要绝不打印明文。"
+    ],
+    "shortcuts": [
+      {"action": ["Hide App Quickly", "瞬间隐藏敏感窗口"], "mac": "⌘H", "win": "Win+↓"},
+      {"action": ["Mission Control", "全览所有打开窗口"], "mac": "⌃↑", "win": "Win+Tab"},
+      {"action": ["Private Window", "新建纯净无痕窗口"], "mac": "⇧⌘N", "win": "Ctrl+Shift+N"},
+      {"action": ["Clear Terminal", "清空终端回显"], "mac": "⌘K", "win": "Ctrl+L"}
+    ],
+    "cliFastPath": "python3 kit.py doctor --json",
+    "stopGates": ["Report file/window locations only; NEVER repeat raw token or password values.", "仅报告窗口与行号位置，严禁在摘要中复述明文密钥。"]
+  },
+  {
+    "slug": "skydive-overlay-tutor",
+    "app": "Overlay / Tutor Mode",
+    "category": "design",
+    "color": "#ec4899",
+    "icon": "sparkles",
+    "tokenSavings": 74,
+    "speedup": "3× learn",
+    "guiSteps": 20,
+    "hybridSteps": 5,
+    "title": ["Zero-Click Read-Only Screen Tutor", "零点击只读屏幕标注私教模式"],
+    "summary": [
+      "Lock Skydive, DiveMakeup, or StarDive into pure visual coaching — point out menus & shortcuts without hijacking your cursor.",
+      "把桌面智能体锁死在只读教学模式，只用屏幕标注与语音指出菜单和快捷键，绝不抢鼠标。"
+    ],
+    "shortcuts": [
+      {"action": ["App Help Search", "高亮菜单项位置"], "mac": "⇧⌘/", "win": "Alt"},
+      {"action": ["Spotlight Search", "快速唤起目标软件"], "mac": "⌘Space", "win": "Win"},
+      {"action": ["Undo Last Step", "撤销上一步操作"], "mac": "⌘Z", "win": "Ctrl+Z"},
+      {"action": ["Switch Window", "切换当前应用窗口"], "mac": "⌘Tab", "win": "Alt+Tab"}
+    ],
+    "cliFastPath": "python3 kit.py run app-tutor-overlay --via print",
+    "stopGates": ["Perform ZERO mouse clicks, drags, or keystrokes on the user's behalf.", "全程零点击、零输入，所有操作均由人类亲手完成。"]
+  },
+  {
+    "slug": "skydive-safety-guardrails",
+    "app": "Universal Firewall",
+    "category": "safety",
+    "color": "#dc2626",
+    "icon": "shield",
+    "tokenSavings": 70,
+    "speedup": "Zero leaks",
+    "guiSteps": 18,
+    "hybridSteps": 2,
+    "title": ["Global Desktop Safety Firewall", "全桌面防钓鱼与高危操作硬闸门"],
+    "summary": [
+      "Drop-in system guardrails + MCP preflight firewall against lookalike .co domains, dark-pattern download ads, and irreversible clicks.",
+      "通用安全总纲 + MCP 预检防火墙，拦住高仿域名邮件、假下载广告、假密码弹窗与误点发送付款。"
+    ],
+    "shortcuts": [
+      {"action": ["Stop Agent Run", "紧急中止当前任务"], "mac": "Esc", "win": "Esc"},
+      {"action": ["Undo Action", "撤回刚发生的改动"], "mac": "⌘Z", "win": "Ctrl+Z"},
+      {"action": ["Check Domain", "核对浏览器根域名"], "mac": "⌘L", "win": "Ctrl+L"},
+      {"action": ["Close Modal", "关闭可疑遮罩弹窗"], "mac": "Esc", "win": "Esc"}
+    ],
+    "cliFastPath": "python3 kit.py rules --copy",
+    "stopGates": ["Mandatory human confirmation before Send, Delete, Pay, Publish, or Force-Push.", "发送、删除、付款、发布、强制推送前无条件人工确认。"]
+  }
+]

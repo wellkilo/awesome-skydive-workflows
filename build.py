@@ -9,6 +9,7 @@ WEB = 'https://wellkilo.github.io/awesome-skydive-workflows/'
 REPO = 'https://github.com/wellkilo/awesome-skydive-workflows'
 data = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
 studio = json.loads((ROOT / 'playbooks.json').read_text(encoding='utf8'))
+app_skills = json.loads((ROOT / 'app_skills.json').read_text(encoding='utf8'))
 items, categories, steering = data['items'], data['categories'], data['steering']
 steering_groups = data.get('steering_groups', [])
 samples = ROOT / 'docs/samples'
@@ -102,10 +103,19 @@ for ag in studio['agents']:
 
 skills_root = ROOT / 'skills'
 skill_dirs = sorted(p for p in skills_root.iterdir() if p.is_dir())
-assert len(skill_dirs) == 6
-for sdir in skill_dirs:
-    text = (sdir / 'SKILL.md').read_text(encoding='utf8')
-    assert text.startswith('---\nname: ' + sdir.name + '\n') and 'description:' in text, sdir.name
+assert len(skill_dirs) == len(app_skills) == 16, (len(skill_dirs), len(app_skills))
+assert {p.name for p in skill_dirs} == {s['slug'] for s in app_skills}
+for sk in app_skills:
+    text = (skills_root / sk['slug'] / 'SKILL.md').read_text(encoding='utf8')
+    assert text.startswith('---\nname: ' + sk['slug'] + '\n') and 'description:' in text, sk['slug']
+    check_pair(sk['title'])
+    check_pair(sk['summary'])
+    check_pair(sk['stopGates'])
+    assert sk['shortcuts'] and sk['cliFastPath']
+    for sc in sk['shortcuts']:
+        check_pair(sc['action'])
+        assert sc['mac'] and sc['win']
+    sk['skillMd'] = text
 
 check_pair(studio['guardrail_rules']['title'])
 assert studio['guardrail_rules']['en'].strip() and studio['guardrail_rules']['zh'].strip()
@@ -113,6 +123,7 @@ assert studio['guardrail_rules']['en'].strip() and studio['guardrail_rules']['zh
 data['playbooks'] = studio['playbooks']
 data['agents'] = studio['agents']
 data['guardrail_rules'] = studio['guardrail_rules']
+data['app_skills'] = app_skills
 
 (ROOT / 'docs/data.js').write_text(
     'const catalog = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n',
@@ -168,4 +179,4 @@ for row in items:
     (guides / (row['id'] + '.md')).write_text('\n\n'.join(parts) + '\n', encoding='utf8')
 
 labs = sum('practice' in r for r in items)
-print(f"{len(items)} workflows, {labs} browser quizzes, {len(studio['playbooks'])} daily playbooks, {len(studio['agents'])} agents, {len(prompts)} prompt pairs")
+print(f"{len(items)} workflows, {labs} browser quizzes, {len(app_skills)} app skills, {len(studio['playbooks'])} daily playbooks, {len(studio['agents'])} ecosystem tools, {len(prompts)} prompt pairs")

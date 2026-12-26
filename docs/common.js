@@ -50,7 +50,7 @@ function getTheme() {
     const saved = localStorage.getItem('skydive_theme');
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {}
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 function applyTheme(theme) {

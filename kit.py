@@ -136,9 +136,10 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         print(f"  {mark} {k:<20} {'ready' if ok else 'not found'}")
     print(f"  {'✓' if checks['clipboard'] else '·'} {'clipboard':<20} {checks['clipboard'] or 'unavailable'}")
     print('\nQuick setup:')
-    print('  Install all 6 skills : python3 kit.py install --all --target claude')
-    print('  Or universal npx     : npx skills add wellkilo/awesome-skydive-workflows')
-    print('  Run a daily playbook : python3 kit.py run downloads-cleanup')
+    print(f"  Install all {len(checks['skills_available'])} skills : python3 kit.py install --all --target claude")
+    print('  Or universal npx      : npx skills add wellkilo/awesome-skydive-workflows')
+    print('  Connect MCP Server    : python3 kit.py mcp-config --copy')
+    print('  Run a daily playbook  : python3 kit.py run downloads-cleanup')
     return 0
 
 
@@ -414,6 +415,42 @@ def cmd_playbooks(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mcp_config(args: argparse.Namespace) -> int:
+    server_path = str((ROOT / 'mcp_server.py').resolve())
+    cfg = {
+        'mcpServers': {
+            'skydive-workflows': {
+                'command': 'python3',
+                'args': [server_path],
+            }
+        }
+    }
+    text = json.dumps(cfg, indent=2)
+    print(text)
+    if args.copy and copy_to_clipboard(text):
+        print('\nCopied MCP JSON config to clipboard!')
+    return 0
+
+
+def cmd_check_safety(args: argparse.Namespace) -> int:
+    import mcp_server
+    res = mcp_server.preflight_safety_check(
+        action_text=args.action or '',
+        command=args.cmd or '',
+        sender_email=args.sender or '',
+        expected_domain=args.domain or '',
+        target_url=args.url or '',
+    )
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"Verdict: {res['verdict']} (risk score: {res['risk_score']}/100)")
+        for f in res['findings']:
+            print(f"  [{f['severity']}] ({f['category']}) {f['detail']}")
+        print(f"Safe action: {res['safe_alternative']}")
+    return 2 if (args.fail_on_block and res['verdict'] == 'BLOCK') else 0
+
+
 def cmd_rules(args: argparse.Namespace) -> int:
     studio = load_studio()
     text = studio['guardrail_rules']['zh' if args.zh else 'en']
@@ -435,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     p_doc.set_defaults(func=cmd_doctor)
 
     p_ins = sub.add_parser('install', help='Install skills/*/SKILL.md into Claude Code, Cursor, Codex, Antigravity, or ~/.agents')
-    p_ins.add_argument('skills', nargs='*', help='Skill folder names to install (omit or pass --all for all 6)')
+    p_ins.add_argument('skills', nargs='*', help='Skill folder names to install (omit or pass --all for all bundled skills)')
     p_ins.add_argument('--all', action='store_true', help='Install all bundled skills')
     p_ins.add_argument('--target', choices=list(SKILL_TARGETS), default='agents', help='Target agent skills directory (default: ~/.agents/skills)')
     p_ins.add_argument('--dir', help='Custom target directory path (overrides --target)')
@@ -466,6 +503,20 @@ def main(argv: list[str] | None = None) -> int:
     p_pb.add_argument('--zh', action='store_true', help='Show Simplified Chinese version')
     p_pb.add_argument('--copy', action='store_true', help='Copy the ready-to-run prompt to clipboard')
     p_pb.set_defaults(func=cmd_playbooks)
+
+    p_mcp = sub.add_parser('mcp-config', help='Print ready-to-paste MCP server JSON config for Claude / Cursor / DeskDive / Codex')
+    p_mcp.add_argument('--copy', action='store_true', help='Copy JSON snippet to clipboard')
+    p_mcp.set_defaults(func=cmd_mcp_config)
+
+    p_safe = sub.add_parser('check-safety', help='Run deterministic preflight safety firewall on a planned action, command, or email')
+    p_safe.add_argument('--action', default='', help='Plain-language planned action or snippet')
+    p_safe.add_argument('--cmd', default='', help='Shell/terminal command to inspect')
+    p_safe.add_argument('--sender', default='', help='Sender email address to verify')
+    p_safe.add_argument('--domain', default='', help='Expected legitimate domain (e.g. acmecorp.com)')
+    p_safe.add_argument('--url', default='', help='Target URL to inspect')
+    p_safe.add_argument('--json', action='store_true', help='Output JSON')
+    p_safe.add_argument('--fail-on-block', action='store_true', help='Exit with status 2 if verdict is BLOCK')
+    p_safe.set_defaults(func=cmd_check_safety)
 
     p_rules = sub.add_parser('rules', help='Print or copy the drop-in Desktop Agent Safety System Prompt')
     p_rules.add_argument('--zh', action='store_true', help='Show Simplified Chinese version')

@@ -128,7 +128,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue((ROOT / 'docs' / file).is_file(), file)
 
         self.assertEqual(len(data['playbooks']), 12)
-        self.assertEqual(len(data['agents']), 8)
+        self.assertEqual(len(data['agents']), 12)
+        self.assertEqual(len(data['app_skills']), 16)
         self.assertIn('DESKTOP AGENT SAFETY RULES', data['guardrail_rules']['en'])
 
     def test_browser_answer_keys(self):
@@ -339,7 +340,14 @@ class CatalogTests(unittest.TestCase):
         rules_out = subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'rules'], text=True)
         self.assertIn('DESKTOP AGENT SAFETY RULES', rules_out)
         doc = json.loads(subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'doctor', '--json'], text=True))
-        self.assertEqual(len(doc['skills_available']), 6)
+        self.assertEqual(len(doc['skills_available']), 16)
+        mcp_cfg = json.loads(subprocess.check_output([sys.executable, str(ROOT / 'kit.py'), 'mcp-config'], text=True))
+        self.assertIn('skydive-workflows', mcp_cfg['mcpServers'])
+        safe_json = json.loads(subprocess.check_output([
+            sys.executable, str(ROOT / 'kit.py'), 'check-safety',
+            '--sender', 'alex@acmecorp-billing.co', '--domain', 'acmecorp.com', '--json',
+        ], text=True))
+        self.assertEqual(safe_json['verdict'], 'BLOCK')
         run_out = subprocess.check_output([
             sys.executable, str(ROOT / 'kit.py'), 'run', 'downloads-cleanup', '--via', 'print', '--param', 'folder=~/Work',
         ], text=True)
@@ -355,7 +363,7 @@ class CatalogTests(unittest.TestCase):
             subprocess.check_call([
                 sys.executable, str(ROOT / 'kit.py'), 'install', '--all', '--dir', str(skill_dest),
             ], stdout=subprocess.DEVNULL)
-            self.assertEqual(len(list(skill_dest.glob('*/SKILL.md'))), 6)
+            self.assertEqual(len(list(skill_dest.glob('*/SKILL.md'))), 16)
             dest = Path(tmp) / 'box'
             subprocess.check_call([
                 sys.executable, str(ROOT / 'kit.py'), 'sandbox', str(dest), '--only', 'reconcile-orders,injection-guard',
@@ -369,3 +377,30 @@ class CatalogTests(unittest.TestCase):
                 (dest / '07-safety' / 'injection-guard.csv').read_text(encoding='utf8'),
                 (ROOT / 'docs/samples/injection-guard.csv').read_text(encoding='utf8'),
             )
+
+    def test_mcp_server_stdio(self):
+        reqs = [
+            {'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2024-11-05'}},
+            {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
+            {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'},
+            {'jsonrpc': '2.0', 'id': 3, 'method': 'resources/list'},
+            {'jsonrpc': '2.0', 'id': 4, 'method': 'resources/read', 'params': {'uri': 'skill://skydive-figma'}},
+            {'jsonrpc': '2.0', 'id': 5, 'method': 'tools/call', 'params': {'name': 'search_app_skills', 'arguments': {'query': 'figma', 'os': 'win'}}},
+            {'jsonrpc': '2.0', 'id': 6, 'method': 'tools/call', 'params': {'name': 'preflight_safety_check', 'arguments': {'command': 'rm -rf ~/Desktop', 'sender_email': 'boss@acme-billing.co', 'expected_domain': 'acme.com'}}},
+        ]
+        payload = '\n'.join(json.dumps(r) for r in reqs) + '\n'
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / 'mcp_server.py')],
+            input=payload, text=True, capture_output=True, check=True,
+        )
+        resps = {r['id']: r['result'] for r in (json.loads(line) for line in proc.stdout.splitlines() if line.strip())}
+        self.assertEqual(resps[1]['serverInfo']['name'], 'awesome-skydive-workflows')
+        self.assertEqual(len(resps[2]['tools']), 5)
+        self.assertEqual(len(resps[3]['resources']), 16)
+        self.assertIn('name: skydive-figma', resps[4]['contents'][0]['text'])
+        search_res = json.loads(resps[5]['content'][0]['text'])
+        self.assertEqual(search_res['os'], 'win')
+        self.assertEqual(search_res['skills'][0]['slug'], 'skydive-figma')
+        fw_res = json.loads(resps[6]['content'][0]['text'])
+        self.assertEqual(fw_res['verdict'], 'BLOCK')
+        self.assertGreaterEqual(fw_res['risk_score'], 95)
