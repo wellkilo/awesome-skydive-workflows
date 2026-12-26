@@ -272,11 +272,12 @@ function renderExercise() {
   $('.brand').href = $('#back').href = $('#nav-home').href = home;
   if ($('#nav-arena')) {
     $('#nav-arena').href = 'arena.html' + t('', '?lang=zh');
-    $('#nav-arena').textContent = t('Desktop Arena', '桌面靶场');
+    $('#nav-arena').textContent = t('Skydive Bench', '硬核基准测试');
   }
-  $('#nav-home').textContent = t('Library', '工作流目录');
+  $('#nav-home').href = home + '#studio';
+  $('#nav-home').textContent = t('Prompt Studio', '指令与技能工坊');
   $('#nav-steer').href = home + '#steer';
-  $('#nav-steer').textContent = t('Steering Deck', '纠偏指令库');
+  $('#nav-steer').textContent = t('Steering', '纠偏指令');
   $('#back').textContent = t('← All workflows', '← 全部工作流');
   copier($('#share'), shareUrl(), t('Copy link', '复制链接'), t('Exercise link copied', '练习链接已复制'));
 

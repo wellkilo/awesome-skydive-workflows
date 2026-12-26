@@ -15,6 +15,7 @@ jobs:
       - name: Check CLI tool
         run: |
           python kit.py doctor --json
+          python kit.py init-skill ci-demo --goal "Verify local CSV export" --app "Numbers" --stdout
           python kit.py install --all --dry-run
           python kit.py run downloads-cleanup --via print
           python kit.py list --labs

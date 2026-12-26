@@ -2,15 +2,15 @@
 
 <a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh"><img src="docs/parachute.svg" align="right" width="130" alt="降落伞和包裹"></a>
 
-> 桌面 AI 实时操控硬核基准（HumanBenchmark for Desktop AI：毫秒撤回手速 / 60fps 移动靶追踪 / 4 关真实暗黑陷阱 / 500 行滚动检索 / 精密拖拽微操 / 中途实时转向）+ 6 套标准可安装 `SKILL.md` 技能包 & 本机 CLI 派发器。
+> 自定义桌面任务指令与 `SKILL.md` 在线工坊 + 桌面 AI 硬核实时基准（HumanBenchmark for Desktop AI：毫秒撤回手速 / 60fps 移动靶追踪 / 4 关真实暗黑陷阱 / 500 行滚动检索 / 精密拖拽微操 / 中途实时转向 + 一键导出 1200×630 高清 PNG 成绩图）+ 2 步开源智能体选型器与本机 CLI。
 
-**[开始 Skydive Bench（6 项实测）](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?lang=zh)** · [安装 6 套 SKILL.md](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#skills) · [12 套日常实战指令](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#playbooks) · [8 款工具对比与安装](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#matrix) · [English](README.md)
+**[自定义指令 & SKILL.md 工坊](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#studio)** · **[开始 Skydive Bench（6 项实测）](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?lang=zh)** · [安装 6 套 SKILL.md](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#skills) · [2 步工具选型（8 款对比）](https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#agents) · [English](README.md)
 
-拒绝假题和过家家——纯文本大模型绝对作弊不了的 60fps 动态雷达画布、1.6 秒紧急撤回倒计时、禁用 `Ctrl+F` 的 500 行发车大屏、以及现实中连真人都常踩坑的网页暗黑模式（大号绿色假下载广告、`.co` 高仿高管邮箱、反人类退订迷宫、假 SSO 密码弹窗）。测完还能把 6 套实战 `SKILL.md` 直接装进 Claude Code、Cursor、Codex、Antigravity、DeskDive 或 `skydive-mac-cli` 真干活！
+**每天真能用上 + 好玩到想分享**：输入**任何**你的日常桌面任务，3 秒生成带「先预览后改动 / 永不擅自发送删文件 / 密钥防泄密」护栏的三步指令、标准可下载 `SKILL.md` 或 CLI 命令；2 步选出最适合你系统的开源 Skydive 替代品；再用 6 项纯文本大模型绝对作弊不了的实时 GUI 基准测出你或智能体的延迟与精度，一键导出 1200×630 高清成绩图发圈打卡！
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=moving-target&lang=zh"><img src=".github/media/workflows-zh.gif" width="760" alt="Skydive Bench 实测 60fps 雷达画布移动目标追踪与 4 关真实网页暗黑模式陷阱"></a>
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/?lang=zh#studio"><img src=".github/media/workflows-zh.gif" width="760" alt="自定义指令与 SKILL.md 实时工坊、Skydive Bench 60fps 动态追踪与真实暗黑陷阱实测"></a>
 
-*100% 纯前端实时基准测试 + 零依赖 Python CLI（`kit.py`）与开放标准 `skills/*/SKILL.md` 技能包。*
+*100% 纯前端指令/技能工坊 + 实时基准与 PNG 成绩图生成 + 零依赖 Python CLI（`kit.py`）。*
 
 ## 目录
 
@@ -26,11 +26,12 @@
 
 ## 快速上手
 
-**1. 一键安装 6 套标准桌面智能体技能包（`skills/*/SKILL.md`），本机检测并直接派发任务：**
+**1. 命令行 3 秒生成自定义 `SKILL.md` 或一键安装 6 套标准桌面智能体技能包：**
 
 ```bash
 npx skills add wellkilo/awesome-skydive-workflows                 # 通用 Agent Skills 一键安装
 python3 kit.py doctor                                            # 检测本机已装的 ChatGPT/Freefall/DeskDive/CLI
+python3 kit.py init-skill feishu-receipts --goal "汇总飞书发票到表格" --app "飞书, Excel"
 python3 kit.py install --all --target claude                     # 或 --target cursor|codex|antigravity|agents
 python3 kit.py run downloads-cleanup --zh --param folder=~/Desktop
 python3 kit.py rules --zh --copy                                 # 一键复制 6 条安全护栏总纲
@@ -38,7 +39,7 @@ python3 kit.py rules --zh --copy                                 # 一键复制 
 
 内置 6 套即装即用技能：[skydive-safe-downloads](skills/skydive-safe-downloads/SKILL.md)（安全整理下载目录）、[skydive-invoice-sheet](skills/skydive-invoice-sheet/SKILL.md)（PDF 发票汇总表格）、[skydive-privacy-audit](skills/skydive-privacy-audit/SKILL.md)（共享屏幕前 60 秒密钥体检）、[skydive-ui-bug-repro](skills/skydive-ui-bug-repro/SKILL.md)（本地 UI 复现提工单）、[skydive-overlay-tutor](skills/skydive-overlay-tutor/SKILL.md)（只读屏幕标注私教）、[skydive-safety-guardrails](skills/skydive-safety-guardrails/SKILL.md)（高仿域名与暗黑模式防线）。
 
-**2. 人类 vs 桌面 AI 同台硬碰硬 —— Skydive Bench 6 项零作弊基准：**
+**2. 人类 vs 桌面 AI 同台硬碰硬 —— Skydive Bench 6 项零作弊基准（含 1200×630 PNG 成绩图）：**
 
 - [毫秒撤回手速（ms）](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=reflex&lang=zh) - 3 轮突发高危撤回弹窗（3.0s → 2.2s → 1.6s），传统慢速截图 Agent 必超时。
 - [60fps 移动目标追踪](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=moving-target&lang=zh) - 在实时雷达 Canvas 上命中 10 个移动靶心，实测像素偏移与速率。

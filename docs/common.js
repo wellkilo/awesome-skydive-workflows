@@ -56,7 +56,7 @@ function getTheme() {
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === 'dark' ? '#0a101d' : '#234ddd';
+  if (meta) meta.content = theme === 'dark' ? '#0a0b0e' : '#1d4ed8';
   const btn = $('#theme-toggle');
   if (btn) {
     const isDark = theme === 'dark';

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="HumanBenchmark for desktop AI agents (reaction ms, 60fps canvas aim, real dark patterns, 500-row scroll, precision drag, live pivot) + 6 installable SKILL.md packages + 12 daily playbooks + 8 Skydive/Freefall/OpenSky/DeskDive tools.">
+<meta name="description" content="Live Prompt & SKILL.md Studio, HumanBenchmark for desktop AI agents (ms reflex, 60fps canvas aim, real dark patterns, 500-row scroll, motor drag), and 8 Skydive/Freefall/OpenSky/DeskDive tools with install commands.">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="theme-color" content="#234ddd">
+<meta name="theme-color" content="#1d4ed8">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Awesome Skydive Workflows — Desktop AI Bench & Installable Skills">
-<meta property="og:description" content="6 real-time GUI benchmarks (ms latency, 60fps canvas aim, real dark patterns, 500-row scroll, motor drag) + 6 installable SKILL.md packs + 8 Skydive alternatives with install commands.">
+<meta property="og:title" content="Awesome Skydive Workflows — Prompt & SKILL.md Studio + Desktop AI Bench">
+<meta property="og:description" content="Turn any desktop task into a safe 3-step prompt or installable SKILL.md, benchmark agents on 6 real-time GUI tests, and pick the best open-source Skydive alternative.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
 <meta property="og:image:alt" content="Awesome Skydive Workflows — Skydive Bench and Installable Agent Skills.">
 <meta property="og:image:width" content="1280">
@@ -23,12 +23,10 @@
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
+<a class="brand" href="./"><img src="./favicon.svg" width="30" height="30" alt="">Skydive Workflows</a>
 <nav>
   <a class="nav-link" id="nav-arena" href="arena.html">Skydive Bench <span class="nav-pill" id="nav-arena-pill">6</span></a>
-  <a class="nav-link" id="nav-skills" href="#skills">Skills</a>
-  <a class="nav-link" id="nav-playbooks" href="#playbooks">Playbooks</a>
-  <a class="nav-link" id="nav-matrix" href="#matrix">Tools</a>
+  <a class="nav-link" id="nav-steer" href="#steer">Steering</a>
   <a class="nav-link" id="nav-pack" href="#pack">Pack <span class="nav-pill" id="nav-pack-pill">0</span></a>
   <span class="nav-sep" aria-hidden="true"></span>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
@@ -38,36 +36,163 @@
 </div></header>
 
 <main class="wrap">
-<section id="hero">
-  <div class="copy">
+<section class="masthead">
+  <div class="mast-left">
     <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="sub"></span></div>
     <h1>Awesome Skydive<br>Workflows<span>.</span></h1>
     <p id="intro"></p>
     <div class="hero-links">
-      <a class="primary" id="cta-arena" href="arena.html">Run Skydive Bench →</a>
-      <a class="btn-secondary" id="cta-skills" href="#skills">Install 6 Skills</a>
-      <a class="btn-secondary" id="cta-matrix" href="#matrix">Compare 8 Agents</a>
+      <a class="primary" id="cta-arena" href="arena.html"></a>
+      <button type="button" class="btn-secondary" id="cta-studio"></button>
+      <button type="button" class="btn-secondary" id="cta-agents"></button>
     </div>
+    <div class="hero-metrics" id="hero-metrics"></div>
   </div>
-  <div class="hero-visual">
-    <svg viewBox="0 0 400 300" class="art" aria-hidden="true">
-      <g fill="none" stroke="#92afe2" stroke-width="1.5"><path d="M60 203c-23 0-23-27-3-29 4-33 50-35 57-2 26-5 31 31 10 31z"/><path d="M304 60c-16 0-16-20-1-21 3-22 34-24 40 0 18-4 23 21 5 21z"/><path stroke-dasharray="5 6" d="M-12 279c70-84 112 24 200-20S315 278 414 175"/></g>
-      <g transform="rotate(12 210 140)" stroke="#162e77" stroke-width="2.7" stroke-linejoin="round">
-        <path d="M85 137L193 219M335 137L227 219M145 131L201 215M275 131L219 215" fill="none"/>
-        <path d="M85 137a125 125 0 0 1 250 0q-30-19-60 0-65-23-130 0-30-19-60 0z" fill="#294fea"/>
-        <path d="M145 137q0-100 65-125 65 25 65 125-65-23-130 0z" fill="#fffdf6"/>
-        <path d="M210 12q-24 39-20 116 20-4 40 0 4-77-20-116" fill="#ffbd37"/>
-        <rect x="177" y="206" width="66" height="54" rx="9" fill="#ffbd37"/>
-        <path d="M193 229l12 11 20-21" stroke-width="5" fill="none"/>
-      </g>
-      <path d="M74 53l4 14 14 5-14 4-4 14-5-14-14-4 14-5zM318 190l3 9 10 4-10 3-3 10-4-10-9-3 9-4z" fill="#ffbc32" stroke="#173276" stroke-width="2"/>
-    </svg>
-    <div class="flight-pill" id="hero-progress"></div>
+
+  <!-- Live Interactive Mini Reflex Test Right on Screen 1! -->
+  <div class="mast-right">
+    <div class="hero-instrument">
+      <div class="inst-top">
+        <span id="inst-kicker"></span>
+        <span class="badge badge-lab" id="inst-badge"></span>
+      </div>
+      <div class="inst-body">
+        <div class="inst-title" id="inst-title"></div>
+        <div class="inst-sub" id="inst-sub"></div>
+        <div class="mini-reflex-box" id="mini-reflex" role="button" tabindex="0">
+          <strong id="mr-main"></strong>
+          <small id="mr-sub"></small>
+        </div>
+        <div class="inst-compare">
+          <div class="ic-cell"><span id="ic-you-lbl"></span><strong id="ic-you">—</strong></div>
+          <div class="ic-cell"><span id="ic-stream-lbl"></span><strong>~350 ms</strong></div>
+          <div class="ic-cell"><span id="ic-shot-lbl"></span><strong>~2,100 ms</strong></div>
+        </div>
+      </div>
+      <div class="inst-foot">
+        <span id="inst-foot-note"></span>
+        <a id="inst-foot-link" href="arena.html"></a>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- PILLAR 1: HUMANBENCHMARK FOR DESKTOP AI -->
-<section class="hub-section" id="arena-showcase" aria-labelledby="arena-sec-h2">
+<!-- CLEAN SEGMENTED WORKSPACE SWITCHER -->
+<div class="ws-tabs-wrap">
+  <div class="ws-tabs">
+    <div class="ws-seg" role="tablist" id="ws-tablist" aria-label="Workspace views">
+      <button type="button" class="ws-tab" role="tab" data-tab="studio" aria-selected="true"><span id="tab-studio-lbl"></span></button>
+      <button type="button" class="ws-tab" role="tab" data-tab="bench" aria-selected="false"><span id="tab-bench-lbl"></span> <span class="t-cnt">6</span></button>
+      <button type="button" class="ws-tab" role="tab" data-tab="agents" aria-selected="false"><span id="tab-agents-lbl"></span> <span class="t-cnt">8</span></button>
+      <button type="button" class="ws-tab" role="tab" data-tab="archive" aria-selected="false"><span id="tab-archive-lbl"></span> <span class="t-cnt">36</span></button>
+    </div>
+    <div class="ws-quick">
+      <a id="quick-steer" href="#steer"></a>
+      <span style="color:var(--line-strong)">·</span>
+      <a id="quick-quizzes" href="try.html?task=issue-triage"></a>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 1: LIVE PROMPT & SKILL.MD STUDIO + INSTALLABLE SKILLS -->
+<section id="panel-studio" role="tabpanel">
+  <div class="section-head">
+    <div>
+      <h2 id="st-h2"></h2>
+      <p class="section-sub" id="st-sub"></p>
+    </div>
+  </div>
+
+  <div class="studio-shell">
+    <div class="studio-pane">
+      <div class="pane-label"><span id="st-presets-lbl"></span><span id="st-custom-hint"></span></div>
+      <div class="preset-chips" id="studio-presets"></div>
+
+      <div class="studio-field">
+        <label for="st-goal" id="st-goal-lbl"></label>
+        <input id="st-goal" class="studio-input" type="text">
+      </div>
+
+      <div class="studio-row-2">
+        <div class="studio-field">
+          <label for="st-app" id="st-app-lbl"></label>
+          <input id="st-app" class="studio-input" type="text">
+        </div>
+        <div class="studio-field">
+          <label for="st-agent" id="st-agent-lbl"></label>
+          <select id="st-agent" class="studio-input">
+            <option value="OpenAI Skydive">OpenAI Skydive</option>
+            <option value="Freefall">Freefall</option>
+            <option value="OpenSky">OpenSky</option>
+            <option value="DeskDive">DeskDive</option>
+            <option value="DiveMakeup">DiveMakeup</option>
+            <option value="StarDive">StarDive</option>
+            <option value="LocalDive">LocalDive</option>
+            <option value="Claude Code / Cursor">Claude Code / Cursor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="studio-field">
+        <label id="st-rails-lbl"></label>
+        <div class="rails-grid">
+          <label class="rail-toggle"><input type="checkbox" id="rail-dry" checked><span id="rail-dry-lbl"></span></label>
+          <label class="rail-toggle"><input type="checkbox" id="rail-stop" checked><span id="rail-stop-lbl"></span></label>
+          <label class="rail-toggle"><input type="checkbox" id="rail-tutor"><span id="rail-tutor-lbl"></span></label>
+          <label class="rail-toggle"><input type="checkbox" id="rail-secret" checked><span id="rail-secret-lbl"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-pane">
+      <div class="pane-label">
+        <span id="st-out-lbl"></span>
+        <div class="out-tabs" id="out-tabs">
+          <button type="button" data-out="prompt" aria-pressed="true" id="out-tab-prompt"></button>
+          <button type="button" data-out="skill" aria-pressed="false">SKILL.md</button>
+          <button type="button" data-out="cli" aria-pressed="false">CLI</button>
+        </div>
+      </div>
+      <pre class="studio-output-pre" id="studio-output"></pre>
+      <div class="studio-out-actions">
+        <button type="button" id="st-copy" class="primary"></button>
+        <button type="button" id="st-download" class="btn-secondary"></button>
+        <button type="button" id="st-speak" class="btn-secondary"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bundled 6 Installable SKILL.md Packages -->
+  <div id="skills" style="scroll-margin-top:120px">
+    <div class="section-head">
+      <div>
+        <h2 id="sk-sec-h2"></h2>
+        <p class="section-sub" id="sk-sec-sub"></p>
+      </div>
+      <div class="pb-filters" id="sk-target-bar"></div>
+    </div>
+    <div class="skill-install-strip">
+      <div class="install-block">
+        <small id="sk-cmd-label"></small>
+        <div class="cli-row">
+          <code id="sk-install-cmd">npx skills add wellkilo/awesome-skydive-workflows</code>
+          <button type="button" class="mini-btn" id="sk-copy-cmd"></button>
+        </div>
+      </div>
+      <div class="install-block">
+        <small id="sk-doc-label"></small>
+        <div class="cli-row">
+          <code>python3 kit.py doctor &amp;&amp; python3 kit.py run downloads-cleanup</code>
+          <button type="button" class="mini-btn" id="sk-copy-doc"></button>
+        </div>
+      </div>
+    </div>
+    <div class="skill-grid" id="skill-grid"></div>
+  </div>
+</section>
+
+<!-- VIEW 2: SKYDIVE BENCH (6 ZERO-CHEAT REAL-TIME BENCHMARKS) -->
+<section id="panel-bench" role="tabpanel" hidden>
   <div class="section-head">
     <div>
       <h2 id="arena-sec-h2"></h2>
@@ -78,48 +203,8 @@
   <div class="arena-grid" id="arena-grid"></div>
 </section>
 
-<!-- PILLAR 2: REAL INSTALLABLE SKILL.MD PACKAGES + CLI DISPATCHER -->
-<section class="hub-section" id="skills" aria-labelledby="sk-sec-h2">
-  <div class="section-head">
-    <div>
-      <h2 id="sk-sec-h2"></h2>
-      <p class="section-sub" id="sk-sec-sub"></p>
-    </div>
-    <div class="pb-filters" id="sk-target-bar"></div>
-  </div>
-  <div class="skill-install-strip">
-    <div class="install-block">
-      <small id="sk-cmd-label"></small>
-      <div class="cli-row">
-        <code id="sk-install-cmd">npx skills add wellkilo/awesome-skydive-workflows</code>
-        <button type="button" class="mini-btn" id="sk-copy-cmd"></button>
-      </div>
-    </div>
-    <div class="install-block">
-      <small id="sk-doc-label"></small>
-      <div class="cli-row">
-        <code>python3 kit.py doctor &amp;&amp; python3 kit.py run downloads-cleanup</code>
-        <button type="button" class="mini-btn" id="sk-copy-doc"></button>
-      </div>
-    </div>
-  </div>
-  <div class="skill-grid" id="skill-grid"></div>
-</section>
-
-<!-- PILLAR 3: 12 REAL-WORLD PARAMETERIZED DAILY PLAYBOOKS -->
-<section class="hub-section" id="playbooks" aria-labelledby="pb-sec-h2">
-  <div class="section-head">
-    <div>
-      <h2 id="pb-sec-h2"></h2>
-      <p class="section-sub" id="pb-sec-sub"></p>
-    </div>
-    <div class="pb-filters" id="pb-filters"></div>
-  </div>
-  <div class="pb-grid" id="pb-grid"></div>
-</section>
-
-<!-- PILLAR 4: 8 SKYDIVE & OPEN-SOURCE AGENTS WITH ONE-CLICK INSTALL -->
-<section class="hub-section" id="matrix" aria-labelledby="mx-sec-h2">
+<!-- VIEW 3: INTERACTIVE AGENT PICKER + 8-TOOL INSTALL MATRIX -->
+<section id="panel-agents" role="tabpanel" hidden>
   <div class="section-head">
     <div>
       <h2 id="mx-sec-h2"></h2>
@@ -127,6 +212,15 @@
     </div>
     <div class="mx-filters" id="mx-filters"></div>
   </div>
+
+  <div class="rec-wizard" aria-label="2-click agent recommender">
+    <div class="rec-q">
+      <div class="rec-row" id="rec-os-row"></div>
+      <div class="rec-row" id="rec-need-row"></div>
+    </div>
+    <div class="rec-result" id="rec-result"></div>
+  </div>
+
   <div class="matrix-wrap">
     <table class="matrix-table" id="matrix-table">
       <thead></thead>
@@ -149,8 +243,8 @@
   </div>
 </section>
 
-<!-- PILLAR 5: FULL 36 EDGE-CASE LABS + 12 CSV QUIZZES -->
-<section class="hub-section" id="library" aria-labelledby="heading">
+<!-- VIEW 4: 36 REFERENCE EDGE-CASE LABS + 12 CSV QUIZZES -->
+<section id="panel-archive" role="tabpanel" hidden>
   <div class="tools">
     <div>
       <h2 id="heading"></h2>
@@ -158,7 +252,7 @@
     </div>
     <div class="tool-controls">
       <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         <input type="search" id="q">
         <kbd>/</kbd>
       </label>

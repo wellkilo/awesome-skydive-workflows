@@ -344,6 +344,12 @@ class CatalogTests(unittest.TestCase):
             sys.executable, str(ROOT / 'kit.py'), 'run', 'downloads-cleanup', '--via', 'print', '--param', 'folder=~/Work',
         ], text=True)
         self.assertIn('~/Work', run_out)
+        init_out = subprocess.check_output([
+            sys.executable, str(ROOT / 'kit.py'), 'init-skill', 'my-custom-flow',
+            '--goal', 'Archive monthly invoices into Excel', '--app', 'Excel', '--stdout',
+        ], text=True)
+        self.assertIn('name: my-custom-flow', init_out)
+        self.assertIn('Archive monthly invoices into Excel', init_out)
         with tempfile.TemporaryDirectory() as tmp:
             skill_dest = Path(tmp) / 'installed-skills'
             subprocess.check_call([

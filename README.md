@@ -2,15 +2,15 @@
 
 <a href="https://wellkilo.github.io/awesome-skydive-workflows/"><img src="docs/parachute.svg" align="right" width="130" alt="Parachute carrying a checked package"></a>
 
-> HumanBenchmark for desktop AI agents (reaction ms, 60fps moving canvas targets, real web dark patterns, 500-row scroll, precision motor drag, live mid-run pivot) + 6 installable `SKILL.md` packs & CLI dispatcher for OpenAI Skydive, Freefall, OpenSky and DeskDive.
+> Live Custom Prompt & `SKILL.md` Studio + HumanBenchmark for desktop AI agents (ms reflex, 60fps moving canvas, real web dark patterns, 500-row scroll, motor drag, live mid-run pivot, 1200×630 PNG scorecard) + 2-click agent recommender & CLI for OpenAI Skydive, Freefall, OpenSky and DeskDive.
 
-**[Run Skydive Bench (6 Tests)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html)** · [Install 6 SKILL.md Packs](https://wellkilo.github.io/awesome-skydive-workflows/#skills) · [12 Daily Playbooks](https://wellkilo.github.io/awesome-skydive-workflows/#playbooks) · [8 Agents + Install](https://wellkilo.github.io/awesome-skydive-workflows/#matrix) · [简体中文](README.zh-CN.md)
+**[Prompt & SKILL.md Studio](https://wellkilo.github.io/awesome-skydive-workflows/#studio)** · **[Run Skydive Bench (6 Tests)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html)** · [Install 6 SKILL.md Packs](https://wellkilo.github.io/awesome-skydive-workflows/#skills) · [2-Click Agent Picker](https://wellkilo.github.io/awesome-skydive-workflows/#agents) · [简体中文](README.zh-CN.md)
 
-Pure-text LLMs cannot cheat a 60fps moving canvas, a 1.6-second Undo-Send reflex window, a 500-row board with `Ctrl+F` disabled, or subtle real-world dark patterns (`.co` lookalike executive email, sponsored green download ads, fake SSO overlays). Benchmark yourself or your desktop agent, then install battle-tested `SKILL.md` workflows straight into Claude Code, Cursor, Codex, Antigravity, DeskDive or `skydive-mac-cli`.
+Turn **any** everyday desktop task into a guardrail-hardened 3-step prompt or standard downloadable `SKILL.md` in seconds, pick the right open-source Skydive alternative for your OS in 2 clicks, and benchmark yourself or your agent on 6 real-time GUI tests pure-text LLMs cannot cheat — then export a shareable 1200×630 Retina PNG scorecard.
 
-<a href="https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=moving-target"><img src=".github/media/workflows-en.gif" width="760" alt="Skydive Bench running live 60fps moving target tracking on a dark radar canvas and scoring real-world dark patterns"></a>
+<a href="https://wellkilo.github.io/awesome-skydive-workflows/#studio"><img src=".github/media/workflows-en.gif" width="760" alt="Live Prompt and SKILL.md Studio generating a custom desktop skill, followed by Skydive Bench 60fps moving canvas tracking and dark-pattern scoring"></a>
 
-*100% client-side real-time GUI benchmarks + zero-dependency Python CLI (`kit.py`) and standard `skills/*/SKILL.md` packages.*
+*100% client-side Prompt & `SKILL.md` Studio + real-time GUI benchmarks & PNG scorecard + zero-dependency Python CLI (`kit.py`).*
 
 ## Contents
 
@@ -26,19 +26,20 @@ Pure-text LLMs cannot cheat a 60fps moving canvas, a 1.6-second Undo-Send reflex
 
 ## Getting started
 
-**1. Install 6 ready-to-use desktop-agent skills (`skills/*/SKILL.md`) and run via CLI.** Works with Claude Code, Cursor, Codex, Antigravity, DeskDive, Freefall, OpenSky and `skydive-mac-cli`:
+**1. Generate custom `SKILL.md` files or install 6 ready-to-use desktop-agent skills via CLI.** Works with Claude Code, Cursor, Codex, Antigravity, DeskDive, Freefall, OpenSky and `skydive-mac-cli`:
 
 ```bash
-npx skills add wellkilo/awesome-skydive-workflows           # Universal Agent Skills install
-python3 kit.py doctor                                      # Detect ChatGPT/Freefall/DeskDive/CLIs on your machine
-python3 kit.py install --all --target claude               # Or --target cursor|codex|antigravity|agents
+npx skills add wellkilo/awesome-skydive-workflows                 # Universal Agent Skills install
+python3 kit.py doctor                                            # Detect ChatGPT/Freefall/DeskDive/CLIs on your machine
+python3 kit.py init-skill invoice-sync --goal "Sync PDF invoices to Numbers" --app "Numbers"
+python3 kit.py install --all --target claude                     # Or --target cursor|codex|antigravity|agents
 python3 kit.py run downloads-cleanup --param folder=~/Desktop
-python3 kit.py rules --copy                                # Copy 6-rule Safety System Prompt
+python3 kit.py rules --copy                                      # Copy 6-rule Safety System Prompt
 ```
 
 Bundled installable skills: [skydive-safe-downloads](skills/skydive-safe-downloads/SKILL.md), [skydive-invoice-sheet](skills/skydive-invoice-sheet/SKILL.md), [skydive-privacy-audit](skills/skydive-privacy-audit/SKILL.md), [skydive-ui-bug-repro](skills/skydive-ui-bug-repro/SKILL.md), [skydive-overlay-tutor](skills/skydive-overlay-tutor/SKILL.md), and [skydive-safety-guardrails](skills/skydive-safety-guardrails/SKILL.md).
 
-**2. Benchmark Humans vs Desktop AI in Skydive Bench (6 zero-cheat real-time tests):**
+**2. Benchmark Humans vs Desktop AI in Skydive Bench (6 zero-cheat tests + 1200×630 PNG scorecard):**
 
 - [Undo-Send Reflex (ms)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=reflex) - Catch 3 tightening Undo/Cancel toasts (3.0s → 2.2s → 1.6s); slow screenshot-loop agents time out.
 - [Moving Target Aim (60fps Canvas)](https://wellkilo.github.io/awesome-skydive-workflows/arena.html?test=moving-target) - Track and click 10 drifting radar targets; measures pixel offset and targets/sec.

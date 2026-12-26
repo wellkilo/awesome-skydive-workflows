@@ -7,9 +7,9 @@
 <meta name="description" content="Benchmark OpenAI Skydive, Freefall, OpenSky, DeskDive, Claude Computer Use, or yourself on 6 real-time GUI tests: Undo-Send Reflex (ms), Moving Target Canvas Aim, Real Dark Patterns, 500-Row Scroll Search, Precision Drag, and Live Mid-Run Pivot.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Skydive Bench — HumanBenchmark for Desktop AI Agents">
-<meta property="og:description" content="6 zero-cheat real-time vision & mouse control benchmarks: reaction ms, moving canvas targets, real dark patterns, 500-row scroll, precision drag, and live mid-run steering.">
+<meta property="og:description" content="6 zero-cheat real-time vision & mouse control benchmarks: reaction ms, moving canvas targets, real dark patterns, 500-row scroll, precision drag, and live mid-run steering. Export a 1200x630 PNG scorecard.">
 <meta property="og:image" content="https://wellkilo.github.io/awesome-skydive-workflows/preview.png">
-<meta name="theme-color" content="#234ddd">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -21,12 +21,12 @@
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="index.html"><img src="./favicon.svg" width="32" height="32" alt="">Skydive Workflows</a>
+<a class="brand" href="index.html"><img src="./favicon.svg" width="30" height="30" alt="">Skydive Workflows</a>
 <nav>
   <a class="nav-link active" id="nav-arena" href="arena.html">Skydive Bench <span class="nav-pill" id="nav-arena-pill">6</span></a>
+  <a class="nav-link" id="nav-studio" href="index.html#studio">Prompt Studio</a>
   <a class="nav-link" id="nav-skills" href="index.html#skills">Skills</a>
-  <a class="nav-link" id="nav-playbooks" href="index.html#playbooks">Playbooks</a>
-  <a class="nav-link" id="nav-matrix" href="index.html#matrix">Tools</a>
+  <a class="nav-link" id="nav-agents" href="index.html#agents">Tools</a>
   <span class="nav-sep" aria-hidden="true"></span>
   <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
   <button id="lang" type="button">简体中文</button>
@@ -38,21 +38,26 @@
 <noscript>Skydive Bench requires JavaScript. <a href="https://github.com/wellkilo/awesome-skydive-workflows">View on GitHub</a>.</noscript>
 
 <section class="arena-top">
-  <div class="arena-title-row">
-    <div>
-      <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="arena-eyebrow"></span></div>
-      <h1 id="arena-h1"></h1>
-      <p id="arena-sub"></p>
-    </div>
-    <div class="score-card" id="score-card">
-      <div class="score-top">
-        <span class="rank-label" id="score-label"></span>
-        <strong class="score-big" id="score-big">0 / 1000</strong>
+  <div class="arena-hero-band">
+    <div class="arena-title-row">
+      <div>
+        <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="arena-eyebrow"></span></div>
+        <h1 id="arena-h1"></h1>
+        <p id="arena-sub"></p>
       </div>
-      <div class="rank-bar"><div class="rank-fill" id="rank-fill"></div></div>
-      <div class="score-foot">
-        <span class="rank-meta" id="rank-meta"></span>
-        <button type="button" id="copy-full-bench" class="mini-btn"></button>
+      <div class="score-card" id="score-card">
+        <div class="score-top">
+          <span class="rank-label" id="score-label"></span>
+          <strong class="score-big" id="score-big">0 / 1000</strong>
+        </div>
+        <div class="rank-bar"><div class="rank-fill" id="rank-fill"></div></div>
+        <div class="score-foot">
+          <span class="rank-meta" id="rank-meta"></span>
+          <div class="score-btns">
+            <button type="button" id="download-png-card" class="mini-btn mini-btn-accent"></button>
+            <button type="button" id="copy-full-bench" class="mini-btn"></button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -111,11 +116,13 @@
     <div class="res-badges" id="res-badges"></div>
   </div>
   <p class="res-note" id="res-note"></p>
+  <div class="res-compare" id="res-compare"></div>
   <ul class="res-checks" id="res-checks"></ul>
   <div class="res-actions">
     <button type="button" id="res-next" class="primary"></button>
-    <button type="button" id="res-retry" class="btn-secondary"></button>
+    <button type="button" id="res-png" class="btn-secondary"></button>
     <button type="button" id="res-copy" class="btn-secondary"></button>
+    <button type="button" id="res-retry" class="btn-secondary"></button>
     <a id="res-submit" class="btn-secondary" target="_blank" rel="noopener"></a>
     <a id="res-star" href="https://github.com/wellkilo/awesome-skydive-workflows" target="_blank" rel="noopener"></a>
   </div>
@@ -127,7 +134,10 @@
       <h2 id="board-heading"></h2>
       <p class="section-sub" id="board-sub"></p>
     </div>
-    <a id="board-submit" class="btn-secondary" href="https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml" target="_blank" rel="noopener"></a>
+    <div class="board-head-actions">
+      <button type="button" id="board-png" class="primary"></button>
+      <a id="board-submit" class="btn-secondary" href="https://github.com/wellkilo/awesome-skydive-workflows/issues/new?template=run.yml" target="_blank" rel="noopener"></a>
+    </div>
   </div>
   <div class="board-table-wrap">
     <table class="board-table" id="board-table">
@@ -140,9 +150,9 @@
 <footer>
   <p id="arena-foot"></p>
   <div class="foot-links">
+    <a id="foot-studio" href="index.html#studio"></a>
     <a id="foot-skills" href="index.html#skills"></a>
-    <a id="foot-playbooks" href="index.html#playbooks"></a>
-    <a id="foot-matrix" href="index.html#matrix"></a>
+    <a id="foot-matrix" href="index.html#agents"></a>
   </div>
 </footer>
 </main>
